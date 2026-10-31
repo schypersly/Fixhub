@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokasi - FixHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #f4f6fb; color: #1a1a2e; min-height: 100vh; }
+
+        nav {
+            background: #fff;
+            padding: 15px 5%;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 16px rgba(44,96,206,0.08);
+        }
+        .nav-logo img { height: 58px; width: 150px; object-fit: cover; }
+        .nav-back {
+            display: flex; align-items: center; gap: 8px;
+            color: #2C60CE; text-decoration: none;
+            font-size: 14px; font-weight: 500;
+            background: #eef2fb; padding: 8px 16px; border-radius: 20px;
+            transition: all 0.25s;
+        }
+        .nav-back:hover { background: #2C60CE; color: #fff; gap: 12px; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #2C60CE 0%, #4a7de8 60%, #6fa3ff 100%);
+            padding: 80px 5% 70px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; background:rgba(255,255,255,0.08); border-radius:50%; }
+        .hero::after  { content:''; position:absolute; bottom:-80px; left:-40px; width:220px; height:220px; background:rgba(255,255,255,0.06); border-radius:50%; }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.35); color:#fff; padding:6px 18px; border-radius:20px; font-size:13px; font-weight:500; margin-bottom:20px; }
+        .hero h1 { font-size:clamp(26px,5vw,46px); font-weight:700; color:#fff; margin-bottom:14px; }
+        .hero h1 span { color:#d4e4ff; }
+        .hero p { color:rgba(255,255,255,0.85); font-size:15px; max-width:500px; margin:0 auto; line-height:1.7; }
+
+        /* STATS */
+        .stats {
+            display: flex; justify-content: center;
+            gap: 0; flex-wrap: wrap;
+            background: #fff;
+            border-bottom: 1px solid #e8edf5;
+        }
+        .stat-item {
+            flex: 1; min-width: 140px;
+            text-align: center; padding: 28px 20px;
+            border-right: 1px solid #e8edf5;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-num { font-size: 28px; font-weight: 700; color: #2C60CE; }
+        .stat-label { font-size: 13px; color: #6b7a99; margin-top: 4px; }
+
+        /* MAP */
+        .map-section { padding: 60px 5%; max-width: 1000px; margin: 0 auto; }
+        .map-section-title { margin-bottom: 24px; }
+        .map-section-title h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+        .map-section-title p { font-size: 14px; color: #6b7a99; }
+
+        .map-wrapper {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1.5px solid #e8edf5;
+            box-shadow: 0 4px 24px rgba(44,96,206,0.08);
+        }
+        .map-top-bar {
+            padding: 16px 20px;
+            display: flex; align-items: center; gap: 12px;
+            border-bottom: 1px solid #e8edf5;
+            background: #f8faff;
+        }
+        .map-top-bar i { color: #2C60CE; font-size: 18px; }
+        .map-top-bar strong { font-size: 14px; font-weight: 600; color: #1a1a2e; }
+        .map-top-bar span { font-size: 13px; color: #6b7a99; }
+        .map-container { height: 380px; }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* ADDRESS CARD */
+        .address-section { padding: 0 5% 60px; max-width: 1000px; margin: 0 auto; }
+        .branch-card {
+            background: #fff;
+            border: 1.5px solid #e8edf5;
+            border-radius: 20px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            box-shadow: 0 4px 24px rgba(44,96,206,0.06);
+            transition: box-shadow 0.3s;
+        }
+        .branch-card:hover { box-shadow: 0 8px 36px rgba(44,96,206,0.14); border-color: #2C60CE; }
+
+        .branch-left h2 { font-size: 20px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+        .branch-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #eef9f0; color: #22a85a;
+            font-size: 12px; font-weight: 600;
+            padding: 4px 12px; border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .branch-badge .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        .info-list { display: flex; flex-direction: column; gap: 14px; }
+        .info-row { display: flex; align-items: flex-start; gap: 14px; }
+        .info-icon {
+            width: 36px; height: 36px; flex-shrink: 0;
+            background: #eef2fb; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #2C60CE; font-size: 14px;
+        }
+        .info-label { font-size: 11px; color: #aab0c0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+        .info-value { font-size: 14px; color: #374151; line-height: 1.5; }
+
+        .branch-right { display: flex; flex-direction: column; gap: 14px; border-left: 1px solid #e8edf5; padding-left: 32px; }
+        .branch-right h3 { font-size: 15px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+        .hours-grid { display: flex; flex-direction: column; gap: 8px; }
+        .hours-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .hours-row .day { color: #6b7a99; }
+        .hours-row .time { font-weight: 500; color: #1a1a2e; }
+        .hours-row .closed { color: #ef4444; }
+        .divider { height: 1px; background: #e8edf5; margin: 4px 0; }
+
+        .action-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .btn-direction {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600;
+            text-decoration: none; transition: all 0.25s; font-family: 'Poppins', sans-serif; cursor: pointer; border: none;
+        }
+        .btn-primary { background: linear-gradient(90deg,#2C60CE,#4a7de8); color: #fff; box-shadow: 0 4px 14px rgba(44,96,206,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(44,96,206,0.4); }
+        .btn-secondary { background: #eef2fb; color: #2C60CE; }
+        .btn-secondary:hover { background: #dde6f7; }
+
+        /* CONTACT SECTION */
+        .contact-section { background: #fff; border-top: 1px solid #e8edf5; padding: 60px 5%; text-align: center; }
+        .contact-section h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
+        .contact-section p { color: #6b7a99; font-size: 14px; margin-bottom: 28px; }
+        .contact-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .contact-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .contact-btn.primary { background: linear-gradient(90deg,#2C60CE,#4a7de8); color: #fff; box-shadow: 0 4px 14px rgba(44,96,206,0.25); }
+        .contact-btn.secondary { background: #eef2fb; color: #2C60CE; border: 1.5px solid #d0dcf5; }
+        .contact-btn:hover { transform: translateY(-2px); }
+
+        footer { background: #11161a; padding: 30px 5%; text-align: center; }
+        footer p { color: #8b949e; font-size: 13px; }
+        footer a { color: #4a7de8; text-decoration: none; }
+
+        @media (max-width: 680px) {
+            .branch-card { grid-template-columns: 1fr; }
+            .branch-right { border-left: none; padding-left: 0; border-top: 1px solid #e8edf5; padding-top: 24px; }
+            .stat-item { min-width: 45%; }
+        }
+    </style>
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+</head>
+<body>
+
+<nav>
+    <div style="padding-bottom: 10px;">
+        <a href="index.html" class="nav-logo"><img src="img/logo FH black.png" style="height: 58px; width: 150px; object-fit: cover; flex-shrink: 0;" alt="FixHub"></a>
+    </div>
+    <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Lokasi FixHub</div>
+    <h1>Temukan <span>Cabang FixHub</span> Kami</h1>
+    <p>Kunjungi cabang kami langsung atau gunakan layanan online FixHub dari mana saja di Indonesia.</p>
+</section>
+
+<div class="stats">
+    <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Cabang Aktif</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Teknisi Profesional</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Layanan Online</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Perangkat Diperbaiki</div>
+    </div>
+</div>
+
+<!-- MAP -->
+<section class="map-section">
+    <div class="map-section-title">
+        <h2>Peta Lokasi Cabang</h2>
+        <p>Desa Sibangkaja, Kecamatan Abiansemal, Kabupaten Badung, Bali</p>
+    </div>
+    <div class="map-wrapper">
+        <div class="map-top-bar">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <strong>FixHub — Desa Sibangkaja, Abiansemal</strong>
+                <span style="display:block;">Kabupaten Badung, Bali</span>
+            </div>
+        </div>
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15776.23!2d115.2159!3d-8.5169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23e2f8f7d5b5b%3A0xabcde12345!2sAbiansemal%2C%20Kabupaten%20Badung%2C%20Bali!5e0!3m2!1sid!2sid!4v1714467806000!5m2!1sid!2sid"
+                allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- BRANCH DETAIL -->
+<section class="address-section">
+    <div class="branch-card">
+        <!-- LEFT -->
+        <div class="branch-left">
+            <h2>FixHub Abiansemal</h2>
+            <div class="branch-badge"><span class="dot"></span> Buka Sekarang</div>
+            <div class="info-list">
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <div class="info-label">Alamat</div>
+                        <div class="info-value">Desa Sibangkaja, Kecamatan Abiansemal,<br>Kabupaten Badung, Bali 80352</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <div class="info-label">Telepon</div>
+                        <div class="info-value">+62 857-9257-1057</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <div class="info-label">Email</div>
+                        <div class="info-value">welderfrey899@gmail.com</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <div class="info-label">WhatsApp</div>
+                        <div class="info-value">+62 857-9257-1057</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="branch-right">
+            <div>
+                <h3><i class="fas fa-clock" style="color:#2C60CE;margin-right:8px;"></i>Jam Operasional</h3>
+                <div class="hours-grid">
+                    <div class="hours-row"><span class="day">Senin</span><span class="time">08.00 – 20.00</span></div>
+                    <div class="hours-row"><span class="day">Selasa</span><span class="time">08.00 – 20.00</span></div>
+                    <div class="hours-row"><span class="day">Rabu</span><span class="time">08.00 – 20.00</span></div>
+                    <div class="hours-row"><span class="day">Kamis</span><span class="time">08.00 – 20.00</span></div>
+                    <div class="hours-row"><span class="day">Jumat</span><span class="time">08.00 – 20.00</span></div>
+                    <div class="hours-row"><span class="day">Sabtu</span><span class="time">09.00 – 17.00</span></div>
+                    <div class="divider"></div>
+                    <div class="hours-row"><span class="day">Minggu</span><span class="closed">Tutup</span></div>
+                </div>
+            </div>
+            <div class="action-btns">
+                <a href="https://maps.google.com/?q=Desa+Sibangkaja,Abiansemal,Badung,Bali" target="_blank" class="btn-direction btn-primary">
+                    <i class="fas fa-directions"></i> Petunjuk Arah
+                </a>
+                <a href="https://wa.me/6285792571057" target="_blank" class="btn-direction btn-secondary">
+                    <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section">
+    <h2>Tidak bisa datang langsung?</h2>
+    <p>Gunakan layanan online FixHub — diagnosa, konsultasi, dan pemesanan tersedia dari mana saja.</p>
+    <div class="contact-row">
+        <a href="chatbot-page.html" class="contact-btn primary"><i class="fas fa-robot"></i> Chat dengan AI FixHub</a>
+        <a href="help.html" class="contact-btn secondary"><i class="fas fa-headset"></i> Pusat Bantuan</a>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 | <a href="index.html">FixHub</a> — Platform Sistem Pakar Perangkat Elektronik</p>
+</footer>
+
+</body>
+</html>

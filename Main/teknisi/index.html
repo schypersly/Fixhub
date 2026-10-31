@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknisi FixHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../darkmode.css">
+    <script src="../../darkmode.js"></script>
+</head>
+<body>
+    <nav class="co-nav">
+        <a href="../index.html" class="co-nav-back">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+        <div class="co-nav-logo">
+            <img src="../img/logo FH black.png" class="nav-logo" alt="FixHub Logo">
+        </div>
+        <div class="co-nav-step">
+            <span class="step-active"><i class="fas fa-tools"></i> Teknisi</span>
+        </div>
+    </nav>
+    <header>
+
+         <div class="banner">
+             <h1 data-i18n="tech_team">
+                 Tim Teknisi FixHub
+             </h1>
+             <p data-i18n="tech_team_desc">
+                 Para teknisi yang sudah mahir dan berpengalaman berjuang memperbaiki perangkat milik client
+             </p>
+             <a href="#teknisi" class="banner-cta" data-i18n="view_techs">Lihat Teknisi <i class="fas fa-arrow-down"></i> </a>
+            
+            <div class="banner-overlay"></div>
+         </div>
+    </header>
+    <main>
+        <div class="statistik">
+            <div class="stat-item">
+                <h2>500+</h2>
+                <h4 data-i18n="diagnosed_devices">Perangkat Terdiagnosa</h4>
+                <p>Kami telah membantu mengidentifikasi berbagai masalah teknis, mulai dari kerusakan hardware ringan hingga malfungsi</p>
+            </div>
+            <div class="stat-item">
+                <h2>98%</h2>
+                <h4 data-i18n="ai_accuracy">Akurasi Diagnosa AI</h4>
+                <p>Algoritma cerdas kami dirancang untuk memberikan hasil identifikasi masalah yang presisi berdasarkan gejala nyata</p>
+            </div>
+            <div class="stat-item statImg">
+                <div class="stat-float">
+                    <h2>9+</h2>
+                    <h4>Teknisi Berpengalaman</h4>
+                </div>
+            </div>
+            <div class="stat-item">
+                <h2 style="color: rgb(255, 145, 0); display: flex; align-items: center;" ><i class="fas fa-star"></i>8.5/10 </h2>
+                <h4 data-i18n="user_rating">Rating Pengguna</h4>
+                <p>Komunitas pengguna FixHub merasa terbantu dengan transparansi informasi kerusakan sebelum memutuskan untuk membawa laptop ke bengkel servis.</p>
+            </div>
+        </div>
+        <div class="teknisi">
+            <div class="teknisi-title">
+                <h1>Teknisi Kami</h1>
+            </div>
+            <div class="teknisi-box">
+                <div onclick="openModal(this)" class="teknisi-item" data-value="1">
+                    <img src="../img/org1bg.png" class="tekns-img" alt="">
+                    <h3>Ir. Baskara Adi Wijaya</h3>
+                    <p>Senior Hardware</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="2">
+                    <img src="../img/org2bg.png" class="tekns-img" alt="">
+                    <h3>Arkananta Putra, S.T.</h3>
+                    <p>Chief Technology</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="3">
+                    <img src="../img/org3bg.png" class="tekns-img" alt="">
+                    <h3>Siti Nurhaliza A.Ma.</h3>
+                    <p>Lead AI Diagnostic</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="4">
+                    <img src="../img/org4bg.png" class="tekns-img" alt="">
+                    <h3>Rangga Raditya S.T.</h3>
+                    <p>Micro-Solderingl</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="5">
+                    <img src="../img/org5bg.png" class="tekns-img" alt="">
+                    <h3>Aisyah Putri Kusuma</h3>
+                    <p>Repair Engineer</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="6">
+                    <img src="../img/org6bg.png" class="tekns-img" alt="">
+                    <h3>Farhan Ramadhan</h3>
+                    <p>Data Recovery</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="7">
+                    <img src="../img/org7bg.png" class="tekns-img" alt="">
+                    <h3>Yudha Pramana</h3>
+                    <p>Diagnostic Cepat</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="8">
+                    <img src="../img/org8bg.png" class="tekns-img" alt="">
+                    <h3>Gilang Setiawan</h3>
+                    <p>Software Specialist</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="9">
+                    <img src="../img/org9bg.png" class="tekns-img" alt="">
+                    <h3>Adrian Putra</h3>
+                    <p>Chipset Specialist</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+                <div onclick="openModal(this)" class="teknisi-item" data-value="10">
+                    <img src="../img/org10bg.png" class="tekns-img" alt="">
+                    <h3>Daffa Aryasuta</h3>
+                    <p>Motherboard Repair</p>
+                    <div class="teknisi-overlay">
+                        <p>Lihat lebih detail</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gelap"></div>
+            <div class="teknisi-modal" id="#modal">
+                <a href="#e" onclick="modalClose()" class="modal-close">x</a>
+                <div class="modal-left">
+                    <img src="" class="modalImg" alt="">
+                </div>
+                <div class="modal-right">
+                    <h2 class="nama">
+                        
+                    </h2>
+                    <p class="spesialis">
+                        
+                    </p>
+                    <p class="biodata">
+                        
+                    </p>
+                    <a href="#" class="modal-cta" data-i18n="contact_tech">Hubungi <i class="bx bx-phone"></i> </a>
+                    <div class="sosmed">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../../i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporkan Bug - FixHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+    <style>
+        body {
+            background-color: #f4f6fb;
+            font-family: 'Poppins', sans-serif;
+            color: #1e293b;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .co-nav {
+            background: #fff; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07); position: sticky; top: 0; z-index: 1000;
+        }
+        .co-nav-back { display: flex; align-items: center; gap: 6px; text-decoration: none; color: #6b7280; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #e5e7eb; transition: all 0.2s; }
+        .co-nav-back:hover { color: #2563eb; border-color: #2563eb; background: #eff6ff; }
+        .co-nav-logo img { height: 48px; object-fit: cover; }
+        .co-nav-step { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #ef4444; }
+
+        .report-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 70px 20px 90px; text-align: center; color: white;
+            position: relative; overflow: hidden;
+        }
+        .report-hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+            background: #f4f6fb; clip-path: ellipse(60% 100% at 50% 100%);
+        }
+        .report-hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+        .report-hero h1 i { color: #ef4444; margin-right: 10px; }
+        .report-hero p { color: #94a3b8; font-size: 0.95rem; max-width: 550px; margin: 0 auto; line-height: 1.6; }
+
+        .report-main {
+            max-width: 750px; margin: -40px auto 80px; padding: 0 20px; position: relative; z-index: 10;
+        }
+        .report-card {
+            background: white; border-radius: 20px; padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+        }
+        
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 10px; }
+        .form-group label i { color: #2563eb; margin-right: 6px; }
+        .form-control {
+            width: 100%; padding: 15px 18px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+            font-size: 14px; font-family: 'Poppins', sans-serif; transition: all 0.2s;
+            background: #f8fafc; color: #1e293b; box-sizing: border-box;
+        }
+        .form-control:focus { border-color: #2563eb; background: white; outline: none; box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
+        textarea.form-control { resize: vertical; min-height: 140px; line-height: 1.6; }
+
+        .chip-container { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        .chip {
+            padding: 9px 18px; background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1d4ed8;
+            border-radius: 50px; font-size: 12px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .chip:hover { background: #dbeafe; border-color: #93c5fd; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(37,99,235,0.1); }
+        .chip i { font-size: 14px; }
+
+        .btn-submit {
+            width: 100%; padding: 16px; background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: all 0.3s; font-family: 'Poppins', sans-serif; margin-top: 16px;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .spinner {
+            width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%; border-top-color: white; animation: spin 1s ease-in-out infinite;
+            display: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .toast-report {
+            position: fixed; bottom: 30px; right: 30px; background: white; padding: 16px 24px;
+            border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); display: flex; align-items: flex-start; gap: 14px;
+            transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 9999; border-left: 5px solid #10b981; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+            max-width: 350px;
+        }
+        .toast-report.show { transform: translateY(0); opacity: 1; }
+        .toast-report.error { border-left-color: #ef4444; }
+        .toast-icon { font-size: 24px; color: #10b981; margin-top: 2px; }
+        .toast-report.error .toast-icon { color: #ef4444; content: "\f057"; font-family: "Font Awesome 5 Free"; }
+        .toast-text h4 { font-size: 14px; font-weight: 700; margin: 0 0 4px; color: #0f172a; }
+        .toast-text p { font-size: 12px; color: #64748b; margin: 0; line-height: 1.5; }
+
+        @media (max-width: 768px) {
+            .report-card { padding: 24px; }
+            .co-nav { padding: 14px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="co-nav">
+        <a href="index.html" class="co-nav-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+        <div class="co-nav-logo"><img src="img/logo FH black.png" style="margin-bottom: 20px; height: 58px; width: 150px; object-fit: cover; flex-shrink: 0;" class="nav-logo" alt="FixHub Logo"></div>
+        <div class="co-nav-step"><span><i class="fas fa-bug"></i> Report Bug</span></div>
+    </nav>
+
+    <div class="report-hero">
+        <h1><i class="fas fa-spider"></i> Laporkan Masalah</h1>
+        <p>Bantu kami membuat FixHub menjadi lebih baik! Laporkan <i>bug</i> atau kendala yang Anda alami saat menggunakan platform kami di bawah ini.</p>
+    </div>
+
+    <div class="report-main">
+        <div class="report-card">
+            <form id="bugForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nama Lengkap</label>
+                    <input type="text" id="bugName" class="form-control" placeholder="Masukkan nama Anda..." required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-lightbulb"></i> Saran Masalah Cepat (Klik untuk menyalin)</label>
+                    <div class="chip-container">
+                        <div class="chip" onclick="addChip('Halaman gagal dimuat / Blank Screen pada halaman tertentu.')"><i class="fas fa-desktop"></i> Layar Blank</div>
+                        <div class="chip" onclick="addChip('Ada tombol yang tidak merespons saat diklik (Error).')"><i class="fas fa-hand-pointer"></i> Tombol Error</div>
+                        <div class="chip" onclick="addChip('Perhitungan harga/ongkir salah atau totalnya 0 pada checkout.')"><i class="fas fa-calculator"></i> Error Harga</div>
+                        <div class="chip" onclick="addChip('Dark mode tidak rapi, warnanya bentrok di beberapa elemen.')"><i class="fas fa-moon"></i> Isu Dark Mode</div>
+                        <div class="chip" onclick="addChip('Chatbot AI tidak membalas / Mengalami Timeout terus menerus.')"><i class="fas fa-robot"></i> Chatbot Error</div>
+                        <div class="chip" onclick="addChip('Ada gambar atau ikon yang rusak (menampilkan placeholder).')"><i class="fas fa-image"></i> Gambar Rusak</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-comment-dots"></i> Detail Bug / Masalah</label>
+                    <textarea id="bugDetail" class="form-control" placeholder="Jelaskan secara detail masalah yang Anda alami, di halaman mana Anda menemukannya, dan bagaimana cara kami bisa memunculkan masalah tersebut..." required></textarea>
+                </div>
+
+                <button type="submit" id="btnSubmit" class="btn-submit">
+                    <i class="fas fa-paper-plane" id="submitIcon"></i>
+                    <span class="spinner" id="submitSpinner"></span>
+                    <span id="submitText">Kirim Laporan Bug</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-report" id="bugToast">
+        <i class="fas fa-check-circle toast-icon" id="toastIcon"></i>
+        <div class="toast-text">
+            <h4 id="toastTitle">Laporan Terkirim!</h4>
+            <p id="toastDesc">Terima kasih atas kontribusi Anda.</p>
+        </div>
+    </div>
+
+    <script>
+        const savedName = localStorage.getItem('userName');
+        if (savedName) {
+            document.getElementById('bugName').value = savedName.replace(/^=/, '');
+        }
+
+        function addChip(text) {
+            const textarea = document.getElementById('bugDetail');
+            if (textarea.value.length > 0 && !textarea.value.endsWith('\n')) {
+                textarea.value += '\n- ' + text;
+            } else if (textarea.value.length > 0) {
+                textarea.value += '- ' + text;
+            } else {
+                textarea.value += '- ' + text;
+            }
+            
+            textarea.focus();
+            
+            const len = textarea.value.length;
+            textarea.setSelectionRange(len, len);
+        }
+
+        function showToast(type, title, desc) {
+            const toast = document.getElementById('bugToast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastDesc').textContent = desc;
+            
+            if (type === 'error') {
+                toast.classList.add('error');
+                document.getElementById('toastIcon').className = 'fas fa-times-circle toast-icon';
+            } else {
+                toast.classList.remove('error');
+                document.getElementById('toastIcon').className = 'fas fa-check-circle toast-icon';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 6000);
+        }
+
+        document.getElementById('bugForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('bugName').value.trim();
+            const bugNya = document.getElementById('bugDetail').value.trim();
+            const tanggal = new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'medium' });
+
+            if (!nama || !bugNya) return;
+
+            const btn = document.getElementById('btnSubmit');
+            const spinner = document.getElementById('submitSpinner');
+            const icon = document.getElementById('submitIcon');
+            const text = document.getElementById('submitText');
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            icon.style.display = 'none';
+            text.textContent = 'Mengirim Laporan...';
+
+            const payload = {
+                "Nama": nama,
+                "Bug Nya": bugNya,
+                "Tanggal": tanggal
+            };
+
+            const WEBHOOK_URL = "http://localhost:5678/webhook-test/33f83ca4-8b5e-46dd-8cc2-72741dd810da";
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    showToast('success', 'Laporan Berhasil Terkirim!', 'Terima kasih banyak! Tim developer kami akan segera menindaklanjuti laporan Anda.');
+                    document.getElementById('bugDetail').value = ''; 
+                } else {
+                    showToast('error', 'Gagal Mengirim Laporan', `Server menolak permintaan (Status: ${response.status}). Silakan coba beberapa saat lagi.`);
+                }
+            } catch (error) {
+                showToast('error', 'Koneksi Terputus', 'Tidak dapat menghubungi server webhook. Pastikan workflow n8n Anda sedang aktif dan internet stabil.');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                icon.style.display = 'inline-block';
+                text.textContent = 'Kirim Laporan Bug';
+            }
+        });
+    </script>
+</body>
+</html>

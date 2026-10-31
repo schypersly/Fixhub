@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>FixHub - Main page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+    <style>
+    /* ── Reviews Section ── */
+    .reviews-section {
+        padding: 80px 40px; background: #f8fafc;
+        max-width: 1200px; margin: 0 auto;
+    }
+    .reviews-header {
+        display: flex; justify-content: space-between;
+        align-items: flex-start; gap: 40px; margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+    .reviews-header-left { flex: 1; min-width: 260px; }
+    .reviews-badge {
+        display: inline-block; background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border: 1.5px solid #fcd34d; border-radius: 50px;
+        padding: 6px 18px; font-size: 12px; font-weight: 700;
+        color: #78350f; margin-bottom: 16px; letter-spacing: 0.5px;
+    }
+    .reviews-header-left h2 {
+        font-size: 2rem; font-weight: 800; color: #0f172a;
+        margin-bottom: 12px; line-height: 1.2;
+    }
+    .reviews-header-left p { font-size: 14px; color: #64748b; max-width: 450px; line-height: 1.7; }
+    .reviews-stats-box {
+        background: white; border-radius: 20px; padding: 28px 32px;
+        border: 1.5px solid #e2e8f0;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        text-align: center; min-width: 200px;
+    }
+    .reviews-stat-big {
+        font-size: 3.5rem; font-weight: 800; color: #0f172a; line-height: 1;
+    }
+    .reviews-stat-stars { font-size: 22px; color: #f59e0b; margin: 8px 0; }
+    .reviews-stat-count { font-size: 13px; color: #64748b; font-weight: 500; margin-bottom: 16px; }
+    .reviews-dist { display: flex; flex-direction: column; gap: 5px; }
+    .reviews-dist-row { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+    .reviews-dist-label { color: #94a3b8; width: 20px; text-align: right; }
+    .reviews-dist-bar-wrap { flex: 1; height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+    .reviews-dist-bar { height: 100%; background: linear-gradient(90deg, #f59e0b, #f97316); border-radius: 10px; transition: width 0.8s ease; }
+    .reviews-dist-count { color: #94a3b8; width: 18px; }
+
+    .reviews-filter-bar {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;
+    }
+    .rev-filter-btn {
+        padding: 9px 18px; border: 1.5px solid #e2e8f0;
+        border-radius: 50px; background: white; font-size: 13px;
+        font-weight: 600; cursor: pointer; color: #64748b;
+        transition: all 0.2s; font-family: 'Poppins', sans-serif;
+        display: inline-flex; align-items: center; gap: 6px;
+    }
+    .rev-filter-btn:hover { border-color: #93c5fd; color: #1d4ed8; background: #eff6ff; }
+    .rev-filter-btn.active { background: #2563eb; border-color: #2563eb; color: white; }
+
+    .reviews-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px; margin-bottom: 32px;
+    }
+    .review-card {
+        background: white; border-radius: 20px;
+        border: 1.5px solid #e2e8f0;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        padding: 24px; transition: all 0.25s;
+        position: relative; overflow: hidden;
+    }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); border-color: #c7d2fe; }
+    .review-card-top {
+        display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px;
+    }
+    .review-avatar {
+        width: 44px; height: 44px; border-radius: 50%;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-size: 16px; font-weight: 700; flex-shrink: 0;
+    }
+    .review-user-info { flex: 1; margin-left: 12px; }
+    .review-username { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .review-date { font-size: 11px; color: #94a3b8; }
+    .review-stars { color: #f59e0b; font-size: 16px; letter-spacing: 1px; }
+    .review-device-tag {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: #eff6ff; border: 1px solid #bfdbfe;
+        border-radius: 50px; padding: 4px 12px;
+        font-size: 11px; font-weight: 600; color: #1d4ed8;
+        margin-bottom: 12px;
+    }
+    .review-diagnosis-tag {
+        display: block; font-size: 11px; color: #94a3b8;
+        margin-bottom: 12px; line-height: 1.5;
+    }
+    .review-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .review-chip-pill {
+        padding: 4px 10px; background: #f1f5f9; border-radius: 50px;
+        font-size: 11px; color: #475569; border: 1px solid #e2e8f0;
+    }
+    .review-text {
+        font-size: 13px; color: #374151; line-height: 1.7;
+        border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 4px;
+    }
+    .review-confidence-bar {
+        margin-top: 14px; display: flex; align-items: center; gap: 8px;
+        font-size: 11px; color: #94a3b8;
+    }
+    .review-conf-track { flex: 1; height: 4px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+    .review-conf-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #10b981, #2563eb); }
+    .review-verified-badge {
+        position: absolute; top: 16px; right: 16px;
+        background: #f0fdf4; border: 1px solid #86efac;
+        border-radius: 50px; padding: 3px 10px;
+        font-size: 10px; font-weight: 600; color: #065f46;
+    }
+
+    .reviews-empty-state {
+        text-align: center; padding: 60px 30px;
+        grid-column: 1 / -1;
+    }
+    .reviews-empty-state i { font-size: 48px; color: #cbd5e1; display: block; margin-bottom: 16px; }
+    .reviews-empty-state h3 { font-size: 1.2rem; font-weight: 700; color: #64748b; margin-bottom: 8px; }
+    .reviews-empty-state p { font-size: 13px; color: #94a3b8; }
+
+    .reviews-load-more-wrap { text-align: center; }
+    .reviews-load-more {
+        padding: 14px 40px; background: white; border: 2px solid #e2e8f0;
+        border-radius: 50px; font-size: 14px; font-weight: 600;
+        cursor: pointer; color: #475569; transition: all 0.2s;
+        font-family: 'Poppins', sans-serif;
+    }
+    .reviews-load-more:hover { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+
+    @media (max-width: 768px) {
+        .reviews-section { padding: 50px 20px; }
+        .reviews-header { flex-direction: column; }
+        .reviews-stats-box { width: 100%; }
+        .reviews-header-left h2 { font-size: 1.5rem; }
+        .reviews-grid { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div style="padding-bottom: 10px;">
+            <img src="img/logo FH black.png" class="nav-logo" alt="FixHub Logo" style="height: 40px !important; width: auto; object-fit: cover;">
+        </div>
+        <ul class="icon_menu">
+            <li>
+                <a href="#beranda" data-i18n="home">Beranda</a>
+            </li>
+            <li>
+                <a href="#tentang" data-i18n="about_us">Tentang Kami</a>
+            </li>
+            <li>
+                <a href="#diagnosa" data-i18n="diagnose">Diagnosa</a>
+            </li>
+            <li>
+                <a href="#blog" data-i18n="blog">Blog</a>
+            </li>
+            <li>
+                <a href="location.html" data-i18n="location">Lokasi</a>
+            </li>
+        </ul>
+
+        <div class="nav-search-wrap" id="navSearchWrap">
+            <div class="nav-search-box">
+                <i class="fas fa-search nav-search-icon"></i>
+                <input
+                    type="text"
+                    id="navSearchInput"
+                    class="nav-search-input"
+                    placeholder="Cari produk atau artikel..."
+                    data-i18n="search_placeholder"
+                    autocomplete="off"
+                    oninput="handleNavSearch(this.value)"
+                    onfocus="handleNavSearch(this.value)"
+                >
+                <button class="nav-search-clear" id="navSearchClear" onclick="clearNavSearch()" style="display:none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="nav-search-dropdown" id="navSearchDropdown">
+                
+            </div>
+        </div>
+
+        <ul class="icon_kanan">
+            <li style="position: relative;">
+                <i class="fas fa-shopping-cart" onclick="toggleCart()" style="cursor: pointer;"></i>
+                <span id="cartBadge" style="display: none; position: absolute; top: -5px; right: -8px; background-color: #ff4757; color: white; border-radius: 50%; padding: 2px 5px; font-size: 10px; font-weight: bold;">0</span>
+            </li>
+            <li style="position: relative;">
+                <i class="fas fa-bell" onclick="toggleNotif()" style="cursor: pointer;"></i>
+                <span id="notifBadge" style="display: none; position: absolute; top: 0px; right: -2px; width: 10px; height: 10px; background-color: #ff4757; border-radius: 50%; border: 2px solid #fff;"></span>
+            </li>
+            <li>
+                <i class="fas fa-user" onclick="toggleProfile()" style="cursor: pointer;"></i>
+            </li>
+        </ul>
+
+    </nav>
+    <div class="black-overlay"></div>
+
+    <div class="home-dg">
+        <h4>Pilih Jenis Perangkat Anda</h4>
+        <hr class="dg-garis">
+        <a href="#" onclick="dgClose()" class="dg-close">x</a>
+        <div class="dg-ctn">
+            <div class="dg-item">
+                <img onclick="laptop()" src="img/laptop.png" alt="Gambar Laptop"><h3>Laptop</h3>
+            </div>
+            <div class="dg-item">
+                <img onclick="hp()" src="img/hp.png" alt="Gambar Laptop"><h3>Ponsel</h3>
+            </div>
+            <div class="dg-item">
+                <img onclick="pc()" src="img/pc2.png" alt="Gambar Laptop"><h3>Komputer</h3>
+            </div>
+            <div class="dg-item">
+                <img onclick="kamera()" src="img/kameraa.png" alt="Gambar Laptop"><h3>Kamera</h3>
+            </div>
+            <div class="dg-item">
+                <img onclick="mouse()" src="img/mouse.png" alt="Gambar Laptop"><h3>Mouse</h3>
+            </div>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar" style="z-index: 10000000 !important;">
+        <div class="cart-header">
+            <h3 data-i18n="my_cart">Keranjang Saya</h3>
+            <i class="fas fa-times" onclick="toggleCart()" style="cursor: pointer; font-size: 20px;"></i>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-i18n="total">Total</span>: <span id="cartTotalPrice">Rp 0</span></div>
+            <button class="btn-checkout" onclick="cartCheckout()" data-i18n="buy_now">Beli Sekarang</button>
+        </div>
+    </div>
+
+    <div class="profile-overlay" onclick="toggleProfile()"></div>
+    <div class="profile-sidebar" id="profileSidebar">
+        <div class="profile-header">
+            <div class="user-initial" id="userInitial">U</div>
+            <div class="profile-info">
+                <h4 id="profileName">Loading...</h4>
+                <p id="profileEmail">Loading...</p>
+            </div>
+            <span class="online-dot"></span>
+        </div>
+        
+        <ul class="profile-menu">
+            <li>
+                <a href="#" onclick="openModal('modalProfile'); return false;">
+                    <div class="menu-left">
+                        <i class="bx bx-user"></i>
+                        <span data-i18n="profile">Profil</span>
+                    </div>
+                    <i class="bx bx-chevron-right arrow-right"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <div class="menu-left">
+                        <i class="bx bx-search"></i>
+                        <span data-i18n="show_online_status">Tampilkan Status Online</span>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="onlineStatus" checked>
+                        <label for="onlineStatus"></label>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="openModal('modalHistory'); return false;">
+                    <div class="menu-left">
+                        <i class="bx bx-bar-chart-alt-2"></i>
+                        <span data-i18n="diagnose_history">Riwayat Diagnosa</span>
+                    </div>
+                    <i class="bx bx-chevron-right arrow-right"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="openModal('modalPayment'); return false;">
+                    <div class="menu-left">
+                        <i class="bx bx-wallet"></i>
+                        <span data-i18n="payment">Pembayaran</span>
+                    </div>
+                    <i class="bx bx-chevron-right arrow-right"></i>
+                </a>
+            </li>
+            
+            <hr class="profile-divider">
+            
+            <li>
+                <a href="#" onclick="openModal('modalSettings'); return false;">
+                    <div class="menu-left">
+                        <i class="bx bx-cog"></i>
+                        <span data-i18n="settings">Pengaturan</span>
+                    </div>
+                    <i class="bx bx-chevron-right arrow-right"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#a" style="pointer-events: none;">
+                    <div class="menu-left">
+                        <i class="bx bx-globe"></i>
+                        <span data-i18n="language">Bahasa</span>
+                    </div>
+                    <div style="pointer-events: auto;">
+                        <select id="langSelect" onchange="changeLanguage(this.value)" style="padding: 2px 5px; border-radius: 4px; border: 1px solid #ddd; background: #fff; cursor: pointer;">
+                            <option value="id">ID</option>
+                            <option value="en">EN</option>
+                        </select>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <div class="menu-left">
+                        <i class="bx bx-moon"></i>
+                        <span data-i18n="dark_mode">Mode Gelap</span>
+                    </div>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="darkMode">
+                        <label for="darkMode"></label>
+                    </div>
+                </a>
+            </li>
+            
+            <hr class="profile-divider">
+            
+            <li>
+                <a href="help.html">
+                    <div class="menu-left">
+                        <i class="bx bx-help-circle"></i>
+                        <span data-i18n="help">Bantuan</span>
+                    </div>
+                    <i class="bx bx-chevron-right arrow-right"></i>
+                </a>
+            </li>
+            <li>
+                <a href="report-bug.html">
+                    <div class="menu-left">
+                        <i class="bx bx-group"></i>
+                        <span data-i18n="bug_report">Laporan Bug</span>
+                    </div>
+                    <i class="bx bx-chevron-right arrow-right"></i>
+                </a>
+            </li>
+            
+            <hr class="profile-divider">
+            
+            <li>
+                <a href="#" class="logout-btn" onclick="logout(); return false;">
+                    <div class="menu-left">
+                        <i class="bx bx-log-out" style="color: #ff7675;"></i>
+                        <span style="color: #ff7675;" data-i18n="logout">Keluar</span>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="notif-overlay" onclick="toggleNotif()"></div>
+    <div class="notif-sidebar" id="notifSidebar">
+        <div class="profile-header" style="border-bottom: 1px solid #eee; margin-bottom: 10px;">
+            <i class="fas fa-bell" style="font-size: 24px; color: #2C60CE; margin-right: 15px;"></i>
+            <h2 data-i18n="notifications">Notifikasi</h2>
+        </div>
+        <div class="notif-body" id="notifList" style="flex-grow: 1; overflow-y: auto; padding-top: 10px;">
+             
+             <p style="text-align: center; color: #888; font-size: 14px;" data-i18n="no_notifications">Belum ada notifikasi.</p>
+        </div>
+    </div>
+    <main>
+        <section class="home" id="beranda">
+            <div class="home-left">
+                <h1 data-i18n="smart_diagnose">
+                    Diagnosa Pintar. <br> Perbaikan <br> Cepat
+                </h1>
+                <p data-i18n="smart_diagnose_desc">
+                    Gadget rusak? Jangan panik. Ceritakan keluhan PC, Laptop, atau Smartphone Anda pada asisten pintar
+                    kami dan temukan solusinya dalam hitungan detik.
+                </p>
+                <a class="home-btn" onclick="ggMenu()" href="#" data-i18n="check_now">Cek Kerusakan Sekarang <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="home-right">
+                <div class="home-content">
+                    <img src="img/heroBanner.png" style="z-index: 100 !important;" width="100%" alt="Gambar Mos">
+                </div>
+            </div>
+
+        <div class="bola"></div>
+        <div class="bola2"></div>
+        <div class="bola3"></div>
+        </section>
+        <div id="tentang" class="about-us">
+            <section class="about-right">
+                <img class="about-img" src="img/aboutUs.jpg" alt="">
+            </section>
+            <section class="about-left">
+                <span class="about-title1" style="font-weight: lighter; align-items: center;"><i class="bx bx-user"
+                        style="font-size: large;"></i><span style="color: #3950ff; font-weight: bold;" data-i18n="about_us">Tentang Kami</span></span>
+                <h1 data-i18n="about_title">
+                    Mengembalikan Peforma, Menyelamatkan <span style="color: #3950ff;">Harimu</span>
+                </h1>
+                <p data-i18n="about_desc">
+                    Kami adalah pusat layanan perbaikan komputer dan gadget yang memadukan keahlian teknis dengan
+                    pelayanan pelanggan yang prima. Dengan pengalaman menangani berbagai masalah perangkat keras dan
+                    lunak, FixHub berdedikasi untuk mengembalikan gadget Anda ke kondisi optimalnya, memastikan
+                    pekerjaan Anda kembali berjalan lancar tanpa hambatan.
+                </p>
+                <div class="about-cta">
+                    <a href="#" class="cta-more" data-i18n="learn_more">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+                    <a href="location.html" class="cta-contact" data-i18n="contact_us">Hubungi Kami <i class="bx bx-phone"></i></a>
+                </div>
+            </section>
+        </div>
+
+        <div class="service-container" id="diagnosa">
+            <div class="srv-title">
+                <h1 data-i18n="choose_device">Pilih Perangkat Anda</h1>
+                <p>Pilih perangkat anda yang ingin diperbaiki menggunakan sistem AI yang mahir</p>
+            </div>
+            <div class="srv-ctn">
+                <div class="srv-item">
+                    <img src="img/laptop.png" onclick="laptop()" alt=""><p data-i18n="laptop">Laptop</p>
+                </div>
+                <div class="srv-item">
+                    <img src="img/hp.png" onclick="hp()" alt=""><p data-i18n="phone">Ponsel</p>
+                </div>
+                <div class="srv-item">
+                    <img src="img/pc2.png" onclick="pc()" alt=""><p data-i18n="computer">Komputer</p>
+                </div>
+                <div class="srv-item">
+                    <img src="img/camera.png" onclick="kamera()" alt=""><p data-i18n="camera">Kamera</p>
+                </div>
+                <div class="srv-item">
+                    <img src="img/mouse.png" onclick="mouse()" alt=""><p data-i18n="mouse">Mouse</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dokterUnggulan">
+            <div class="doc-text">
+                <h1 data-i18n="top_techs">Teknisi Unggulan Kami</h1>
+                <p data-i18n="top_techs_desc">Teknisi ini Sudah sangat berpengalaman dalam bidang mereka, mereka sudah mengabdi di <span
+                        style="letter-spacing: 2px; font-weight: 700; font-size: xx-small;"><span
+                            style="color:#4A51C9;">Fix</span><span style="color:black;">Hub</span> </span> lebih dari 10
+                    tahun <br> Mereka sudah sangat dipercayai oleh pelanggan kita</p>
+            </div>
+
+            <div class="doc-container">
+                <section class="doc-card">
+                    <img src="img/org1bg.png" alt="dokter1">
+                    <div class="doc-overlay1">
+                        <h4>Baskara Adi Wijaya</h4>
+                        <p>Spesialis Perangkat HandPhone</p>
+                        <div class="doc-sosmed">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <i class="fa-brands fa-twitter"></i>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                    </div>
+                </section>
+                <section class="doc-card">
+                    <img src="img/org2bg.png" alt="dokter1">
+                    <div class="doc-overlay1">
+                        <h4>Arkananta Putra, S.T.</h4>
+                        <p>Spesialis Kamera</p>
+                        <div class="doc-sosmed">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <i class="fa-brands fa-twitter"></i>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                    </div>
+                </section>
+                <section class="doc-card">
+                    <img src="img/org3bg.png" alt="dokter1">
+                    <div class="doc-overlay1">
+                        <h4>Siti Nurhaliza A.Ma.</h4>
+                        <p>Spesialis Komputer</p>
+                        <div class="doc-sosmed">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <i class="fa-brands fa-twitter"></i>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                    </div>
+                </section>
+                <section class="doc-card">
+                    <img src="img/org4bg.png" alt="dokter1">
+                    <div class="doc-overlay1">
+                        <h4>Rangga Raditya S.T.</h4>
+                        <p>Spesialis Laptop</p>
+                        <div class="doc-sosmed">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <i class="fa-brands fa-twitter"></i>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="doc-ctaC">
+                <a class="doc-cta" href="teknisi/index.html" data-i18n="see_all_techs">Lihat Semua Teknisi <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- ★ REVIEW SECTION ★ -->
+        <section class="reviews-section" id="ulasan">
+            <div class="reviews-header">
+                <div class="reviews-header-left">
+                    <div class="reviews-badge" data-i18n="user_reviews_badge">⭐ Ulasan Nyata Pengguna</div>
+                    <h2 data-i18n="user_reviews_title">Apa Kata Mereka yang Sudah Mencoba?</h2>
+                    <p data-i18n="user_reviews_desc">Rating dan ulasan otentik dari pengguna yang telah menggunakan fitur Diagnosa AI FixHub</p>
+                </div>
+                <div class="reviews-stats-box" id="reviewsStatsBox">
+                    <div class="reviews-stat-big" id="reviewsAvgBig">—</div>
+                    <div class="reviews-stat-stars" id="reviewsStarDisplay">☆☆☆☆☆</div>
+                    <div class="reviews-stat-count" id="reviewsTotalCount">0 ulasan</div>
+                    <div class="reviews-dist" id="reviewsDistribution"></div>
+                </div>
+            </div>
+
+            <div class="reviews-filter-bar">
+                <button class="rev-filter-btn active" data-filter="all" onclick="filterReviews(this)" data-i18n="all_reviews">Semua</button>
+                <button class="rev-filter-btn" data-filter="5" onclick="filterReviews(this)">★★★★★</button>
+                <button class="rev-filter-btn" data-filter="4" onclick="filterReviews(this)">★★★★</button>
+                <button class="rev-filter-btn" data-filter="3" onclick="filterReviews(this)">★★★</button>
+                <button class="rev-filter-btn" data-filter="laptop" onclick="filterReviews(this)"><i class="fas fa-laptop"></i> Laptop</button>
+                <button class="rev-filter-btn" data-filter="hp" onclick="filterReviews(this)"><i class="fas fa-mobile-alt"></i> HP</button>
+                <button class="rev-filter-btn" data-filter="pc" onclick="filterReviews(this)"><i class="fas fa-desktop"></i> PC</button>
+            </div>
+
+            <div class="reviews-grid" id="reviewsGrid">
+                <div class="reviews-empty-state" id="reviewsEmpty">
+                    <i class="fas fa-star-half-alt"></i>
+                    <h3 data-i18n="no_reviews_yet">Belum Ada Ulasan</h3>
+                    <p data-i18n="no_reviews_desc">Jadilah yang pertama memberikan ulasan setelah mencoba fitur Diagnosa AI!</p>
+                </div>
+            </div>
+
+            <div class="reviews-load-more-wrap" id="revLoadMoreWrap" style="display:none;">
+                <button class="reviews-load-more" onclick="loadMoreReviews()" data-i18n="load_more_reviews">Tampilkan Lebih Banyak</button>
+            </div>
+        </section>
+
+        <section class="store-section" id="toko">
+            <div class="store-title">
+                <h1 data-i18n="shop_components">Belanja Komponen & Sparepart</h1>
+                <p data-i18n="shop_components_desc">Temukan komponen berkualitas untuk perangkat Anda</p>
+            </div>
+            
+            <div class="category-filters">
+                <button class="cat-btn active" data-filter="all" data-i18n="all_products">Semua Produk</button>
+                <button class="cat-btn" data-filter="penyimpanan" data-i18n="ssd_hdd">SSD/HDD</button>
+                <button class="cat-btn" data-filter="ram" data-i18n="ram">RAM</button>
+                <button class="cat-btn" data-filter="baterai" data-i18n="battery">Baterai</button>
+                <button class="cat-btn" data-filter="layar" data-i18n="monitor">Monitor</button>
+                <button class="cat-btn" data-filter="aksesoris" data-i18n="internal_acc">Aksesoris Internal</button>
+                <button class="cat-btn" data-filter="mikro" data-i18n="micro_comp">Komponen Mikro</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                
+            </div>
+        </section>
+
+        <section class="sectionBlog" id="blog">
+            <div class="blogTitle">
+                <h1 data-i18n="tips_tricks">Tips & Trik untuk Gadget Anda</h1>
+                <p data-i18n="tips_tricks_desc">Edukasikan diri Anda untuk penanganan yang lebih tepat.</p>
+            </div>
+            
+            <div class="blogContent" id="page-1">
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog1.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Jangan Tunggu Mati Total! Kenali 5 Tanda Fatal Laptop Kamu Wajib Segera Dibawa ke Tempat Servis</h3>
+                        <p>Kipas berisik, cepat panas, hingga sering mati mendadak adalah jeritan minta tolong dari laptopmu. Ketahui tanda-tanda kerusakan awal ini sebelum komponen penting seperti motherboard ikut terbakar dan memakan biaya jutaan</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>14 Maret 2026</span>
+                        <a href="Blog/blog1.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog2.png" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Rahasia Baterai Awet Bertahun-tahun: Mengupas Mitos vs Fakta Cara Charging Laptop yang Benar</h3>
+                        <p>Masih sering mencabut charger saat baterai 100% atau menunggu sampai laptop mati total? Temukan fakta sebenarnya tentang kalibrasi baterai modern dan kebiasaan sepele yang diam-diam merusak umur baterai kesayanganmu</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>28 Feb 2026</span>
+                        <a href="Blog/blog2.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Perangkat Lunak</span>
+                        <img src="img/blog3.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Laptop Lelet Kayak Siput? Ini 7 Langkah Ampuh Membersihkan File Sampah di Windows Tanpa Hapus Data</h3>
+                        <p>Tidak perlu buru-buru install ulang. Tumpukan cache, file temporary, dan sisa update Windows yang menumpuk bisa membuat sistem menjadi sangat lambat. Ikuti panduan aman ini untuk melegakan penyimpanan perangkatmu</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>31 Maret 2026</span>
+                        <a href="Blog/blog3.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Perangkat Keras</span>
+                        <img src="img/blog4.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Dilema SSD vs HDD: Kenapa Beralih ke SSD Adalah Keputusan Terbaik untuk Menyelamatkan Laptop Jadulmu</h3>
+                        <p>Masih menggunakan hard disk mekanik konvensional? Ketahui bagaimana teknologi SSD mampu mempercepat proses booting dan multitasking hingga 10 kali lipat, dan mengapa ini adalah investasi paling sepadan untuk</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>10 April 2026</span>
+                        <a href="Blog/blog4.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Panduan</span>
+                        <img src="img/blog5.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Apakah RAM 4GB Masih Relevan di 2024? Panduan Lengkap Memilih Kapasitas RAM Sesuai Kebutuhanmu</h3>
+                        <p>Banyak aplikasi modern yang kini rakus memori. Jika laptopmu sering hang saat membuka banyak tab browser atau aplikasi desain, mungkin sudah saatnya upgrade. Simak perbandingan performa RAM 4GB, 8GB, hingga 16GB.</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>20 Maret 2026</span>
+                        <a href="Blog/blog5.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog6.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Merakit PC Gaming Impian dengan Budget Terbatas: Tips Jitu Memilih Komponen Bekas yang Berkualitas</h3>
+                        <p>Punya dana mepet tapi ingin main game dengan lancar? Jangan asal beli komponen bekas. Pelajari cara mengecek kondisi fisik dan performa VGA card, processor, hingga power supply agar tidak tertipu barang rusak</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>15 Maret 2026</span>
+                        <a href="Blog/blog6.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="blogContent" style="display: none;" id="page-2">
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog7.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Gawat, Laptop Tersiram Air! Lakukan 4 Langkah Penyelamatan Ini Dalam 10 Menit Pertama Sebelum Terlambat</h3>
+                        <p>Kopi atau air minum tumpah ke keyboard? Jangan panik dan jangan mencoba menyalakannya! Kesalahan penanganan di menit pertama bisa berakibat fatal. Segera lakukan pertolongan pertama berikut ini untuk mencegah korsleting</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>14 Maret 2026</span>
+                        <a href="Blog/blog7.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog8.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Layar Tiba-tiba Blue Screen (BSOD)? Panduan Praktis Membaca Kode Error dan Cara Mudah Memperbaikinya</h3>
+                        <p>Layar biru kematian seringkali membuat pengguna panik. Padahal, layar tersebut memberikan petunjuk kode khusus seperti 'CRITICAL_PROCESS_DIED' yang bisa membantumu menemukan akar masalahnya. Simak cara mendiagnosanya...</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>28 Feb 2026</span>
+                        <a href="Blog/blog8.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog9.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Koneksi Wi-Fi Laptop Sering Putus-Nyambung Sendiri? Atasi dengan 5 Pengaturan Windows Berikut Ini</h3>
+                        <p>Internet lancar di HP tapi selalu ngadat di laptop? Masalah ini kerap kali disebabkan oleh bentrok driver atau pengaturan power management yang keliru. Jangan panggil provider internet dulu, coba langkah praktis ini...</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>31 Maret 2026</span>
+                        <a href="Blog/blog9.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog10.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Windows 10 vs Windows 11: Haruskah Kamu Upgrade Sekarang? Kenali Kelebihan, Kekurangan, dan Syaratnya</h3>
+                        <p>Tampilan baru Windows 11 memang menggoda, namun apakah performanya lebih baik dari pendahulunya yang sudah stabil? Sebelum menekan tombol update, perhatikan isu kompabilitas, syarat keamanan TPM 2.0, dan fitur barunya...</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>10 April 2026</span>
+                        <a href="Blog/blog10.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Panduan</span>
+                        <img src="img/blog11.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Bahaya Mengintai di Balik Software Bajakan: Lebih Dari Sekadar Malware, Data Pribadi dan Perbankanmu Jadi Taruhan</h3>
+                        <p>Memakai aplikasi crack demi menghemat lisensi tahunan? Pikirkan ulang. Para peretas seringkali menyisipkan ransomware atau keylogger tersembunyi yang bisa mencuri kata sandi hingga menguras saldo rekening tanpa disadari...</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>20 Maret 2026</span>
+                        <a href="Blog/blog11.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="blogCard">
+                    <div class="blogImg">
+                        <span class="tag">Edukasi</span>
+                        <img src="img/blog12.jpg" alt="">
+                    </div>
+                    <div class="blogText">
+                        <h3>Mitos Perbaikan Mandiri (DIY): Mengapa Menggunakan Jasa Teknisi Profesional Tetap Jauh Lebih Murah dan Aman</h3>
+                        <p>Menonton tutorial di internet memang terlihat mudah, namun membongkar perangkat mahal tanpa alat yang standar berisiko mematahkan komponen sensitif. Ketahui alasan mengapa servis mandiri seringkali memperparah kerusakan...</p>
+                    </div>
+                    <div class="blog-cta">
+                        <span>15 Maret 2026</span>
+                        <a href="Blog/blog12.html">View Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="pagination">
+                <p>Halaman</p>
+                <button id="btn-1" class="page-btn active" onclick="gantiHalaman(1)">1</button>
+                <button id="btn-2" class="page-btn" onclick="gantiHalaman(2)">2</button>
+            </div>
+
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="col1">
+                <img src="img/logo FH.png" class="logofh" alt="">
+                <br><br>
+
+                <p data-i18n="footer_desc">Platform sistem pakar terintegrasi yang dirancang khusus untuk memberikan solusi diagnosis instan bagi berbagai permasalahan perangkat elektronik Anda.
+                </p>
+            </div>
+            <div class="col2">
+                <h3 data-i18n="quick_links">Tautan Cepat</h3>
+                <ul>
+                    <li><a href="#beranda" data-i18n="home">Beranda</a></li>
+                    <li><a href="#tentang" data-i18n="about_us">Tentang Kami</a></li>
+                    <li><a href="#diagnosa" data-i18n="diagnose">Diagnosis</a></li>
+                    <li><a href="#blog" data-i18n="blog">Blog</a></li>
+                    <li><a href="location.html" data-i18n="location">Lokasi</a></li>
+                </ul>
+            </div>
+            <div class="col3">
+                <h3 data-i18n="others">Lainnya</h3>
+                <ul>
+                    <li style="cursor: pointer;"><a href="location.html" data-i18n="location">Lokasi</a></li>
+                    <li style="cursor: pointer;"><a href="help.html" data-i18n="help_center">Pusat bantuan</a></li>
+                    <li style="cursor: pointer;"><a href="faq.html" data-i18n="faq">FAQ</a></li>
+                    
+                </ul>
+            </div>
+            <div class="col4">
+                <h3 data-i18n="social_media">Media Sosial</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col5">
+            <p>© 2026 | FixHub</p>
+        </div>
+    </footer>
+    
+    <div class="custom-modal" id="modalProfile">
+        <div class="modal-content">
+            <div class="modal-header-top">
+                <i class='bx bx-chevron-left close-modal' onclick="closeModal('modalProfile')"></i>
+                <h2>My Profile</h2>
+            </div>
+            <div class="modal-body">
+                <div class="edit-pic-wrapper">
+                    <div class="edit-pic-container" onclick="document.getElementById('profileImageInput').click()">
+                        <div class="user-initial" id="modalProfInitial">U</div>
+                        <img id="modalProfImg" src="" style="display:none;" alt="Profile">
+                        <div class="edit-pic-icon"><i class='bx bxs-camera'></i></div>
+                    </div>
+                    <input type="file" id="profileImageInput" accept="image/*" style="display:none" onchange="previewProfilePic(event)">
+                </div>
+                <div class="input-group">
+                    <label>Nama / Username</label>
+                    <input type="text" id="editUserName" class="modal-input">
+                </div>
+                <div class="input-group">
+                    <label>Biodata / Deskripsi</label>
+                    <textarea id="editUserBio" class="modal-input" rows="3" placeholder="Ceritakan sedikit tentang Anda..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>No. Telepon</label>
+                    <input type="tel" id="editUserPhone" class="modal-input" placeholder="Contoh: 085792571057">
+                </div>
+                <div class="input-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea id="editUserAddress" class="modal-input" rows="2" placeholder="Jl. Contoh No. 1, Kota, Provinsi..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" id="editUserDOB" class="modal-input">
+                </div>
+                <button onclick="saveProfile()" class="modal-btn">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="modalHistory">
+        <div class="modal-content history-content" style="max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header-top">
+                <i class='bx bx-chevron-left close-modal' onclick="closeModal('modalHistory')"></i>
+                <h2>Riwayat Diagnosa</h2>
+            </div>
+            <div class="modal-body" id="historyList">
+                
+                 <p style="text-align: center; color: #888;">Belum ada riwayat diagnosa.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="modalPayment">
+        <div class="modal-content history-content" style="max-width:850px; max-height:85vh; overflow:hidden; display:flex; flex-direction:column;">
+            <div class="modal-header-top" style="flex-shrink:0;">
+                <i class='bx bx-chevron-left close-modal' onclick="closeModal('modalPayment')"></i>
+                <h2>Riwayat Pembelian</h2>
+            </div>
+
+            <div id="paymentTabBar" style="display:flex; gap:0; border-bottom:2px solid #f1f1f1; flex-shrink:0; overflow-x:auto;">
+                <button class="pay-tab active" data-status="all"    onclick="filterPaymentTab(this)">Semua</button>
+                <button class="pay-tab" data-status="Menunggu Pembayaran" onclick="filterPaymentTab(this)">Belum Bayar</button>
+                <button class="pay-tab" data-status="Menunggu Konfirmasi" onclick="filterPaymentTab(this)">Konfirmasi</button>
+                <button class="pay-tab" data-status="Selesai"       onclick="filterPaymentTab(this)">Selesai</button>
+            </div>
+
+            <div class="modal-body" id="paymentList" style="overflow-y:auto; flex:1; padding:16px;"></div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="modalSettings">
+        <div class="modal-content">
+            <div class="modal-header-top">
+                <i class='bx bx-chevron-left close-modal' onclick="closeModal('modalSettings')"></i>
+                <h2>Pengaturan</h2>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <span style="font-size: 14px; font-weight: 500;">Notifikasi Email</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="notifEmail" checked>
+                        <label for="notifEmail"></label>
+                    </div>
+                </div>
+                <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <span style="font-size: 14px; font-weight: 500;">Izinkan Analisa Data AI</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="kumpulData" checked>
+                        <label for="kumpulData"></label>
+                    </div>
+                </div>
+                <hr style="margin: 20px 0; border-top: 1px solid #f1f1f1;">
+                <button onclick="showToast('Fitur ganti sandi akan datang di update selanjutnya!', 'info')" class="modal-btn" style="background:#555; margin-bottom: 15px;">Ganti Kata Sandi</button>
+                <button onclick="showToast('Simulasi: Akun telah dihapus.', 'error')" class="modal-btn" style="background:#e74c3c;">Hapus Akun</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckout()"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <button class="checkout-close-btn" onclick="closeCheckout()"><i class='bx bx-x'></i></button>
+        <div class="checkout-header">
+            <h2>Pengiriman & Pembayaran</h2>
+        </div>
+        <div class="checkout-container">
+            
+            <div class="checkout-left">
+                
+                <div class="checkout-section">
+                    <h3>1. Alamat Pengiriman</h3>
+                    <div class="checkout-form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="coName" placeholder="Masukkan nama Anda">
+                    </div>
+                    <div class="checkout-form-group">
+                        <label>Provinsi</label>
+                        <select id="coProvince" onchange="calculateShipping()">
+                            <option value="" disabled selected>Pilih Provinsi</option>
+                            <option value="Bali">Bali</option>
+                            <option value="Jawa Timur">Jawa Timur</option>
+                            <option value="Jawa Tengah">Jawa Tengah</option>
+                            <option value="DI Yogyakarta">DI Yogyakarta</option>
+                            <option value="Jawa Barat">Jawa Barat</option>
+                            <option value="DKI Jakarta">DKI Jakarta</option>
+                            <option value="Banten">Banten</option>
+                            <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                            <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                            <option value="Sumatera Selatan">Sumatera Selatan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="checkout-form-group">
+                        <label>Kabupaten / Kota</label>
+                        <input type="text" id="coCity" placeholder="Masukkan Kabupaten/Kota">
+                    </div>
+                    <div class="checkout-form-group">
+                        <label>Alamat Lengkap (Jalan, No Rumah, dll)</label>
+                        <textarea id="coAddress" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>2. Metode Pengiriman</h3>
+                    <div class="shipping-options">
+                        <label class="shipping-card">
+                            <input type="radio" name="shippingMethod" value="reguler" checked onchange="calculateShipping()">
+                            <div class="shipping-info">
+                                <span class="shipping-title">Reguler</span>
+                                <span class="shipping-desc">Estimasi tiba 2-3 hari kerja</span>
+                            </div>
+                            <span class="shipping-price" id="priceReguler">Rp 0</span>
+                        </label>
+                        <label class="shipping-card">
+                            <input type="radio" name="shippingMethod" value="hemat" onchange="calculateShipping()">
+                            <div class="shipping-info">
+                                <span class="shipping-title">Hemat</span>
+                                <span class="shipping-desc">Estimasi tiba: <strong id="dateHemat">...</strong></span>
+                            </div>
+                            <span class="shipping-price free-shipping">Rp 0</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>3. Metode Pembayaran</h3>
+                    <div class="payment-options">
+                        <label class="payment-card">
+                            <input type="radio" name="paymentOption" value="cod" checked onchange="toggleQrisView()">
+                            <div class="payment-info">
+                                <i class='bx bx-money'></i>
+                                <span>Bayar di Tempat (COD)</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="paymentOption" value="qris" onchange="toggleQrisView()">
+                            <div class="payment-info">
+                                <i class='bx bx-qr-scan'></i>
+                                <span>QRIS</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="qris-view" id="qrisView" style="display: none;">
+                        <p>Silakan scan QR Code di bawah menggunakan aplikasi perbankan atau e-wallet (GoPay, OVO, Dana, dll).</p>
+                        <div class="qris-image-container">
+                            
+                            <img src="https://via.placeholder.com/200x200.png?text=QRIS+Mockup" alt="QRIS" class="qris-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-right">
+                <div class="checkout-summary-box">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div class="co-product-list" id="coProductList">
+                        
+                    </div>
+                    
+                    <div class="co-divider"></div>
+
+                    <div class="co-stats">
+                        <div class="co-stat-row">
+                            <span>Subtotal Produk</span>
+                            <span id="coSubtotal">Rp 0</span>
+                        </div>
+                        <div class="co-stat-row">
+                            <span>Total Ongkos Kirim</span>
+                            <span id="coShippingCost">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="co-divider"></div>
+
+                    <div class="co-total-row">
+                        <span>Total Pembayaran</span>
+                        <span id="coTotalPayment" class="co-total-price">Rp 0</span>
+                    </div>
+
+                    <button class="co-btn-submit" onclick="processCheckout()">
+                        Bayar <span id="coBtnTotal">Rp 0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pd-overlay" id="pdOverlay" onclick="closePdModal()"></div>
+    <div class="pd-modal" id="pdModal">
+        <button class="pd-close" onclick="closePdModal()"><i class='bx bx-x'></i></button>
+
+        <div class="pd-left">
+            <div class="pd-slider">
+                <div class="pd-slides" id="pdSlides">
+                    
+                </div>
+                <button class="pd-arrow pd-prev" id="pdPrev" onclick="pdSlide(-1)"><i class='bx bx-chevron-left'></i></button>
+                <button class="pd-arrow pd-next" id="pdNext" onclick="pdSlide(1)"><i class='bx bx-chevron-right'></i></button>
+            </div>
+            <div class="pd-dots" id="pdDots"></div>
+        </div>
+
+        <div class="pd-right">
+            <span class="pd-category-badge" id="pdCategory"></span>
+            <h2 class="pd-name" id="pdName"></h2>
+
+            <div class="pd-rating-row" id="pdRatingRow"></div>
+
+            <div class="pd-price-block">
+                <span class="pd-price" id="pdPrice"></span>
+                <span class="pd-orig-price" id="pdOrigPrice"></span>
+                <span class="pd-badge" id="pdBadge"></span>
+            </div>
+
+            <div class="pd-divider"></div>
+
+            <div class="pd-specs">
+                <h4><i class='bx bx-list-ul'></i> Spesifikasi</h4>
+                <ul id="pdSpecs"></ul>
+            </div>
+
+            <div class="pd-desc">
+                <h4><i class='bx bx-info-circle'></i> Deskripsi</h4>
+                <p id="pdDesc"></p>
+            </div>
+
+            <div class="pd-divider"></div>
+
+            <div class="pd-reviews-section">
+                <h4><i class='bx bx-message-rounded-dots'></i> Penilaian Produk</h4>
+                <div class="pd-reviews-list" id="pdReviewsList">
+                    <!-- Ulasan akan di-generate oleh JS -->
+                </div>
+            </div>
+
+            <div class="pd-divider"></div>
+
+            <div class="pd-qty-row">
+                <span class="pd-qty-label">Jumlah:</span>
+                <div class="pd-qty-ctrl">
+                    <button onclick="pdChangeQty(-1)">−</button>
+                    <span id="pdQty">1</span>
+                    <button onclick="pdChangeQty(1)">+</button>
+                </div>
+            </div>
+
+            <div class="pd-actions">
+                <button class="pd-btn-cart" id="pdBtnCart" onclick="pdAddToCart()"><i class='bx bx-cart-add'></i> Tambah Keranjang</button>
+                <button class="pd-btn-buy" id="pdBtnBuy" onclick="pdBuyNow()"><i class='bx bx-bolt-circle'></i> Beli Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="rating-overlay" id="ratingOverlay" onclick="closeRatingModal()"></div>
+    <div class="rating-modal" id="ratingModal">
+        <button class="rating-close" onclick="closeRatingModal()"><i class='bx bx-x'></i></button>
+        <div class="rating-header">
+            <h2>Nilai Produk</h2>
+        </div>
+        <div class="rating-body">
+            <div class="rating-product-info">
+                <img id="ratingProductImg" src="img/ssd1.jpeg" alt="Produk">
+                <span id="ratingProductName">Nama Produk</span>
+            </div>
+            
+            <div class="rating-stars-container">
+                <p style="font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px;">Kualitas Produk</p>
+                <div class="rating-stars-wrapper" style="display: flex; align-items: center; gap: 10px;">
+                    <div class="rating-stars-input" id="ratingStarsInput">
+                        <i class='bx bx-star' data-val="1"></i>
+                        <i class='bx bx-star' data-val="2"></i>
+                        <i class='bx bx-star' data-val="3"></i>
+                        <i class='bx bx-star' data-val="4"></i>
+                        <i class='bx bx-star' data-val="5"></i>
+                    </div>
+                    <span id="ratingStarsLabel" style="font-size: 13px; color: #888; font-weight: 500;">Bagus</span>
+                </div>
+            </div>
+            
+            <div class="rating-text-container">
+                <textarea id="ratingTextInput" rows="4" placeholder="Bagikan penilaianmu tentang kualitas produk, pengemasan, dan layanan kami..."></textarea>
+                <div class="rating-suggestions">
+                    <span class="rating-pill" onclick="addCommentSuggestion(this)">Kualitas sangat baik</span>
+                    <span class="rating-pill" onclick="addCommentSuggestion(this)">Harga terjangkau</span>
+                    <span class="rating-pill" onclick="addCommentSuggestion(this)">Pengiriman cepat</span>
+                    <span class="rating-pill" onclick="addCommentSuggestion(this)">Produk original</span>
+                </div>
+            </div>
+            
+            <div class="rating-media-container">
+                <button class="rating-media-btn" onclick="document.getElementById('ratingMediaUpload').click()"><i class='bx bx-camera'></i> Tambah Foto</button>
+                <button class="rating-media-btn" onclick="document.getElementById('ratingMediaUpload').click()"><i class='bx bx-video'></i> Tambah Video</button>
+                <input type="file" id="ratingMediaUpload" style="display:none;" accept="image/*,video/*" onchange="handleFakeUpload(event)">
+            </div>
+            <div id="ratingMediaPreview" class="rating-media-preview"></div>
+            
+        </div>
+        <div class="rating-footer">
+            <button class="rating-submit-btn" onclick="submitRating()">Kirim Penilaian</button>
+        </div>
+    </div>
+
+    <!-- IMAGE ZOOM MODAL -->
+    <div class="zoom-overlay" id="zoomOverlay" onclick="closeImageZoom()"></div>
+    <div class="zoom-modal" id="zoomModal">
+        <button class="zoom-close" onclick="closeImageZoom()"><i class='bx bx-x'></i></button>
+        <img id="zoomModalImg" src="" alt="Zoom">
+    </div>
+
+    <script src="../i18n.js"></script>
+    <script src="script.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        // document.addEventListener('DOMContentLoaded', () => {
+        //     gsap.registerPlugin(ScrollTrigger);
+
+        //     gsap.from('nav .nav-links li, nav .profile-menu-container', {
+        //         y: -30, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out', clearProps: 'all'
+        //     });
+
+        //     gsap.from('.home-left > *', {
+        //         y: 50, opacity: 0, duration: 1, stagger: 0.2, ease: 'power3.out', delay: 0.2, clearProps: 'all'
+        //     });
+
+        //     gsap.from('.home-content img', {
+        //         x: 30, opacity: 0, scale: 0.8, duration: 1.2, ease: 'power3.out', delay: 0.5, clearProps: 'all'
+        //     });
+
+        //     const sections = ['.home', '.about-us', '.WCU', '.service-container', '.dokterUnggulan', '.R-ctn'];
+        //     sections.forEach(sec => {
+        //         const element = document.querySelector(sec);
+        //         if(element) {
+        //             gsap.to(element, {
+        //                 scrollTrigger: {
+        //                     trigger: element,
+        //                     start: 'top top', 
+        //                     end: 'bottom top',
+        //                     scrub: 1
+        //                 },
+        //                 y: -300, 
+        //                 opacity: 0,
+        //                 ease: 'none'
+        //             });
+        //         }
+        //     });
+
+        //     gsap.to('.bola', { scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1 }, y: -400 });
+        //     gsap.to('.bola2', { scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 2 }, y: -500 });
+        //     gsap.to('.bola3', { scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 }, y: -300 });
+
+        //     gsap.from('.about-left', { scrollTrigger: { trigger: '.about-us', start: 'top 80%' }, y: 80, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.about-right img', { scrollTrigger: { trigger: '.about-us', start: 'top 80%' }, y: 80, opacity: 0, duration: 1.2, ease: 'power3.out', clearProps: 'all' });
+
+        //     gsap.from('.WCU-title', { scrollTrigger: { trigger: '.WCU', start: 'top 90%' }, y: 50, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.WCU-kelebihan li', { scrollTrigger: { trigger: '.WCU-ctn', start: 'top 85%' }, y: 50, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.WCU-img', { scrollTrigger: { trigger: '.WCU-ctn', start: 'top 80%' }, y: 50, scale: 0.9, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'all' });
+
+        //     gsap.from('.srv-title', { scrollTrigger: { trigger: '.service-container', start: 'top 90%' }, y: 50, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.srv-item', { scrollTrigger: { trigger: '.srv-ctn', start: 'top 85%' }, y: 80, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'back.out(1.2)', clearProps: 'all' });
+
+        //     gsap.from('.doc-text', { scrollTrigger: { trigger: '.dokterUnggulan', start: 'top 90%' }, y: 50, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.doc-card', { scrollTrigger: { trigger: '.doc-container', start: 'top 85%' }, y: 80, opacity: 0, stagger: 0.2, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.doc-ctaC', { scrollTrigger: { trigger: '.doc-container', start: 'top 50%' }, y: 30, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
+
+        //     gsap.from('.card', { scrollTrigger: { trigger: '.card-container', start: 'top 85%' }, y: 80, opacity: 0, stagger: 0.2, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('.R-ctn .card', { scrollTrigger: { trigger: '.R-ctn', start: 'top 85%' }, y: 80, opacity: 0, stagger: 0.2, duration: 0.8, ease: 'power3.out', clearProps: 'all' });
+        //     gsap.from('footer > div', { scrollTrigger: { trigger: 'footer', start: 'top 95%' }, y: 30, opacity: 0, stagger: 0.1, duration: 1, ease: 'power2.out', clearProps: 'all' });
+        // });
+    </script>
+    <!-- FixHub AI Chatbot Widget -->
+    <script src="chatbot.js"></script>
+</body>
+</html>

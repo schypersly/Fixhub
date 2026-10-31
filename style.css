@@ -1,0 +1,750 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins'; 
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    background: url('gambar/bekron.png'), linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1; 
+    width: 100%;
+}
+
+.login-card {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.3) 0%, rgba(63, 163, 213, 0.4) 100%);
+    border-radius: 20px;
+    
+    width: 90%;
+    max-width: 55%;
+    height: 60%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(15px);
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+.login-left{
+    width: 50%;
+    height: 100%;
+    background-color: rgb(239, 239, 239);
+    padding: 50px 40px ;
+    position: relative;
+    padding-top: 30px;
+    text-align: center;
+}
+.login-left h2{
+    font-size: xx-large;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.login-left input{
+    width: 90%;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin: 10px 15px;
+    z-index: 10;
+    background-color: transparent;
+    transition: all 0.5s ease;
+}
+
+.login-left-content{
+    padding: 10px 20px;
+    position: absolute;
+    width: 80%;
+    
+    
+}
+.plc-holder-login ,.plc-holder-login2{
+    position: absolute;
+    font-size: small;
+    left: 13%;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+.email:focus ~ .plc-holder-login, .email:valid ~ .plc-holder-login{
+    transform: translateY(-100%) scale(0.9);
+    background-color: white;
+    z-index: 11;
+}
+.pw:focus ~ .plc-holder-login2, .pw:valid ~ .plc-holder-login2{
+    transform: translateY(-100%) scale(0.9);
+    background-color: white;
+    z-index: 11;
+}
+.plc-holder-sign ,.plc-holder-sign2, .plc-holder-sign1{
+    position: absolute;
+    font-size: small;
+    left: 13%;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+.username:focus ~ .plc-holder-sign, .username:valid ~ .plc-holder-sign{
+    transform: translateY(-100%) scale(0.9);
+    background-color: white;
+    z-index: 11;
+}
+.email2:focus ~ .plc-holder-sign1, .email2:valid ~ .plc-holder-sign1{
+    transform: translateY(-100%) scale(0.9);
+    background-color: white;
+    z-index: 11;
+}
+.pw2:focus ~ .plc-holder-sign2, .pw2:valid ~ .plc-holder-sign2{
+    transform: translateY(-100%) scale(0.9);
+    background-color: white;
+    z-index: 11;
+}
+.garis{
+    width: 100%;
+    margin-top: 10px;
+    
+    color: #000000;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+.garis p{
+    font-size: small;
+    margin: 5px;
+}
+.garis hr{
+    width: 26.9%;
+    margin: 0px 0px;
+}
+.input-container{
+    display: flex;
+    align-items: center;
+}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+.login-right{
+    width: 50%;
+    height: 100%;
+    background-color: rgb(239, 239, 239);
+    padding: 50px 40px ;
+    border-radius: 0px 20px 20px 0px;
+    z-index: 10;
+    position: relative;
+    overflow-y: scroll;
+    padding-top: 30px;
+    text-align: center;
+}
+.login-right h2{
+    font-size: xx-large;
+    font-weight: 600;
+    margin-bottom: 0px;
+    margin-top: 0px;
+}
+.login-right input{
+    width: 90%;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin: 10px 15px;
+}
+
+.login-right-content{
+    padding: 10px 20px;
+    position: absolute;
+    width: 80%;
+}
+.login-tumpukan{
+    width: 50%;
+    height: 100%;
+    background: linear-gradient( blue,rgb(0, 110, 255), rgb(0, 166, 255));
+    text-align: center;
+    color: white;
+    /* padding-top: 150px !important; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border-radius: 0px 20px 20px 0px;
+    position: absolute;
+    right: 0;
+    z-index: 11;
+}
+.login-tumpukan h2{
+    font-size: xx-large;
+}
+.login-tumpukan h5{
+    font-weight: 100;
+    margin-bottom: 40px;
+    
+}
+.sign-btn, .sign-btn2{
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 20px;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.sign-btn:hover, .sign-btn2:hover{
+    transform: translateY(-2px) scale(1.1); 
+    background-color: white;
+    color: rgb(0, 72, 255);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+.login-cta{
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+}
+.login-platform{
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    justify-content: center;
+}
+.login-cta2 {
+    width: 90%; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 15px; 
+}
+.login-google{
+    display: inline-block;
+    padding: 10px 20px;
+    
+    border: 1px solid black;
+    text-decoration: none;
+    
+    width: 5%;
+    margin-top: 10px;
+    transition: all 0.5s ease;
+    border-radius: 50%;
+}
+.sign-google{
+    display: inline-block;
+    padding: 10px 20px;
+    
+    border: 1px solid black;
+    text-decoration: none;
+    
+    width: 100%;
+    margin-top: 10px;
+    transition: all 0.5s ease;
+    border-radius: 5px;
+}
+.login-github{
+    display: inline-block;
+    padding: 10px 20px;
+    
+    border: 1px solid black;
+    text-decoration: none;
+    
+    width: 10%;
+    margin-top: 10px;
+    transition: all 0.5s ease;
+    border-radius: 50%;
+    text-align: center;
+}
+.login-guest{
+    display: inline-block;
+    padding: 10px 20px;
+    
+    border: 1px solid black;
+    text-decoration: none;
+    
+    width: 10%;
+    margin-top: 10px;
+    transition: all 0.5s ease;
+    border-radius: 50%;
+}
+.login-google:hover, .login-github:hover, .login-guest:hover{
+    
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0px 10px 20px rgba(81, 81, 81, 0.304);
+
+}
+.showPW-box {
+    display: flex;
+    align-items: center;
+    gap: 5px; 
+    font-size: 13px; 
+    cursor: pointer; 
+}
+
+.showPw-check, .showPw-check2 {
+    width: 15px !important; 
+    height: 15px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+}
+.showPw-check:checked{
+    background-color:#123fd4;
+}
+.showPw-text{
+    
+    background-color: #123fd4;
+    display: inline-block;
+}
+.input-container i{
+    position: absolute;
+    right: 15%;
+}
+.login-btn, .sign-btn3{
+    background: rgb(0, 72, 255);
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    padding: 8px 30px;
+    width: 100%;
+    margin-top: 15px;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.login-btn:hover, .sign-btn3:hover{
+    transform: translateY(-2px) scale(1.05);
+    background: rgb(0, 110, 255);
+    color: white;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 5px 15px rgba(0, 110, 255, 0.9);
+}
+.forgot-pw{
+    color: blue;
+    font-size: small;
+}
+
+.tumpukan-content2{
+    
+    position: absolute;
+    transform: translateX(-800px);
+    top: 34%;
+}
+.tumpukan-content-animasi2{
+    animation: pindahText2 0.6s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-tumpukan-animasi{
+    animation: pindah 0.6s ease forwards !important;
+    transition: all 1s ease;
+}
+.tumpukan-content-animasi{
+    animation: pindahText 0.6s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-R-Ctn-Anm{
+    animation: pindahFormR 0.8s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-L-Ctn-Anm{
+    animation: pindahFormL 0.8s ease forwards !important;
+    transition: all 1s ease;
+}
+.sign-title-anm{
+    animation: pindahTitleR 0.7s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-title-anm{
+    animation: pindahTitleL 0.7s ease forwards !important;
+    transition: all 1s ease;
+}
+@keyframes pindah{
+    0%{
+        transform: translateX(0px) scaleX(1);
+    }
+    
+    100%{
+        transform: translateX(-100%) scaleX(1);
+        border-radius: 20px 0px 0px 20px;
+    }
+}
+@keyframes pindahText{
+    0%{
+        transform: translateX(0px) scaleX(1);
+    }
+    100%{
+        transform: translateX(800px);
+        opacity: 0;
+    }
+}
+@keyframes pindahFormR{
+    0%{
+        transform: translateX(-100%) scaleX(1);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+@keyframes pindahFormL{
+    0%{
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+    100%{
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+@keyframes pindahTitleR{
+    0%{
+        transform: translateX(-100%) scaleX(1);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+@keyframes pindahTitleL{
+    0%{
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+    100%{
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+@keyframes pindahText2{
+    0%{
+        transform: translateX(-800px) scaleX(1);
+    }
+    100%{
+        transform: translateX(0%);
+        opacity: 1;
+        display: inline-block;
+        
+    }
+}
+.login-tumpukan-animasi2{
+    animation: pindah2 0.6s ease forwards !important;
+    transition: all 1s ease;
+}
+
+.tumpukan-content-animasi3{
+    animation: pindahText3 0.6s ease forwards !important;
+    transition: all 1s ease;
+}
+.tumpukan-content-animasi4{
+    animation: pindahText4 0.6s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-R-Ctn-Anm2{
+    animation: pindahFormR2 0.8s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-L-Ctn-Anm2{
+    animation: pindahFormL2 0.8s ease forwards !important;
+    transition: all 1s ease;
+}
+.sign-title-anm2{
+    animation: pindahTitleR2 0.7s ease forwards !important;
+    transition: all 1s ease;
+}
+.login-title-anm2{
+    animation: pindahTitleL2 0.7s ease forwards !important;
+    transition: all 1s ease;
+}
+@keyframes pindah2{
+    0%{
+        transform: translateX(-100%) scaleX(1);
+        border-radius: 20px 0px 0px 20px;
+    }
+    
+    100%{
+        transform: translateX(0) scaleX(1);
+        border-radius: 0px 20px 20px 0px;
+    }
+}
+@keyframes pindahText3{
+    0%{
+        transform: translateX(80px) scaleX(1);
+    }
+    100%{
+        transform: translateX(-800px);
+        opacity: 0;
+        display: inline-block;
+        
+    }
+}
+@keyframes pindahText4{
+    0%{
+        transform: translateX(800px) scaleX(1);
+    }
+    100%{
+        transform: translateX(0px);
+        opacity: 1;
+        display: inline-block;
+        
+    }
+}
+@keyframes pindahFormR2{
+    0%{
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+    100%{
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+@keyframes pindahFormL2{
+    0%{
+        transform: translateX(100%) scaleX(1);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+@keyframes pindahTitleR2{
+    0%{
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+    100%{
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+@keyframes pindahTitleL2{
+    0%{
+        transform: translateX(100%) scaleX(1);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+
+
+.error-text,.error-text1, .error-text2, .error-text3, .error-text4, .error-text5, .error-text6{
+    color: red;
+    font-size: small;
+    margin-left: 20px;
+    margin: 0px;
+    display: inline-block;
+    display: none;
+}
+
+.forgot-ctn{
+    position: relative;
+    width: 35%;
+    
+    display: none;
+    flex-direction: column;
+    background-color: white;
+    box-shadow: 0px 15px 20px rgba(52, 52, 52, 0.338);
+    z-index: 10000;
+    padding: 50px;
+    justify-self: center;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #000000;
+    
+}
+.forgot-box{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    
+}
+.forgot-box h2{
+    margin-bottom: 10px;
+}
+.forgot-box p{
+    font-size: medium;
+    margin-bottom: 8px;
+}
+.forgot-box input{
+    width: 70%;
+    padding: 7px;
+    border-radius: 10px;
+    border: 1px solid black;
+    margin-bottom: 10px;
+}
+.fg-email{
+    margin-top: 15px;
+}
+
+.fg-cta{
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background-color: #123fd4;
+    
+    padding: 10px;
+    text-align: center;
+    width: 50%;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+.fg-cta:hover{
+    background-color: #2e5efa;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 5px 15px rgba(18, 63, 212, 0.9);
+}
+
+.fg-close{
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    text-decoration: none;
+    color: black;
+    font-size: larger;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.fg-close:hover{
+    transform: scale(1.3);
+}
+
+.code-ctn{
+    position: relative;
+    width: 35%;
+    display: none;
+    
+    flex-direction: column;
+    background-color: white;
+    box-shadow: 0px 15px 20px rgba(52, 52, 52, 0.338);
+    z-index: 10000;
+    padding: 50px;
+    justify-self: center;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #000000;
+    
+}
+.code-box{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    
+}
+.code-box h2{
+    margin-bottom: 10px;
+}
+.code-box p{
+    font-size: medium;
+    margin-bottom: 8px;
+}
+.code-box input{
+    width: 60%;
+    padding: 7px;
+    border-radius: 10px;
+    border: 1px solid black;
+    margin-bottom: 10px;
+}
+.code-cta{
+    display: flex;
+} 
+.code-cta a{
+    color: blue;
+    margin-left: 5px;
+}
+.code-close{
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    text-decoration: none;
+    color: black;
+    font-size: larger;
+}
+.code-close:hover{
+    font-weight: bold;
+    transform: scale(1.3);
+}
+
+.send-cta{
+    display: inline-block;
+    color: white;
+    background-color: #123fd4;
+    border-radius: 10px;
+    padding: 10px;
+    width: 80%;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.send-cta:hover{
+    background-color: #2e5efa;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 5px 15px rgba(18, 63, 212, 0.9);
+}
+.bg-gelap{
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    background-color: #0000005a;
+    z-index: 1;
+    display: none;
+    backdrop-filter: blur(5px);
+}
+.notif-sukses{
+    position: absolute;
+    display: flex;
+    right: 10px;
+    bottom: 10px;
+    background-color: rgb(255, 255, 255);
+    
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: rgb(0, 0, 0);
+    opacity: 0;
+    z-index: 20000;
+}
+.notif-sukses-animasi{
+    animation: sukses 5s ease forwards;
+    transition: 1s ease;
+}
+@keyframes sukses{
+    0%{
+        opacity: 0;
+        transform: translateY(100px);
+    }25%{
+        opacity: 1;
+        transform: translateY(0px);
+    }70%{
+        opacity: 1;
+        transform: translateY(0px);
+    }100%{
+        opacity: 0;
+        transform: translate(100px);
+    }
+}

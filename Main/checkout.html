@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FixHub</title>
+    <meta name="description" content="Halaman checkout FixHub - Lengkapi data pengiriman dan pembayaran Anda">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+</head>
+
+<body>
+
+    <nav class="co-nav">
+        <a href="index.html" class="co-nav-back" id="backBtn">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+        <div class="co-nav-logo">
+            <img src="img/logo FH black.png" class="nav-logo" alt="FixHub Logo">
+        </div>
+        <div class="co-nav-step">
+            <span class="step-active"><i class="fas fa-shopping-bag"></i> Checkout</span>
+        </div>
+    </nav>
+
+    <div class="co-main">
+
+        <div class="co-left">
+
+            <div class="co-section">
+                <div class="co-section-title">
+                    <div class="section-num"><i class="fas fa-box"></i></div>
+                    Produk yang Dipesan
+                </div>
+                <div id="coProductCountBadge" class="co-product-count-badge">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="productCountText">1 produk</span>
+                </div>
+                <div class="co-product-list" id="coProductList">
+                    
+                </div>
+            </div>
+
+            <div class="co-section">
+                <div class="co-section-title">
+                    <div class="section-num">1</div>
+                    Alamat Pengiriman
+                </div>
+
+                <div class="autofill-banner" id="autofillBanner">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="autofill-banner-text">
+                        <strong>Data profil tersedia</strong>
+                        <span>Isi otomatis nama, telepon & alamat dari profil Anda</span>
+                    </div>
+                    <button class="autofill-btn" onclick="autoFillFromProfile()">Isi Otomatis</button>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="coName" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="coPhone"><i class="fas fa-phone"></i> No. Telepon</label>
+                        <input type="tel" id="coPhone" placeholder="Contoh: 08123456789">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="coAddress"><i class="fas fa-map-marker-alt"></i> Alamat Lengkap Pengiriman</label>
+                    <textarea id="coAddress" rows="4"
+                        placeholder="Contoh: Jl. Raya Kuta No. 10, Kuta, Denpasar, Bali 80361&#10;Sertakan nama jalan, nomor rumah, kecamatan, kota/kabupaten, provinsi, dan kode pos"
+                    ></textarea>
+                </div>
+                <button class="btn-hitung-ongkir" id="btnHitungOngkir" onclick="hitungOngkirDariAlamat()">
+                    <i class="fas fa-robot"></i> Pakai Alamat &amp; Hitung Ongkir
+                </button>
+            </div>
+
+            <div class="co-section">
+                <div class="co-section-title">
+                    <div class="section-num">2</div>
+                    Metode Pengiriman
+                </div>
+                <div class="shipping-options">
+                    <label class="shipping-card">
+                        <input type="radio" name="shippingMethod" value="reguler" checked onchange="calculateShipping()">
+                        <div class="shipping-info">
+                            <span class="shipping-title"><i class="fas fa-truck" style="color: var(--primary);"></i> Reguler</span>
+                            <span class="shipping-desc">Ongkir dihitung berdasarkan lokasi tujuan Anda.</span>
+                            <div class="shipping-ai-info" id="shippingAiInfo"></div>
+                        </div>
+                        <span class="shipping-price" id="priceReguler" style="color:#aaa; font-size:12px;">Pilih provinsi dulu</span>
+                    </label>
+                    <label class="shipping-card">
+                        <input type="radio" name="shippingMethod" value="hemat" onchange="calculateShipping()">
+                        <div class="shipping-info">
+                            <span class="shipping-title">
+                                <i class="fas fa-leaf" style="color: var(--success);"></i> Hemat
+                                <span class="shipping-badge-hemat">GRATIS ONGKIR</span>
+                            </span>
+                            <span class="shipping-desc">Estimasi tiba: <strong id="dateHemat">...</strong></span>
+                        </div>
+                        <span class="shipping-price free">Rp 0</span>
+                    </label>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Toko kami berlokasi di <strong>Bali</strong>. Tekan <strong>"Pakai Alamat & Hitung Ongkir"</strong> agar AI FixHub memproses biaya pengiriman ke lokasi Anda.</span>
+                </div>
+                <div class="shipping-fallback-note" id="shippingFallbackNote">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Respons AI ongkir tidak tersedia saat ini — pastikan workflow n8n aktif.
+                </div>
+            </div>
+
+            <div class="co-section">
+                <div class="co-section-title">
+                    <div class="section-num">3</div>
+                    Metode Pembayaran
+                </div>
+                <div class="payment-options">
+                    <label class="payment-card">
+                        <input type="radio" name="paymentOption" value="cod" checked onchange="togglePaymentView()">
+                        <div class="payment-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">Bayar di Tempat (COD)</div>
+                            <div class="payment-desc">Bayar saat paket tiba di tangan Anda</div>
+                        </div>
+                    </label>
+                    <label class="payment-card">
+                        <input type="radio" name="paymentOption" value="qris" onchange="togglePaymentView()">
+                        <div class="payment-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-name">QRIS</div>
+                            <div class="payment-desc">Scan QR dengan GoPay, OVO, DANA, atau m-Banking</div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="qris-view" id="qrisView">
+                    <p>Silakan scan QR Code di bawah menggunakan aplikasi perbankan atau e-wallet (GoPay, OVO, DANA, dll). Simpan bukti pembayaran Anda.</p>
+                    <div class="qris-img-wrap">
+                        <img id="qrisImg" src="img/qris.jpeg" alt="QRIS FixHub" class="qris-img" style="display:block;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="co-summary">
+            <div class="co-summary-card">
+                <div class="co-summary-title">
+                    <i class="fas fa-receipt" style="color: var(--primary);"></i> Rincian Pembayaran
+                </div>
+
+                <div class="co-summary-products" id="coSummaryProducts">
+                    
+                </div>
+
+                <div class="co-divider"></div>
+
+                <div class="co-stat-row">
+                    <span>Total Produk (<span id="summaryQtyTotal">0</span> item)</span>
+                    <span>—</span>
+                </div>
+                <div class="co-stat-row">
+                    <span>Subtotal Produk</span>
+                    <span id="coSubtotal">Rp 0</span>
+                </div>
+                <div class="co-stat-row shipping">
+                    <span>Ongkos Kirim</span>
+                    <span id="coShippingCost">Rp 0</span>
+                </div>
+
+                <div class="co-divider"></div>
+
+                <div class="co-total-row">
+                    <span>Total Pembayaran</span>
+                    <span class="co-total-price" id="coTotalPayment">Rp 0</span>
+                </div>
+
+                <button class="co-btn-submit" onclick="processCheckout()" id="coBtnSubmit">
+                    <div class="btn-label">
+                        <i class="fas fa-lock"></i>
+                        Beli Sekarang
+                    </div>
+                    <span class="btn-total" id="coBtnTotal">Rp 0</span>
+                </button>
+
+                <div class="info-box" style="margin-top: 14px;">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Transaksi Anda dilindungi dan aman. Data pribadi Anda tidak akan disebarkan.</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Pesanan Berhasil</h2>
+            <p>Terima kasih telah berbelanja di <strong>FixHub</strong>. Pesanan Anda sedang kami proses dan akan segera dikirimkan.</p>
+            <a href="index.html" class="success-btn">
+                <i class="fas fa-home"></i> Kembali ke Beranda
+            </a>
+        </div>
+    </div>
+
+    <script>
+
+function showToast(message, type = 'info') {
+    let container = document.getElementById('customToastContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'customToastContainer';
+        document.body.appendChild(container);
+    }
+    const toast = document.createElement('div');
+    toast.className = 'custom-toast ' + type;
+    
+    let iconClass = 'fas fa-info-circle';
+    let title = 'Informasi';
+    if (type === 'success') { iconClass = 'fas fa-check-circle'; title = 'Berhasil'; }
+    else if (type === 'error') { iconClass = 'fas fa-exclamation-circle'; title = 'Peringatan'; }
+
+    toast.innerHTML = '<div class="toast-icon"><i class="' + iconClass + '"></i></div><div class="toast-content"><span class="toast-title">' + title + '</span><span class="toast-msg">' + message + '</span></div>';
+
+    container.appendChild(toast);
+    setTimeout(() => { toast.classList.add('show'); }, 10);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
+
+
+        const N8N_ONGKIR_URL = 'http://localhost:5678/webhook/3fe41dfc-7a16-4285-aa13-663efaa34551';  
+        const N8N_ONGKIR_TIMEOUT = 20000; 
+
+        function priceToNumber(str) {
+            return parseInt((str || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        }
+
+        function numberToRupiah(num) {
+            return 'Rp ' + (num || 0).toLocaleString('id-ID');
+        }
+
+        const provinceShippingRates = {
+            'Bali': 10000,
+            'Nusa Tenggara Barat': 18000,
+            'Nusa Tenggara Timur': 28000,
+            'Jawa Timur': 22000,
+            'Jawa Tengah': 28000,
+            'DI Yogyakarta': 28000,
+            'Jawa Barat': 32000,
+            'DKI Jakarta': 32000,
+            'Banten': 35000,
+            'Sumatera Utara': 48000,
+            'Sumatera Barat': 45000,
+            'Sumatera Selatan': 45000,
+            'Riau': 47000,
+            'Kepulauan Riau': 50000,
+            'Lampung': 40000,
+            'Kalimantan Barat': 40000,
+            'Kalimantan Tengah': 42000,
+            'Kalimantan Selatan': 38000,
+            'Kalimantan Timur': 40000,
+            'Sulawesi Selatan': 35000,
+            'Sulawesi Utara': 42000,
+            'Papua': 65000,
+            'Maluku': 55000,
+            'Lainnya': 55000
+        };
+
+        let checkoutItem = null;
+        let currentRegulerCost = 0; 
+
+        function loadCheckoutData() {
+            const raw = localStorage.getItem('fixhub_checkout_item');
+            if (!raw) {
+                
+                document.getElementById('coProductList').innerHTML = `
+                    <div style="text-align:center; padding: 40px; color: #aaa;">
+                        <i class="fas fa-box-open" style="font-size:48px; margin-bottom:12px; display:block;"></i>
+                        <p>Tidak ada produk dipilih. <a href="index.html" style="color: var(--primary); font-weight:600;">Kembali ke toko</a></p>
+                    </div>`;
+                return;
+            }
+
+            checkoutItem = JSON.parse(raw);
+            renderProductList();
+            renderSummaryProducts();
+            setHematDate();
+            calculateShipping();
+        }
+
+        function setHematDate() {
+            const today = new Date();
+            const hematDate = new Date(today);
+            hematDate.setDate(today.getDate() + 7);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateHemat').textContent = hematDate.toLocaleDateString('id-ID', options);
+        }
+
+        function renderProductList() {
+            const listEl = document.getElementById('coProductList');
+            const countEl = document.getElementById('productCountText');
+            if (!checkoutItem) return;
+
+            if (checkoutItem.isCart && checkoutItem.items && checkoutItem.items.length > 1) {
+                const totalQty = checkoutItem.items.reduce((s, i) => s + i.qty, 0);
+                countEl.textContent = `${checkoutItem.items.length} produk`;
+
+                listEl.innerHTML = checkoutItem.items.map(item => `
+                    <div class="co-product-item">
+                        <img src="${item.img}" alt="${item.name}" class="co-product-img" onerror="this.src='https://via.placeholder.com/72x72.png?text=IMG'">
+                        <div class="co-product-detail">
+                            <div class="co-product-name">${item.name}</div>
+                            <div class="co-product-price">${item.price}</div>
+                            <div class="co-qty-row">
+                                <span style="font-size:12px;color:#6b7280;">Qty: ${item.qty}</span>
+                                <span class="co-product-subtotal">${numberToRupiah(priceToNumber(item.price) * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>`).join('');
+                return;
+            }
+
+            countEl.textContent = `1 produk`;
+            listEl.innerHTML = `
+                <div class="co-product-item">
+                    <img src="${checkoutItem.img}" alt="${checkoutItem.name}" class="co-product-img" onerror="this.src='https://via.placeholder.com/72x72.png?text=IMG'">
+                    <div class="co-product-detail">
+                        <div class="co-product-name">${checkoutItem.name}</div>
+                        <div class="co-product-price">${checkoutItem.price}</div>
+                        <div class="co-qty-row">
+                            <div class="co-qty-ctrl">
+                                <button onclick="changeQty(-1)">−</button>
+                                <span id="coQtyDisplay">${checkoutItem.qty}</span>
+                                <button onclick="changeQty(1)">+</button>
+                            </div>
+                            <span class="co-product-subtotal" id="coProductSubtotal">${numberToRupiah(priceToNumber(checkoutItem.price) * checkoutItem.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSummaryProducts() {
+            const el = document.getElementById('coSummaryProducts');
+            const qtyEl = document.getElementById('summaryQtyTotal');
+            if (!checkoutItem) return;
+
+            if (checkoutItem.isCart && checkoutItem.items && checkoutItem.items.length > 1) {
+                const totalQty = checkoutItem.items.reduce((s, i) => s + i.qty, 0);
+                const subtotal = checkoutItem.items.reduce((s, i) => s + priceToNumber(i.price) * i.qty, 0);
+                qtyEl.textContent = totalQty;
+
+                el.innerHTML = checkoutItem.items.map(item => `
+                    <div class="co-summary-product">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/52.png'">
+                        <div class="co-summary-product-info">
+                            <div class="co-summary-product-name">${item.name}</div>
+                            <div class="co-summary-product-qty">Qty: ${item.qty}</div>
+                        </div>
+                        <div class="co-summary-product-price">${numberToRupiah(priceToNumber(item.price) * item.qty)}</div>
+                    </div>`).join('');
+
+                document.getElementById('coSubtotal').textContent = numberToRupiah(subtotal);
+                return;
+            }
+
+            qtyEl.textContent = checkoutItem.qty;
+            el.innerHTML = `
+                <div class="co-summary-product">
+                    <img src="${checkoutItem.img}" alt="${checkoutItem.name}" onerror="this.src='https://via.placeholder.com/52.png'">
+                    <div class="co-summary-product-info">
+                        <div class="co-summary-product-name">${checkoutItem.name}</div>
+                        <div class="co-summary-product-qty">Qty: ${checkoutItem.qty}</div>
+                    </div>
+                    <div class="co-summary-product-price">${numberToRupiah(priceToNumber(checkoutItem.price) * checkoutItem.qty)}</div>
+                </div>
+            `;
+        }
+
+        function changeQty(delta) {
+            if (!checkoutItem) return;
+            checkoutItem.qty = Math.max(1, checkoutItem.qty + delta);
+            localStorage.setItem('fixhub_checkout_item', JSON.stringify(checkoutItem));
+
+            document.getElementById('coQtyDisplay').textContent = checkoutItem.qty;
+            const subtotalNum = priceToNumber(checkoutItem.price) * checkoutItem.qty;
+            document.getElementById('coProductSubtotal').textContent = numberToRupiah(subtotalNum);
+
+            renderSummaryProducts();
+            calculateShipping();
+        }
+
+        function updateShippingDisplay(regulerCost) {
+            currentRegulerCost = regulerCost;
+
+            const shippingRadios = document.getElementsByName('shippingMethod');
+            let finalShippingCost = 0;
+            let isHemat = false;
+            for (const radio of shippingRadios) {
+                if (radio.checked) {
+                    if (radio.value === 'reguler') finalShippingCost = regulerCost;
+                    if (radio.value === 'hemat') { finalShippingCost = 0; isHemat = true; }
+                }
+            }
+
+            let subtotal = 0;
+            if (checkoutItem) {
+                if (checkoutItem.isCart && checkoutItem.items) {
+                    subtotal = checkoutItem.items.reduce((s, i) => s + priceToNumber(i.price) * i.qty, 0);
+                } else {
+                    subtotal = priceToNumber(checkoutItem.price) * checkoutItem.qty;
+                }
+            }
+            const totalPayment = subtotal + finalShippingCost;
+
+            const shippingEl = document.getElementById('coShippingCost');
+            shippingEl.textContent = isHemat ? 'GRATIS' : numberToRupiah(finalShippingCost);
+            shippingEl.style.color = isHemat ? '#10b981' : '';
+
+            document.getElementById('coSubtotal').textContent = numberToRupiah(subtotal);
+            document.getElementById('coTotalPayment').textContent = numberToRupiah(totalPayment);
+            document.getElementById('coBtnTotal').textContent = numberToRupiah(totalPayment);
+        }
+
+        function calculateShipping() {
+            updateShippingDisplay(currentRegulerCost);
+        }
+
+        function calculateShippingAI() {  }
+
+        async function hitungOngkirDariAlamat() {
+            const address = (document.getElementById('coAddress').value || '').trim();
+
+            const priceEl      = document.getElementById('priceReguler');
+            const aiInfoEl     = document.getElementById('shippingAiInfo');
+            const fallbackNote = document.getElementById('shippingFallbackNote');
+            const btn          = document.getElementById('btnHitungOngkir');
+
+            if (!address) {
+                shakeField('coAddress', 'Isi alamat lengkap terlebih dahulu');
+                return;
+            }
+
+            if (aiInfoEl) aiInfoEl.style.display = 'none';
+            if (fallbackNote) fallbackNote.classList.remove('show');
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="shipping-spinner" style="width:15px;height:15px;border-color:#c7d4f7;border-top-color:white;"></span> Menghubungi AI Ongkir...`;
+
+            priceEl.innerHTML = `<span class="shipping-loading-wrap"><span class="shipping-spinner"></span>Menghitung...</span>`;
+            priceEl.style.color = '';
+            priceEl.style.fontSize = '';
+
+            const subtotal = checkoutItem ? priceToNumber(checkoutItem.price) * checkoutItem.qty : 0;
+            const payload = {
+                address:      address,
+                origin:       'Bali',
+                weight_gram:  500,
+                product_name: checkoutItem ? checkoutItem.name : 'Produk FixHub',
+                subtotal:     subtotal
+            };
+
+            let finalCost = 35000; 
+            let usedAI = false;
+
+            if (N8N_ONGKIR_URL && N8N_ONGKIR_URL.trim() !== '') {
+                try {
+                    const controller = new AbortController();
+                    const tid = setTimeout(() => controller.abort(), N8N_ONGKIR_TIMEOUT);
+
+                    const res = await fetch(N8N_ONGKIR_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                    clearTimeout(tid);
+
+                    if (res.ok) {
+                        let data = await res.json();
+                        if (Array.isArray(data)) data = data[0];
+                        if (typeof data === 'string') { try { data = JSON.parse(data); } catch(e) {} }
+
+                        const hargaStr  = data.harga_ongkir || data.cost || data.ongkir || data.price || '';
+                        const estimasi  = data.estimasi_tiba || data.estimasi || data.estimate || data.delivery_time || '';
+                        const kurir     = data.kurir || data.courier || data.service || '';
+                        const pesan     = data.pesan || data.message || '';
+
+                        const cost = parseInt(String(hargaStr).replace(/[^0-9]/g, ''), 10);
+
+                        if (!isNaN(cost) && cost >= 0 && data.status !== 'error') {
+                            finalCost = cost;
+                            usedAI = true;
+
+                            let infoHtml = `<span class="shipping-ai-badge"><i class="fas fa-robot"></i> AI FixHub</span>`;
+                            if (kurir)    infoHtml += `<span class="shipping-ai-detail"><i class="fas fa-truck" style="font-size:9px;"></i> ${kurir}</span>`;
+                            if (estimasi) infoHtml += `<span class="shipping-ai-detail"><i class="fas fa-clock" style="font-size:9px;"></i> ${estimasi}</span>`;
+                            if (pesan)    infoHtml += `<span class="shipping-ai-detail" style="color:#6b7280;font-style:italic;">${pesan}</span>`;
+
+                            if (aiInfoEl) {
+                                aiInfoEl.innerHTML = infoHtml;
+                                aiInfoEl.style.display = 'flex';
+                            }
+                        }
+                    }
+                } catch (err) {
+                    
+                }
+            }
+
+            if (!usedAI && fallbackNote) fallbackNote.classList.add('show');
+
+            priceEl.textContent = numberToRupiah(finalCost);
+            priceEl.style.color = '';
+            updateShippingDisplay(finalCost);
+
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-check-circle"></i> Ongkir Berhasil Dihitung`;
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            btn.style.boxShadow = '0 4px 14px rgba(16,185,129,0.35)';
+
+            document.getElementById('shippingAiInfo').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function togglePaymentView() {
+            const qrisRadio = document.querySelector('input[name="paymentOption"][value="qris"]');
+            const qrisView = document.getElementById('qrisView');
+            if (qrisRadio && qrisRadio.checked) {
+                qrisView.style.display = 'block';
+            } else {
+                qrisView.style.display = 'none';
+            }
+        }
+
+        function processCheckout() {
+            const name = document.getElementById('coName').value.trim();
+            const phone = document.getElementById('coPhone').value.trim();
+            const addr = document.getElementById('coAddress').value.trim();
+
+            if (!name) {
+                shakeField('coName', 'Harap isi Nama Lengkap');
+                return;
+            }
+            if (!phone) {
+                shakeField('coPhone', 'Harap isi No. Telepon');
+                return;
+            }
+            if (!addr) {
+                shakeField('coAddress', 'Harap isi Alamat Pengiriman');
+                return;
+            }
+
+            const paymentMethod = document.querySelector('input[name="paymentOption"]:checked')?.value || 'cod';
+            const shippingMethod = document.querySelector('input[name="shippingMethod"]:checked')?.value || 'reguler';
+            const subtotal = checkoutItem ? priceToNumber(checkoutItem.price) * checkoutItem.qty : 0;
+            const ongkir = currentRegulerCost && shippingMethod === 'reguler' ? currentRegulerCost : 0;
+            const total = subtotal + ongkir;
+            const orderId = 'FH-' + Date.now().toString(36).toUpperCase();
+
+            const orderData = {
+                orderId,
+                waktu: new Date().toLocaleString('id-ID'),
+                timestampOrder: Date.now(),
+                estimasiHari: shippingMethod === 'hemat' ? 7 : 3,
+                nama: name,
+                telepon: phone,
+                alamat: addr,
+                produk: checkoutItem ? checkoutItem.name : '-',
+                hargaSatuan: checkoutItem ? checkoutItem.price : 'Rp 0',
+                qty: checkoutItem ? checkoutItem.qty : 1,
+                img: checkoutItem ? checkoutItem.img : '',
+                subtotal: 'Rp ' + subtotal.toLocaleString('id-ID'),
+                ongkir: shippingMethod === 'hemat' ? 'GRATIS' : ('Rp ' + ongkir.toLocaleString('id-ID')),
+                total: 'Rp ' + total.toLocaleString('id-ID'),
+                metodePengiriman: shippingMethod === 'hemat' ? 'Hemat (Gratis Ongkir)' : 'Reguler',
+                metodeBayar: paymentMethod === 'cod' ? 'Bayar di Tempat (COD)' : 'QRIS',
+                status: paymentMethod === 'qris' ? 'Menunggu Konfirmasi' : 'Menunggu Pembayaran'
+            };
+
+            const userEmail = localStorage.getItem('userEmail') || 'guest@example.com';
+            
+            const orders = JSON.parse(localStorage.getItem('orderHistory_' + userEmail) || '[]');
+            orders.push(orderData);
+            localStorage.setItem('orderHistory_' + userEmail, JSON.stringify(orders));
+
+            const orderNotifs = JSON.parse(localStorage.getItem('orderNotifs_' + userEmail) || '[]');
+            orderNotifs.push({
+                orderId,
+                produk: orderData.produk,
+                total: orderData.total,
+                status: orderData.status,
+                metodeBayar: orderData.metodeBayar,
+                waktu: orderData.waktu
+            });
+            localStorage.setItem('orderNotifs_' + userEmail, JSON.stringify(orderNotifs));
+
+            const lastViewed = parseInt(localStorage.getItem('lastViewedOrderNotifCount_' + userEmail) || '0', 10);
+            localStorage.setItem('lastViewedOrderNotifCount_' + userEmail, String(lastViewed)); 
+
+            document.getElementById('successOverlay').classList.add('show');
+            localStorage.removeItem('fixhub_checkout_item');
+        }
+
+        function shakeField(id, msg) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.borderColor = '#ef4444';
+            el.style.boxShadow = '0 0 0 4px rgba(239,68,68,0.15)';
+            el.focus();
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                el.style.borderColor = '';
+                el.style.boxShadow = '';
+            }, 2500);
+            showToast(msg, 'error');
+        }
+
+        function checkProfileData() {
+            const userName = (localStorage.getItem('userName') || '').replace(/^=/, '');
+            const userPhone = localStorage.getItem('userPhone') || '';
+            const userAddress = localStorage.getItem('userAddress') || '';
+
+            if (userName || userPhone || userAddress) {
+                document.getElementById('autofillBanner').classList.add('show');
+            }
+        }
+
+        function autoFillFromProfile() {
+            const userName    = (localStorage.getItem('userName') || '').replace(/^=/, '');
+            const userPhone   = localStorage.getItem('userPhone') || '';
+            const userAddress = localStorage.getItem('userAddress') || '';
+
+            if (userName)    document.getElementById('coName').value = userName;
+            if (userPhone)   document.getElementById('coPhone').value = userPhone;
+            if (userAddress) document.getElementById('coAddress').value = userAddress;
+
+            document.getElementById('autofillBanner').classList.remove('show');
+
+            const btn = document.querySelector('.autofill-btn');
+            if (btn) {
+                btn.textContent = '✓ Terisi!';
+                btn.style.background = '#10b981';
+                setTimeout(() => {
+                    document.getElementById('autofillBanner').classList.remove('show');
+                }, 1200);
+            }
+
+            document.getElementById('coAddress').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCheckoutData();
+            checkProfileData();
+        });
+    </script>
+
+</body>
+</html>
+

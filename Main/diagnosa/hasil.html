@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Diagnosa AI — FixHub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    
+    .hasil-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      padding: 50px 40px 70px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hasil-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 45px; background: #f1f5f9;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hasil-hero .badge-hero {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 18px; border-radius: 50px;
+      color: #bae6fd; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px;
+    }
+    .hasil-hero h1 { color: white; font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; }
+    .hasil-hero p { color: #94a3b8; font-size: 0.9rem; }
+    .hasil-main { max-width: 760px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    .loading-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #f1f5f9;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 28px; text-align: center;
+      transition: opacity 0.5s ease;
+    }
+    .loading-overlay.hidden { opacity: 0; pointer-events: none; }
+    .ai-loader { position: relative; width: 90px; height: 90px; }
+    .ai-loader .ring {
+      position: absolute; inset: 0;
+      border: 4px solid transparent; border-radius: 50%;
+      animation: spin 1.5s linear infinite;
+    }
+    .ai-loader .ring:nth-child(1) { border-top-color: #2563eb; }
+    .ai-loader .ring:nth-child(2) { border-right-color: #7c3aed; animation-delay: 0.2s; animation-direction: reverse; inset: 10px; }
+    .ai-loader .ring:nth-child(3) { border-bottom-color: #10b981; animation-delay: 0.4s; inset: 20px; }
+    .ai-loader-icon {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: #2563eb;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-steps { display: flex; flex-direction: column; gap: 10px; max-width: 290px; }
+    .loading-step {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: #64748b; opacity: 0;
+      animation: fadeStep 0.5s ease forwards;
+      background: white; border-radius: 10px; padding: 11px 16px;
+      border: 1px solid #e2e8f0; text-align: left;
+    }
+    .loading-step.done-step { color: #10b981; border-color: #bbf7d0; background: #f0fdf4; }
+    .loading-step.done-step i { color: #10b981; }
+    .loading-step i { color: #2563eb; flex-shrink: 0; }
+    @keyframes fadeStep { to { opacity: 1; } }
+    .loading-title { font-size: 1.3rem; font-weight: 700; color: #0f172a; }
+    .loading-sub { font-size: 13px; color: #64748b; margin-top: -16px; }
+
+    .ai-status-banner {
+      border-radius: 16px; padding: 18px 22px;
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 20px; animation: slideDown 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-success {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1.5px solid #86efac;
+    }
+    .banner-success .banner-icon { color: #10b981; }
+    .banner-success .banner-title { color: #065f46; }
+
+    .banner-error {
+      background: linear-gradient(135deg, #fff1f2, #fee2e2);
+      border: 1.5px solid #fca5a5;
+    }
+    .banner-error .banner-icon { color: #ef4444; }
+    .banner-error .banner-title { color: #991b1b; }
+
+    .banner-warning {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #fcd34d;
+    }
+    .banner-warning .banner-icon { color: #f59e0b; }
+    .banner-warning .banner-title { color: #92400e; }
+
+    .banner-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 20px;
+      background: rgba(255,255,255,0.6);
+    }
+    .banner-body { flex: 1; }
+    .banner-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .banner-desc { font-size: 12px; line-height: 1.6; color: #374151; }
+    .banner-desc code {
+      background: rgba(0,0,0,0.06); padding: 1px 6px;
+      border-radius: 4px; font-family: monospace; font-size: 11px;
+    }
+    .banner-desc a { color: #2563eb; text-decoration: underline; cursor: pointer; }
+    .banner-retry-btn {
+      margin-top: 10px; padding: 7px 14px;
+      background: white; border: 1.5px solid #e5e7eb;
+      border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: 'Poppins', sans-serif;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .banner-retry-btn:hover { border-color: #2563eb; color: #2563eb; }
+
+    .ai-response-card {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 20px; padding: 28px;
+      margin-bottom: 20px;
+    }
+    .ai-response-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .ai-response-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 18px; flex-shrink: 0;
+    }
+    .ai-response-header h3 { font-size: 1rem; font-weight: 700; }
+    .ai-response-header span { font-size: 12px; color: #ffffff; }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white; font-size: 10px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .ai-analisis-text {
+      font-size: 14px; line-height: 1.8; color: #1e293b;
+      background: white; border-radius: 12px; padding: 18px;
+      border: 1px solid #e0e7ff; margin-bottom: 14px;
+    }
+    .ai-rekomendasi {
+      background: white; border-radius: 12px; padding: 16px 18px;
+      border: 1px solid #e0e7ff;
+    }
+    .ai-rekomendasi-label {
+      font-size: 11px; font-weight: 700; color: #7c3aed;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ai-rekomendasi-label i { font-size: 13px; }
+    .ai-rekomendasi p { font-size: 13px; line-height: 1.7; color: #374151; }
+
+    .gauge-card {
+      background: white; border-radius: 20px;
+      border: 1px solid #e2e8f0; box-shadow: 0 4px 24px rgba(15,23,42,0.07);
+      padding: 36px; text-align: center; margin-bottom: 20px;
+    }
+    .device-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #eff6ff; border: 1.5px solid #bfdbfe;
+      border-radius: 50px; padding: 7px 18px;
+      color: #2563eb; font-size: 12px; font-weight: 600; margin-bottom: 24px;
+    }
+    .gauge-container { position: relative; display: inline-block; }
+    .gauge-svg { overflow: visible; }
+    .gauge-track { fill: none; stroke: #e2e8f0; stroke-width: 14; }
+    .gauge-progress {
+      fill: none; stroke-width: 14; stroke-linecap: round;
+      stroke-dasharray: 408; stroke-dashoffset: 408;
+      transform-origin: center; transform: rotate(-225deg);
+      transition: stroke-dashoffset 2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .gauge-center {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); text-align: center;
+    }
+    .gauge-pct { font-size: 2.8rem; font-weight: 800; line-height: 1; color: #0f172a; }
+    .gauge-pct-sym { font-size: 1.2rem; color: #64748b; }
+    .gauge-label { font-size: 11px; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .main-diag-text { font-size: 1.1rem; font-weight: 700; margin: 20px 0 6px; }
+    .result-meta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+    .meta-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: #64748b;
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 10px; padding: 8px 14px;
+    }
+    .meta-item i { color: #2563eb; font-size: 14px; }
+
+    .issues-card {
+      background: white; border-radius: 20px;
+      border: 1px solid #e2e8f0; box-shadow: 0 4px 24px rgba(15,23,42,0.07);
+      padding: 28px; margin-bottom: 20px;
+    }
+    .issues-card-title {
+      font-size: 1rem; font-weight: 700; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .issues-card-title i { color: #2563eb; }
+    .issue-item {
+      background: #f8fafc; border: 1.5px solid #e2e8f0;
+      border-radius: 14px; padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 10px; transition: all 0.2s; text-align: left;
+    }
+    .issue-item:hover { border-color: #c7d2fe; background: #fafbff; transform: translateX(3px); }
+    .issue-item.issue-free { border-color: #fcd34d; background: #fffbeb; }
+    .issue-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0; background: #eff6ff; color: #2563eb;
+    }
+    .issue-item.issue-free .issue-icon { background: #fffbeb; color: #f59e0b; }
+    .issue-section-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; margin-bottom: 2px; }
+    .issue-diag { font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 2px; }
+    .issue-q-text { font-size: 12px; color: #64748b; }
+
+    .no-issue-card {
+      text-align: center; padding: 50px 30px;
+      background: white; border-radius: 20px;
+      border: 1px solid #e2e8f0; box-shadow: 0 4px 24px rgba(15,23,42,0.07); margin-bottom: 20px;
+    }
+    .no-issue-card i { font-size: 56px; color: #10b981; margin-bottom: 16px; display: block; }
+    .no-issue-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .no-issue-card p { color: #64748b; font-size: 14px; line-height: 1.7; max-width: 380px; margin: 0 auto; }
+
+    .disclaimer-card {
+      background: #fffbeb; border: 1.5px solid #fde68a;
+      border-radius: 16px; padding: 20px;
+      display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px;
+    }
+    .disclaimer-card i { color: #f59e0b; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .disclaimer-card p { font-size: 12px; color: #78350f; line-height: 1.7; margin: 0; }
+    .disclaimer-card strong { color: #92400e; display: block; margin-bottom: 4px; font-size: 13px; }
+    .cta-card {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      border-radius: 20px; padding: 32px; text-align: center; color: white; margin-bottom: 20px;
+    }
+    .cta-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .cta-card p { font-size: 13px; color: #94a3b8; margin-bottom: 24px; max-width: 380px; margin-left: auto; margin-right: auto; }
+    .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; background: #25d366; color: white;
+      border-radius: 12px; text-decoration: none;
+      font-size: 14px; font-weight: 700; transition: all 0.3s;
+    }
+    .btn-wa:hover { background: #1da851; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.35); }
+    .btn-ulang {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: white; border-radius: 12px;
+      font-size: 14px; font-weight: 600; transition: all 0.25s; cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-ulang:hover { background: rgba(255,255,255,0.18); }
+
+    /* ── Rating Card ── */
+    .rating-submit-card {
+      background: white; border-radius: 24px;
+      border: 1.5px solid #e0e7ff;
+      box-shadow: 0 8px 32px rgba(37,99,235,0.08);
+      padding: 32px 28px; margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    .rating-submit-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+    }
+    .rating-card-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+    }
+    .rating-card-icon {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 22px; flex-shrink: 0;
+    }
+    .rating-card-header h3 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+    .rating-card-header p { font-size: 12px; color: #64748b; }
+    .rating-device-preview {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #eff6ff; border: 1.5px solid #bfdbfe;
+      border-radius: 50px; padding: 6px 16px;
+      font-size: 12px; font-weight: 600; color: #1d4ed8;
+      margin-bottom: 20px;
+    }
+    .rating-stars-row {
+      display: flex; gap: 8px; margin-bottom: 8px;
+    }
+    .rating-star-btn {
+      font-size: 32px; background: none; border: none;
+      cursor: pointer; color: #cbd5e1;
+      transition: color 0.15s, transform 0.15s;
+      padding: 0; line-height: 1;
+    }
+    .rating-star-btn:hover,
+    .rating-star-btn.active { color: #f59e0b; transform: scale(1.2); }
+    .rating-label {
+      font-size: 13px; font-weight: 600; color: #64748b;
+      margin-bottom: 16px; min-height: 20px;
+    }
+    .rating-chips-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    }
+    .rating-chip {
+      padding: 7px 14px; background: #f1f5f9;
+      border: 1.5px solid #e2e8f0; border-radius: 50px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; color: #475569;
+    }
+    .rating-chip:hover, .rating-chip.selected {
+      background: #eff6ff; border-color: #93c5fd; color: #1d4ed8;
+    }
+    .rating-textarea {
+      width: 100%; min-height: 100px; padding: 14px 16px;
+      border: 1.5px solid #e2e8f0; border-radius: 14px;
+      font-family: 'Poppins', sans-serif; font-size: 13px;
+      resize: vertical; background: #f8fafc; color: #1e293b;
+      transition: all 0.2s; box-sizing: border-box;
+      margin-bottom: 16px;
+    }
+    .rating-textarea:focus { border-color: #2563eb; outline: none; background: white; box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
+    .rating-anon-row {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px; font-size: 13px; color: #64748b;
+    }
+    .rating-anon-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer; }
+    .btn-submit-rating {
+      width: 100%; padding: 15px; border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white; border-radius: 14px; font-size: 14px;
+      font-weight: 700; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; gap: 10px;
+      font-family: 'Poppins', sans-serif; transition: all 0.3s;
+    }
+    .btn-submit-rating:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37,99,235,0.3); }
+    .btn-submit-rating:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
+    .rating-already-done {
+      text-align: center; padding: 24px;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1.5px solid #86efac; border-radius: 18px;
+    }
+    .rating-already-done i { font-size: 40px; color: #10b981; display: block; margin-bottom: 10px; }
+    .rating-already-done h4 { font-weight: 700; color: #065f46; margin-bottom: 4px; }
+    .rating-already-done p { font-size: 13px; color: #047857; }
+
+    .toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 99999;
+      max-width: 340px; padding: 14px 18px;
+      border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: flex; align-items: flex-start; gap: 12px;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.45s cubic-bezier(0.34,1.56,0.64,1);
+      font-family: 'Poppins', sans-serif; pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .toast-error { background: white; border-left: 4px solid #ef4444; border: 1px solid #fca5a5; border-left: 5px solid #ef4444; }
+    .toast-warn  { background: white; border-left: 5px solid #f59e0b; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; }
+    .toast-ok    { background: white; border-left: 5px solid #10b981; border: 1px solid #bbf7d0; border-left: 5px solid #10b981; }
+    .toast-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .toast-error .toast-icon { color: #ef4444; }
+    .toast-warn  .toast-icon { color: #f59e0b; }
+    .toast-ok    .toast-icon { color: #10b981; }
+    .toast-body .toast-title { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+    .toast-body .toast-msg   { font-size: 12px; color: #64748b; line-height: 1.5; }
+    .toast-close {
+      margin-left: auto; flex-shrink: 0; background: none; border: none;
+      cursor: pointer; color: #94a3b8; font-size: 14px; padding: 2px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .toast-close:hover { color: #64748b; }
+  </style>
+    <link rel="stylesheet" href="../../darkmode.css">
+    <script src="../../darkmode.js"></script>
+</head>
+<body>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="ai-loader">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ai-loader-icon"><i class="fas fa-brain"></i></div>
+    </div>
+    <div class="loading-title">Menghubungi AI FixHub...</div>
+    <div class="loading-sub">Mohon tunggu sebentar</div>
+    <div class="loading-steps">
+      <div class="loading-step" id="ls1" style="animation-delay:0.4s"><i class="fas fa-database"></i> Membaca data gejala...</div>
+      <div class="loading-step" id="ls2" style="animation-delay:1.0s"><i class="fas fa-wifi"></i> Menghubungi AI n8n...</div>
+      <div class="loading-step" id="ls3" style="animation-delay:1.8s"><i class="fas fa-file-medical-alt"></i> Menyusun laporan diagnosa...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="mainToast">
+    <span class="toast-icon" id="toastIcon"></span>
+    <div class="toast-body">
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-msg" id="toastMsg"></div>
+    </div>
+    <button class="toast-close" onclick="closeToast()">✕</button>
+  </div>
+
+  <nav class="co-nav">
+    <a href="javascript:history.back()" class="co-nav-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <div class="co-nav-logo"><img src="../img/logo FH black.png" style="margin-bottom: 20px; height: 58px; width: 150px; object-fit: cover; flex-shrink: 0;" alt="FixHub Logo"></div>
+    <div class="co-nav-step"><span class="step-active"><i class="fas fa-file-medical-alt"></i> Hasil Diagnosa</span></div>
+  </nav>
+
+  <div class="hasil-hero">
+    <div class="badge-hero" id="heroBadge"><i class="fas fa-brain"></i> Menganalisis...</div>
+    <h1>Laporan Diagnosa AI</h1>
+    <p>Berikut adalah hasil analisis berdasarkan gejala yang Anda laporkan</p>
+  </div>
+
+  <div class="step-indicator-wrap">
+    <div class="step-indicator">
+      <div class="step-item done"><div class="step-num">1</div><div class="step-label">Data Diri</div></div>
+      <div class="step-item done"><div class="step-num">2</div><div class="step-label">Diagnosa</div></div>
+      <div class="step-item active"><div class="step-num">3</div><div class="step-label">Hasil AI</div></div>
+    </div>
+  </div>
+
+  <div class="hasil-main" id="hasilContent" style="display:none;">
+
+    <div id="n8nStatusBanner"></div>
+
+    <div id="aiResponseSection"></div>
+
+    <div class="gauge-card">
+      <div class="device-badge" id="deviceBadge">
+        <i class="fas fa-laptop"></i> <span id="deviceBadgeText">Laptop</span>
+      </div>
+      <div class="gauge-container">
+        <svg class="gauge-svg" width="200" height="200" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#2563eb"/>
+              <stop offset="50%" style="stop-color:#7c3aed"/>
+              <stop offset="100%" style="stop-color:#10b981"/>
+            </linearGradient>
+          </defs>
+          <circle class="gauge-track" cx="100" cy="100" r="65" stroke-dasharray="408 102" transform="rotate(135 100 100)"/>
+          <circle class="gauge-progress" id="gaugeFill" cx="100" cy="100" r="65" stroke="url(#gaugeGrad)" stroke-dasharray="408 102" transform="rotate(135 100 100)"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-pct"><span id="pctNumber">0</span><span class="gauge-pct-sym">%</span></div>
+          <div class="gauge-label">Akurasi</div>
+        </div>
+      </div>
+      <div class="main-diag-text" id="mainDiagText">Menganalisis...</div>
+      <div style="font-size:13px; color:#64748b;" id="subDiagText"></div>
+      <div class="result-meta" id="resultMeta"></div>
+    </div>
+
+    <div id="issueSection"></div>
+
+    <div class="disclaimer-card">
+      <i class="fas fa-exclamation-triangle"></i>
+      <p>
+        <strong>Catatan Penting</strong>
+        Hasil diagnosa ini bersifat estimasi berdasarkan gejala yang Anda laporkan dan tidak menggantikan pemeriksaan langsung oleh teknisi berpengalaman. Kami menyarankan untuk membawa perangkat ke FixHub untuk diagnosa fisik yang lebih akurat.
+      </p>
+    </div>
+
+    <div class="cta-card">
+      <h3>🔧 Butuh Bantuan Teknisi?</h3>
+      <p>Tim teknisi FixHub siap membantu memperbaiki perangkat Anda dengan cepat, tepat, dan bergaransi.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/6281234567890" target="_blank" class="btn-wa">
+          <i class="fab fa-whatsapp"></i> Hubungi Teknisi
+        </a>
+        <button class="btn-ulang" onclick="ulangDiagnosa()">
+          <i class="fas fa-redo"></i> Ulangi Diagnosa
+        </button>
+      </div>
+    </div>
+
+    <!-- ★ RATING SECTION ★ -->
+    <div class="rating-submit-card" id="ratingSubmitSection">
+      <div id="ratingFormWrap">
+        <div class="rating-card-header">
+          <div class="rating-card-icon"><i class="fas fa-star"></i></div>
+          <div>
+            <h3 data-i18n="rate_experience">Bagaimana Pengalaman Diagnosa Anda?</h3>
+            <p data-i18n="rate_experience_desc">Bantu pengguna lain dengan berbagi pengalaman Anda</p>
+          </div>
+        </div>
+
+        <div class="rating-device-preview" id="ratingDevicePreview">
+          <i class="fas fa-laptop"></i> <span id="ratingDeviceLabel">Laptop</span>
+        </div>
+
+        <div class="rating-stars-row" id="ratingStarsRow">
+          <button class="rating-star-btn" data-val="1" onclick="setRatingStar(1)">★</button>
+          <button class="rating-star-btn" data-val="2" onclick="setRatingStar(2)">★</button>
+          <button class="rating-star-btn" data-val="3" onclick="setRatingStar(3)">★</button>
+          <button class="rating-star-btn" data-val="4" onclick="setRatingStar(4)">★</button>
+          <button class="rating-star-btn" data-val="5" onclick="setRatingStar(5)">★</button>
+        </div>
+        <div class="rating-label" id="ratingLabelText">— Pilih bintang untuk memberikan rating —</div>
+
+        <div class="rating-chips-row" id="ratingChipsRow">
+          <span class="rating-chip" onclick="toggleChip(this)">✅ Diagnosa Akurat</span>
+          <span class="rating-chip" onclick="toggleChip(this)">⚡ Proses Cepat</span>
+          <span class="rating-chip" onclick="toggleChip(this)">🤖 AI Sangat Membantu</span>
+          <span class="rating-chip" onclick="toggleChip(this)">📊 Hasil Jelas & Rinci</span>
+          <span class="rating-chip" onclick="toggleChip(this)">🔧 Rekomendasi Tepat</span>
+          <span class="rating-chip" onclick="toggleChip(this)">💬 Ingin Konsultasi Lanjut</span>
+        </div>
+
+        <textarea class="rating-textarea" id="ratingText" placeholder="Ceritakan pengalaman diagnosa Anda secara detail... (opsional)"></textarea>
+
+        <div class="rating-anon-row">
+          <input type="checkbox" id="ratingAnon">
+          <label for="ratingAnon" data-i18n="post_anonymous">Posting secara anonim</label>
+        </div>
+
+        <button class="btn-submit-rating" id="btnSubmitRating" onclick="submitDiagRating()">
+          <i class="fas fa-paper-plane"></i>
+          <span data-i18n="submit_rating">Kirim Rating Saya</span>
+        </button>
+      </div>
+      <div id="ratingDoneWrap" style="display:none;">
+        <div class="rating-already-done">
+          <i class="fas fa-check-circle"></i>
+          <h4 data-i18n="rating_thanks">Terima Kasih atas Penilaian Anda!</h4>
+          <p data-i18n="rating_thanks_desc">Rating Anda sudah ditampilkan di halaman utama FixHub.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ── Rating Logic ── */
+    let _selectedStars = 0;
+    const _starLabels = ['', 'Sangat Buruk 😞', 'Buruk 😕', 'Cukup 😐', 'Bagus 😊', 'Luar Biasa! 🤩'];
+    const _starLabelsEn = ['', 'Very Bad 😞', 'Bad 😕', 'Okay 😐', 'Good 😊', 'Excellent! 🤩'];
+
+    function setRatingStar(val) {
+      _selectedStars = val;
+      const lang = localStorage.getItem('preferredLanguage') || 'id';
+      document.getElementById('ratingLabelText').textContent = (lang === 'en' ? _starLabelsEn : _starLabels)[val];
+      document.querySelectorAll('.rating-star-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.val) <= val);
+      });
+    }
+
+    function toggleChip(el) { el.classList.toggle('selected'); }
+
+    function submitDiagRating() {
+      if (_selectedStars === 0) {
+        showToast('warn', 'Pilih Rating', 'Silakan pilih minimal 1 bintang.');
+        return;
+      }
+      const raw = localStorage.getItem('fixhub_diagnosa_result');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const chips = [...document.querySelectorAll('.rating-chip.selected')].map(c => c.textContent.trim());
+      const reviewText = document.getElementById('ratingText').value.trim();
+      const isAnon = document.getElementById('ratingAnon').checked;
+      const userName = (localStorage.getItem('userName') || 'Pengguna').replace(/^=/, '');
+      const profilePic = isAnon ? null : (localStorage.getItem('userProfilePic') || null);
+
+      const deviceIcons = { laptop: 'fas fa-laptop', hp: 'fas fa-mobile-alt', pc: 'fas fa-desktop', kamera: 'fas fa-camera', mouse: 'fas fa-mouse' };
+      const deviceNames = { laptop: 'Laptop', hp: 'Smartphone', pc: 'PC / Komputer', kamera: 'Kamera', mouse: 'Mouse' };
+
+      const displayName = isAnon ? 'Pengguna Anonim' : (userName || 'Pengguna');
+
+      const ratingEntry = {
+        id: 'rev_' + Date.now(),
+        user: displayName,
+        profilePic: profilePic,
+        stars: _selectedStars,
+        chips,
+        review: reviewText,
+        device: data.device || 'laptop',
+        deviceName: deviceNames[data.device] || data.deviceName || 'Perangkat',
+        deviceIcon: deviceIcons[data.device] || 'fas fa-laptop',
+        diagnosis: data.results?.mainDiag || 'Diagnosa Selesai',
+        confidence: data.results?.confidence || 0,
+        timestamp: new Date().toISOString(),
+        dateLabel: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+      };
+
+      const allReviews = JSON.parse(localStorage.getItem('fixhub_global_reviews') || '[]');
+      allReviews.unshift(ratingEntry);
+      localStorage.setItem('fixhub_global_reviews', JSON.stringify(allReviews.slice(0, 100)));
+
+      localStorage.setItem('fixhub_last_review_id', data.timestamp || ratingEntry.id);
+
+      document.getElementById('ratingFormWrap').style.display = 'none';
+      document.getElementById('ratingDoneWrap').style.display = 'block';
+      showToast('ok', 'Rating Terkirim!', 'Penilaian Anda sudah tampil di halaman utama.');
+    }
+
+    function initRatingSection(data) {
+      const deviceIcons = { laptop: 'fas fa-laptop', hp: 'fas fa-mobile-alt', pc: 'fas fa-desktop', kamera: 'fas fa-camera', mouse: 'fas fa-mouse' };
+      const deviceNames = { laptop: 'Laptop', hp: 'Smartphone', pc: 'PC / Komputer', kamera: 'Kamera', mouse: 'Mouse' };
+      const dev = data.device || 'laptop';
+      document.getElementById('ratingDeviceLabel').textContent = deviceNames[dev] || data.deviceName || 'Perangkat';
+      const iconEl = document.querySelector('#ratingDevicePreview i');
+      if (iconEl) iconEl.className = deviceIcons[dev] || 'fas fa-laptop';
+    }
+    /* ── END Rating Logic ── */
+
+    const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook/0b3f51fc-de5c-4bd7-b2ff-036f1be3668e';   
+    const N8N_TIMEOUT_MS  = 300000; 
+
+    const raw = localStorage.getItem('fixhub_diagnosa_result');
+
+    function showToast(type, title, msg, autoDismiss = true) {
+      const t = document.getElementById('mainToast');
+      const icons = { error: 'fas fa-times-circle', warn: 'fas fa-exclamation-circle', ok: 'fas fa-check-circle' };
+      t.className = `toast toast-${type} show`;
+      document.getElementById('toastIcon').className = `toast-icon ${icons[type] || icons.warn}`;
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      if (autoDismiss) setTimeout(closeToast, 6000);
+    }
+    function closeToast() {
+      document.getElementById('mainToast').classList.remove('show');
+    }
+
+    function markLoadingStep(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('done-step');
+      if (text) { el.innerHTML = `<i class="fas fa-check-circle"></i> ${text}`; }
+    }
+
+    function ulangDiagnosa() {
+      if (raw) {
+        const d = JSON.parse(raw);
+        const map = { laptop: 'laptop.html', hp: 'hp.html', pc: 'pc.html', kamera: 'kamera.html', mouse: 'mouse.html' };
+        window.location.href = map[d.device] || '../index.html';
+      } else {
+        window.location.href = '../index.html';
+      }
+    }
+
+    function renderLocalResults(data) {
+      const { deviceName, deviceIcon, userData, results } = data;
+      const { found, confidence, mainDiag, totalQ } = results;
+
+      document.getElementById('hasilContent').style.display = 'block';
+      document.getElementById('deviceBadgeText').textContent = deviceName;
+      document.querySelector('#deviceBadge i').className = deviceIcon;
+      document.getElementById('mainDiagText').textContent = mainDiag;
+      document.getElementById('subDiagText').textContent =
+        found.filter(f => !f.isFreeText).length > 0
+          ? `Ditemukan ${found.filter(f => !f.isFreeText).length} indikasi kerusakan dari ${totalQ} pertanyaan`
+          : 'Tidak ada gejala signifikan yang terdeteksi';
+
+      document.getElementById('resultMeta').innerHTML = `
+        <div class="meta-item"><i class="fas fa-user"></i> ${userData.nama}</div>
+        <div class="meta-item"><i class="fas fa-phone"></i> ${userData.phone}</div>
+        <div class="meta-item"><i class="fas fa-clock"></i> ${new Date(data.timestamp).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'})}</div>`;
+
+      animateGauge(confidence);
+      renderIssues(found, totalQ);
+      initRatingSection(data);
+    }
+
+    function animateGauge(pct) {
+      const gaugeEl = document.getElementById('gaugeFill');
+      const pctEl = document.getElementById('pctNumber');
+      setTimeout(() => {
+        gaugeEl.style.strokeDashoffset = 408 - (pct / 100) * 408;
+        let cur = 0; const step = pct / 60;
+        const t = setInterval(() => { cur = Math.min(cur + step, pct); pctEl.textContent = Math.round(cur); if (cur >= pct) clearInterval(t); }, 33);
+      }, 300);
+    }
+
+    function renderIssues(found, totalQ) {
+      const el = document.getElementById('issueSection');
+      const real = found.filter(f => !f.isFreeText);
+      const free = found.filter(f => f.isFreeText);
+
+      if (real.length === 0 && free.length === 0) {
+        el.innerHTML = `
+          <div class="no-issue-card">
+            <i class="fas fa-check-circle"></i>
+            <h3>Perangkat Anda Terlihat Baik!</h3>
+            <p>Tidak ada gejala signifikan yang terdeteksi berdasarkan jawaban Anda. Pertahankan perawatan rutin untuk menjaga performa optimal perangkat Anda.</p>
+          </div>`;
+        return;
+      }
+
+      const issuesHtml = real.map(iss => `
+        <div class="issue-item">
+          <div class="issue-icon"><i class="${iss.icon}"></i></div>
+          <div>
+            <div class="issue-section-tag">${iss.section}</div>
+            <div class="issue-diag">${iss.diagnosis}</div>
+            <div class="issue-q-text">Gejala: ${iss.question}</div>
+          </div>
+        </div>`).join('');
+
+      const freeHtml = free.map(f => `
+        <div class="issue-item issue-free">
+          <div class="issue-icon"><i class="${f.icon}"></i></div>
+          <div>
+            <div class="issue-section-tag">Keluhan Tambahan</div>
+            <div class="issue-diag">${f.diagnosis}</div>
+          </div>
+        </div>`).join('');
+
+      el.innerHTML = `
+        <div class="issues-card">
+          <div class="issues-card-title"><i class="fas fa-list-check"></i> Daftar Masalah Terdeteksi</div>
+          ${issuesHtml}${freeHtml}
+        </div>`;
+    }
+
+    function renderAiResponse(rawAiData) {
+      const el = document.getElementById('aiResponseSection');
+
+      let aiData = Array.isArray(rawAiData) ? rawAiData[0] : rawAiData;
+
+      if (typeof aiData === 'string') {
+        try { aiData = JSON.parse(aiData); } catch(e) {}
+      }
+
+      if (aiData && typeof aiData.output === 'string') {
+        try { aiData = JSON.parse(aiData.output); } catch(e) {}
+      }
+
+      if (!aiData) return;
+
+      const judul     = aiData.penyakit_singkat  || aiData.nama_penyakit  || aiData.summary    || '';
+      const detail    = aiData.detail_diagnosa   || aiData.penjelasan     || aiData.analisis   || aiData.analysis || aiData.message || '';
+      const persen    = aiData.penyakit_persen   || aiData.persen         || aiData.confidence || null;
+
+      if (!judul && !detail) return;
+
+      if (persen !== null) {
+        const pctNum = parseInt(String(persen).replace(/[^0-9]/g, ''), 10);
+        if (!isNaN(pctNum) && pctNum > 0) {
+          animateGauge(Math.min(pctNum, 100));
+        }
+      }
+
+      el.innerHTML = `
+        <div class="ai-response-card">
+          <div class="ai-response-header">
+            <div class="ai-response-icon"><i class="fas fa-brain"></i></div>
+            <div>
+              <h3>Analisis AI FixHub <span class="ai-badge"><i class="fas fa-star"></i> n8n AI</span></h3>
+              <span>Hasil analisis mendalam dari AI berdasarkan gejala Anda</span>
+            </div>
+          </div>
+          ${judul ? `<div class="ai-analisis-text"><strong style="font-size:1rem;display:block;margin-bottom:10px;color:#2563eb">${judul}</strong>${detail}</div>` : `<div class="ai-analisis-text">${detail}</div>`}
+        </div>`;
+    }
+
+    function showBanner(type, title, body) {
+      
+      if (type === 'success') return;
+
+      const el = document.getElementById('n8nStatusBanner');
+      el.innerHTML = `
+        <div class="ai-status-banner banner-${type}">
+          <div class="banner-icon-wrap">
+            <i class="banner-icon fas ${ type === 'error' ? 'fa-times-circle' : 'fa-exclamation-triangle'}"></i>
+          </div>
+          <div class="banner-body">
+            <div class="banner-title">${title}</div>
+            <div class="banner-desc">${body}</div>
+          </div>
+        </div>`;
+
+      const badge = document.getElementById('heroBadge');
+      badge.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Analisis Lokal';
+      badge.style.background = 'rgba(245,158,11,0.2)';
+      badge.style.color = '#fcd34d';
+    }
+
+    async function callN8nAndRender(data) {
+      
+      markLoadingStep('ls1', 'Data gejala berhasil dibaca');
+
+      if (!N8N_WEBHOOK_URL || N8N_WEBHOOK_URL.trim() === '') {
+        
+        markLoadingStep('ls2', 'AI n8n belum dikonfigurasi — pakai analisis lokal');
+        markLoadingStep('ls3', 'Laporan lokal siap');
+
+        await sleep(500);
+        hideLoading();
+        renderLocalResults(data);
+        saveToHistory(data, null);
+        showBanner('warning',
+          '⚠️ Webhook n8n Belum Dikonfigurasi',
+          `AI n8n belum tersambung. Hasil di bawah adalah analisis lokal dari data gejala Anda.
+           Untuk mengaktifkan AI, isi variabel <code>N8N_WEBHOOK_URL</code> di dalam file <code>hasil.html</code> dengan link webhook n8n Anda.`
+        );
+        showToast('warn', 'AI n8n Belum Dikonfigurasi', 'Menampilkan hasil analisis lokal sebagai pengganti.', false);
+        return;
+      }
+
+      const payload = buildPayload(data);
+
+      let aiData = null;
+      let fetchError = null;
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), N8N_TIMEOUT_MS);
+
+        const res = await fetch(N8N_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) {
+          fetchError = `Server mengembalikan status ${res.status} (${res.statusText})`;
+        } else {
+          try {
+            aiData = await res.json();
+          } catch(e) {
+            fetchError = 'Respons AI tidak valid (bukan format JSON)';
+          }
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          fetchError = `Koneksi timeout setelah ${N8N_TIMEOUT_MS / 1000} detik. Pastikan workflow n8n aktif dan URL benar.`;
+        } else {
+          fetchError = `Tidak dapat terhubung ke n8n: ${err.message}`;
+        }
+      }
+
+      markLoadingStep('ls2', aiData ? 'AI n8n berhasil dianalisis' : `AI n8n gagal: ${fetchError?.slice(0, 50)}...`);
+      markLoadingStep('ls3', 'Laporan siap ditampilkan');
+      await sleep(600);
+      hideLoading();
+      renderLocalResults(data);
+
+      if (aiData) {
+        
+        renderAiResponse(aiData);
+        saveToHistory(data, aiData);
+      } else {
+        
+        saveToHistory(data, null);
+        showBanner('error',
+          '❌ Koneksi ke AI n8n Gagal',
+          `Tidak berhasil mendapatkan respons dari AI n8n. Pesan error: <em>${fetchError}</em>
+           <br>Hasil analisis lokal tetap ditampilkan di bawah. Pastikan workflow n8n aktif dan webhook trigger menyala.`
+        );
+        showToast('error', 'AI n8n Tidak Merespons', fetchError || 'Terjadi kesalahan saat menghubungi n8n. Hasil lokal ditampilkan.', false);
+      }
+    }
+
+    function saveToHistory(data, aiData) {
+      const userEmail = localStorage.getItem('userEmail') || 'guest@example.com';
+      const { deviceName, results } = data;
+
+      const issueItems = results.found.filter(f => !f.isFreeText);
+      const gejalaTeks = issueItems.length > 0
+        ? issueItems.map(f => `[${f.section}] ${f.diagnosis}`).join(', ')
+        : 'Tidak ada gejala spesifik';
+
+      let rawAi = aiData;
+      if (Array.isArray(rawAi)) rawAi = rawAi[0];
+      if (rawAi && typeof rawAi === 'string') { try { rawAi = JSON.parse(rawAi); } catch(e) {} }
+      if (rawAi && typeof rawAi.output === 'string') { try { rawAi = JSON.parse(rawAi.output); } catch(e) {} }
+
+      const hasilSingkat = (rawAi && (rawAi.penyakit_singkat || rawAi.nama_penyakit || rawAi.summary))
+        || results.mainDiag
+        || 'Diagnosa selesai';
+      const hasilDetail = (rawAi && (rawAi.detail_diagnosa || rawAi.penjelasan || rawAi.analisis || rawAi.analysis || rawAi.message))
+        || '';
+
+      const historyData = {
+        gadget: deviceName,
+        gejala: gejalaTeks,
+        hasilSingkat,
+        hasilDetail,
+        waktu: new Date().toLocaleString('id-ID')
+      };
+
+      let histories = JSON.parse(localStorage.getItem('diagnosisHistory_' + userEmail) || '[]');
+      histories.push(historyData);
+      localStorage.setItem('diagnosisHistory_' + userEmail, JSON.stringify(histories));
+    }
+
+    function buildPayload(data) {
+      const { device, deviceName, userData, results } = data;
+      const issueItems = results.found.filter(f => !f.isFreeText);
+      const freeText = results.found.filter(f => f.isFreeText).map(f => f.diagnosis).join(', ');
+
+      let symptomsText;
+      if (issueItems.length === 0) {
+        symptomsText = 'Tidak ada gejala terdeteksi';
+      } else {
+        symptomsText = issueItems.map(f =>
+          `[${f.section}] ${f.diagnosis}`
+        ).join(', ');
+      }
+
+      return {
+        device,
+        device_name: deviceName,
+        user: { nama: userData.nama, phone: userData.phone, alamat: userData.alamat || '' },
+        
+        symptoms: symptomsText,
+        keluhan_lainnya: freeText || 'Tidak ada keluhan tambahan',
+        jumlah_masalah: issueItems.length,
+        confidence_lokal: results.confidence,
+        timestamp: data.timestamp,
+        source: 'fixhub-diagnosa-v2'
+      };
+    }
+
+    function hideLoading() {
+      const ol = document.getElementById('loadingOverlay');
+      ol.classList.add('hidden');
+      setTimeout(() => ol.style.display = 'none', 600);
+    }
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    async function main() {
+      if (!raw) { window.location.href = '../index.html'; return; }
+      const data = JSON.parse(raw);
+      await sleep(400); 
+      await callN8nAndRender(data);
+    }
+
+    main();
+  </script>
+</body>
+</html>

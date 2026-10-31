@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixHub - Live Tracking Pesanan</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <style>
+        :root {
+            --primary: #2C60CE;
+            --primary-dark: #1e459b;
+            --primary-light: #e8f0fe;
+            --text: #1a1a2e;
+            --text-soft: #6b7280;
+            --bg: #f7f9fc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .track-nav {
+            background: var(--white);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .track-nav-back {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--text-soft);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: all 0.2s;
+            border: 1.5px solid var(--border);
+        }
+        .track-nav-back:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .track-title {
+            margin-left: 20px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .track-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .order-info {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+        .order-id { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+        .order-product { font-size: 14px; font-weight: 600; }
+        .order-status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .order-status.delivered { background: #d1fae5; color: #065f46; }
+
+        #map {
+            width: 100%;
+            height: 350px;
+            border-radius: 16px;
+            background: #e5e7eb;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+            border: 2px solid var(--white);
+            z-index: 10;
+        }
+
+        .timeline-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+        }
+        .timeline-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        
+        .timeline-icon {
+            position: absolute;
+            left: -30px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--border);
+            border: 3px solid var(--white);
+            top: 2px;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+        .timeline-item.active .timeline-icon {
+            background: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+        .timeline-item.done .timeline-icon {
+            background: var(--success);
+        }
+        .timeline-item.done ~ .timeline-item.active:before,
+        .timeline-item.done:before {
+            content:''; position:absolute; left:-24px; top:-24px; bottom:14px; width:2px; background:var(--success); z-index:1;
+        }
+
+        .timeline-content {
+            padding-left: 10px;
+        }
+        .timeline-date {
+            font-size: 11px;
+            color: var(--text-soft);
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .timeline-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+        .timeline-item.active .timeline-text {
+            color: var(--primary);
+        }
+        .timeline-item.done .timeline-text {
+            color: var(--text);
+        }
+        
+        @media (max-width: 600px) {
+            .order-info { flex-direction: column; align-items: flex-start; gap: 12px; }
+            #map { height: 280px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+</head>
+<body>
+
+    <div class="track-nav">
+        <a href="index.html" class="track-nav-back" onclick="history.back(); return false;">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+        <div class="track-title">Live Tracking</div>
+    </div>
+
+    <div class="track-container">
+        <div class="order-info" id="orderInfo">
+            <div>
+                <div class="order-id" id="oId">Memuat...</div>
+                <div class="order-product" id="oProduct">-</div>
+                <div style="font-size: 13px; font-weight: 600; color: var(--text-soft); margin-top: 8px;">
+                    <i class="fas fa-calendar-check" style="color: var(--primary);"></i> Estimasi Tiba: <span id="oEstimasi">Memuat...</span>
+                </div>
+            </div>
+            <div class="order-status" id="oStatus">Mengambil data...</div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="timeline-section">
+            <div class="timeline-title">
+                <i class='bx bx-list-ul'></i> Riwayat Pengiriman
+            </div>
+            <div class="timeline" id="timelineList">
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetOrderId = urlParams.get('id');
+            const userEmail = localStorage.getItem('userEmail') || 'guest@example.com';
+            const orders = JSON.parse(localStorage.getItem('orderHistory_' + userEmail) || '[]');
+            const order = orders.find(o => o.orderId === targetOrderId);
+
+            if (!order) {
+                document.getElementById('oId').textContent = 'Pesanan tidak ditemukan';
+                document.getElementById('oStatus').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('oId').textContent = order.orderId;
+            document.getElementById('oProduct').textContent = order.produk;
+
+            const msPerDay = 24 * 60 * 60 * 1000;
+            const estimasiHari = order.estimasiHari || 3;
+            const totalMs = estimasiHari * msPerDay;   
+
+            let orderTime = order.timestampOrder ? new Date(order.timestampOrder).getTime() : Date.now() - (1.5 * msPerDay);
+            if (isNaN(orderTime)) orderTime = Date.now() - (1.5 * msPerDay);
+            
+            const arrivalDate = new Date(orderTime + totalMs);
+            try {
+                document.getElementById('oEstimasi').textContent = arrivalDate.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            } catch (e) {
+                document.getElementById('oEstimasi').textContent = '-';
+            }
+
+            const stages = [
+                { limit: 0.05, text: "Pesanan telah diverifikasi dan dikemas oleh penjual" },
+                { limit: 0.20, text: "Paket telah diserahkan ke jasa kirim" },
+                { limit: 0.40, text: "Paket tiba di hub penyortiran Denpasar, Bali" },
+                { limit: 0.65, text: "Paket sedang dalam perjalanan menuju kota tujuan" },
+                { limit: 0.90, text: "Paket telah tiba di fasilitas logistik lokal, menunggu penjadwalan kurir" },
+                { limit: 0.98, text: "Kurir sedang mengantar paket ke alamat Anda" },
+                { limit: 1.00, text: "Paket telah tiba di tujuan" }
+            ];
+
+            let courierMarkerObj = null;
+            let currentRoutePoints = [];
+
+            function updateTracking() {
+                const now = Date.now();
+                let passedMs = now - orderTime;            
+                if (passedMs < 0) passedMs = 0;
+                if (passedMs > totalMs) passedMs = totalMs;
+
+                let progressRatio = passedMs / totalMs;
+
+                if (order.status === 'Menunggu Pembayaran' || order.status === 'Menunggu Konfirmasi' || order.status === 'Dibatalkan') {
+                    progressRatio = 0; 
+                } else if (order.status === 'Selesai') {
+                    progressRatio = 1.0;
+                }
+
+                let currentStageIndex = -1;
+                for(let i = 0; i < stages.length; i++) {
+                    if(progressRatio >= stages[i].limit) {
+                        currentStageIndex = i;
+                    } else if (progressRatio < 0.05 && i === 0) {
+                        currentStageIndex = 0; 
+                    }
+                }
+
+                if (currentStageIndex === -1) currentStageIndex = 0;
+                if (order.status === 'Selesai') currentStageIndex = stages.length - 1;
+
+                let html = '';
+                for(let i = stages.length - 1; i >= 0; i--) {
+                    let statusClass = '';
+                    if(i < currentStageIndex) statusClass = 'done';
+                    else if(i === currentStageIndex) statusClass = 'active';
+                    else continue; 
+
+                    const stageTime = new Date(orderTime + (stages[i].limit * totalMs));
+                    const timeStr = stageTime.toLocaleDateString('id-ID', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+
+                    html += `
+                        <div class="timeline-item ${statusClass}">
+                            <div class="timeline-icon"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">${timeStr}</span>
+                                <span class="timeline-text">${stages[i].text}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                document.getElementById('timelineList').innerHTML = html;
+
+                const isDelivered = currentStageIndex === stages.length - 1;
+                const statusEl = document.getElementById('oStatus');
+                if (order.status === 'Menunggu Pembayaran' || order.status === 'Menunggu Konfirmasi' || order.status === 'Dibatalkan') {
+                    statusEl.textContent = order.status;
+                    statusEl.classList.remove('delivered');
+                } else if (isDelivered || order.status === 'Selesai') {
+                    statusEl.textContent = 'Paket Tiba';
+                    statusEl.classList.add('delivered');
+                } else {
+                    statusEl.textContent = 'Sedang Dikirim';
+                    statusEl.classList.remove('delivered');
+                }
+
+                if (courierMarkerObj && currentRoutePoints.length > 0) {
+                    let courierIndex = Math.floor((currentRoutePoints.length - 1) * progressRatio);
+                    if(courierIndex < 0) courierIndex = 0;
+                    if(courierIndex >= currentRoutePoints.length) courierIndex = currentRoutePoints.length - 1;
+                    
+                    courierMarkerObj.setLatLng(currentRoutePoints[courierIndex]);
+                }
+            }
+
+            const startPoint = [-8.5300, 115.2000]; 
+
+            let citySearch = "Jakarta, Indonesia"; 
+            const alamatTujuan = order.alamat || "";
+            const kabMatch = alamatTujuan.match(/(?:kabupaten|kab\.|kota)\s+([a-zA-Z0-9\s]+)(?:,|$)/i);
+            
+            if (kabMatch && kabMatch[1]) {
+                citySearch = kabMatch[0] + ", Indonesia"; 
+            } else if (alamatTujuan) {
+                const parts = alamatTujuan.split(',');
+                if (parts.length > 1) {
+                    citySearch = parts[parts.length - 2].trim() + ", Indonesia"; 
+                } else {
+                    citySearch = alamatTujuan + ", Indonesia";
+                }
+            }
+
+            function initMap(endPoint) {
+                try {
+                    const map = L.map('map').setView(startPoint, 6);
+
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap'
+                    }).addTo(map);
+
+                    const courierIcon = L.divIcon({
+                        className: 'custom-div-icon',
+                        html: "<div style='font-size:20px; background:white; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgba(0,0,0,0.3); transition: all 1s linear;'><i class='fas fa-motorcycle' style='color:#2C60CE'></i></div>",
+                        iconSize: [34, 34],
+                        iconAnchor: [17, 17]
+                    });
+                    const storeIcon = L.divIcon({
+                        className: 'custom-div-icon',
+                        html: "<div style='font-size:18px; color:#ef4444; background:white; border-radius:50%; padding:4px;'><i class='fas fa-store'></i></div>",
+                        iconSize: [26, 26],
+                        iconAnchor: [13, 13]
+                    });
+                    const homeIcon = L.divIcon({
+                        className: 'custom-div-icon',
+                        html: "<div style='font-size:18px; color:#10b981; background:white; border-radius:50%; padding:4px;'><i class='fas fa-home'></i></div>",
+                        iconSize: [26, 26],
+                        iconAnchor: [13, 13]
+                    });
+
+                    function getBezierCurve(start, end) {
+                        const points = [];
+                        const numPoints = 100;
+                        const midLat = (start[0] + end[0]) / 2;
+                        const midLng = (start[1] + end[1]) / 2;
+                        
+                        const latDiff = end[0] - start[0];
+                        const lngDiff = end[1] - start[1];
+
+                        const controlLat = midLat + (-lngDiff * 0.15);
+                        const controlLng = midLng + (latDiff * 0.15);
+                        
+                        for(let i=0; i<=numPoints; i++) {
+                            let t = i / numPoints;
+                            let lat = Math.pow(1-t, 2)*start[0] + 2*(1-t)*t*controlLat + Math.pow(t, 2)*end[0];
+                            let lng = Math.pow(1-t, 2)*start[1] + 2*(1-t)*t*controlLng + Math.pow(t, 2)*end[1];
+                            points.push([lat, lng]);
+                        }
+                        return points;
+                    }
+
+                    currentRoutePoints = getBezierCurve(startPoint, endPoint);
+
+                    L.marker(startPoint, {icon: storeIcon}).addTo(map).bindPopup("Toko FixHub");
+                    L.marker(endPoint, {icon: homeIcon}).addTo(map).bindPopup("Tujuan");
+                    courierMarkerObj = L.marker(currentRoutePoints[0], {icon: courierIcon}).addTo(map).bindPopup("Kurir");
+                    
+                    let routeLine = L.polyline(currentRoutePoints, {
+                        color: '#2C60CE', weight: 4, opacity: 0.7, dashArray: "10,12"
+                    }).addTo(map);
+                    
+                    setTimeout(() => { if(routeLine) map.fitBounds(routeLine.getBounds(), { padding: [30, 30] }); }, 100);
+
+                    updateTracking();
+                    setInterval(updateTracking, 1000);
+
+                    const routingUrl = `https://brouter.de/brouter?lonlats=${startPoint[1]},${startPoint[0]}|${endPoint[1]},${endPoint[0]}&profile=car-fast&alternativeidx=0&format=geojson`;
+                    
+                    fetch(routingUrl)
+                        .then(res => {
+                            if (!res.ok) throw new Error("Network not ok");
+                            return res.json();
+                        })
+                        .then(routeData => {
+                            if(!routeData.features || routeData.features.length === 0) {
+                                throw new Error('Routing No Route');
+                            }
+                            
+                            const coords = routeData.features[0].geometry.coordinates;
+                            currentRoutePoints = coords.map(c => [c[1], c[0]]);
+                            
+                            map.removeLayer(routeLine);
+
+                            L.polyline(currentRoutePoints, {
+                                color: '#1a5bd4',
+                                weight: 9,
+                                opacity: 0.9,
+                                lineJoin: 'round',
+                                lineCap: 'round'
+                            }).addTo(map);
+
+                            routeLine = L.polyline(currentRoutePoints, {
+                                color: '#4285F4', 
+                                weight: 5,
+                                opacity: 1.0,
+                                lineJoin: 'round',
+                                lineCap: 'round'
+                            }).addTo(map);
+
+                            map.fitBounds(routeLine.getBounds(), { padding: [40, 40] });
+                            updateTracking();
+                        })
+                        .catch(err => {
+                            console.error("Routing failed (Gunakan kurva kargo antar pulau):", err);
+                        });
+                } catch(e) {
+                    console.error("Map init failed entirely", e);
+                }
+            }
+
+            fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(citySearch))
+                .then(res => res.json())
+                .then(data => {
+                    let finalEndPoint = [-7.250445, 112.768845]; 
+                    if (data && data.length > 0 && data[0].lat && data[0].lon) {
+                        finalEndPoint = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+                    }
+                    if(isNaN(finalEndPoint[0]) || isNaN(finalEndPoint[1])) finalEndPoint = [-7.250445, 112.768845];
+                    initMap(finalEndPoint);
+                })
+                .catch(err => {
+                    console.error("Geocoding failed", err);
+                    initMap([-7.250445, 112.768845]); 
+                });
+
+        });
+    </script>
+</body>
+</html>

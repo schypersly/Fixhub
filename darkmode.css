@@ -1,0 +1,102 @@
+/* darkmode.css - Unified Dark Mode Filter */
+
+html.dark-mode {
+    filter: invert(1) hue-rotate(180deg) brightness(0.96) contrast(0.96) !important;
+    background-color: #111 !important;
+    color-scheme: dark !important;
+}
+
+/* Ensure background of body is light so it inverts to dark */
+html.dark-mode body {
+    background: #fff !important; 
+}
+
+/* Revert media elements so they look normal */
+html.dark-mode img:not(.nav-logo):not(.logofh):not(.login-logo),
+html.dark-mode video,
+html.dark-mode iframe,
+html.dark-mode canvas,
+html.dark-mode .keep-color {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Darken specific glaring images when in dark mode */
+html.dark-mode img[src*="heroBanner.png"] {
+    filter: invert(1) hue-rotate(180deg) brightness(0.55) saturate(1.2) !important;
+}
+
+/* REVERT specific UI elements that are natively blue, so we can control their dark mode styling directly */
+html.dark-mode .hero,
+html.dark-mode .banner,
+html.dark-mode .login-tumpukan,
+html.dark-mode footer,
+html.dark-mode .diag-hero,
+html.dark-mode .hasil-hero,
+html.dark-mode .cta-card,
+html.dark-mode .login-btn,
+html.dark-mode .sign-btn3,
+html.dark-mode .home-btn,
+html.dark-mode .btn-cta-primary,
+html.dark-mode .btn-lanjut {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* =========================================================
+   DARK MODE ELEGANT OVERRIDES FOR BLUE SECTIONS
+   These run in normal color space because they are reverted
+   ========================================================= */
+
+/* 1. Login Page Overlay */
+html.dark-mode .login-tumpukan {
+    background: linear-gradient(135deg, #061129, #0e2759, #061129) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 2. Login Page Buttons */
+html.dark-mode .login-btn,
+html.dark-mode .sign-btn3 {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a) !important; /* Tailwind blue-700 to blue-900 */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+html.dark-mode .login-btn:hover,
+html.dark-mode .sign-btn3:hover {
+    background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+    box-shadow: 0 5px 15px rgba(30, 64, 175, 0.5) !important;
+}
+
+/* 3. Main Page Hero */
+html.dark-mode .hero {
+    background: linear-gradient(135deg, #08132e 0%, #122c66 60%, #1a3c94 100%) !important;
+}
+
+/* 4. Diagnosa & Hasil Hero */
+html.dark-mode .diag-hero,
+html.dark-mode .hasil-hero {
+    background: linear-gradient(135deg, #040914 0%, #0b1c42 55%, #123075 100%) !important;
+}
+
+/* 5. Hasil CTA Card */
+html.dark-mode .cta-card {
+    background: linear-gradient(135deg, #060e1f, #102657) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 6. Main Page & CTA Buttons */
+html.dark-mode .home-btn,
+html.dark-mode .btn-cta-primary,
+html.dark-mode .btn-lanjut {
+    background: linear-gradient(135deg, #1e40af, #312e81) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+html.dark-mode .home-btn:hover,
+html.dark-mode .btn-cta-primary:hover,
+html.dark-mode .btn-lanjut:hover {
+    background: linear-gradient(135deg, #1d4ed8, #3730a3) !important;
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4) !important;
+}
+
+/* 7. Nav in Chatbot Page */
+html.dark-mode .cb-nav {
+    filter: invert(1) hue-rotate(180deg) !important;
+    background: linear-gradient(135deg, #091530, #163675) !important;
+}

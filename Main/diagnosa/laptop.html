@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosa Laptop — FixHub AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    const DEVICE_DATA = {
+      device: 'laptop',
+      deviceName: 'Laptop',
+      deviceIcon: 'fas fa-laptop',
+      heroSub: 'Jawab beberapa pertanyaan singkat dan biarkan AI FixHub menganalisis kondisi laptop Anda.',
+      sections: [
+        {
+          id: 'keyboard',
+          name: 'Keyboard',
+          icon: 'fas fa-keyboard',
+          questions: [
+            { text: 'Apakah ada tombol yang tidak berfungsi?', diagnosis: 'Jalur keyboard putus.', fix: 'Bersihkan atau ganti keyboard' },
+            { text: 'Apakah keyboard mengetik sendiri (ghosting)?', diagnosis: 'Ghosting / korslet pada keyboard.', fix: 'Bersihkan atau ganti keyboard' },
+            { text: 'Apakah ada tombol yang copot atau hilang?', diagnosis: 'Kerusakan fisik tuts keyboard.', fix: 'Ganti tuts atau keyboard penuh' },
+            { text: 'Apakah lampu backlight keyboard mati?', diagnosis: 'Fleksibel backlight putus.', fix: 'Ganti kabel fleksibel atau keyboard' },
+            { text: 'Apakah keyboard pernah terkena tumpahan air?', diagnosis: 'Potensi korosi akibat tumpahan cairan.', fix: 'Pembersihan korosi atau ganti keyboard' },
+          ]
+        },
+        {
+          id: 'layar',
+          name: 'Layar',
+          icon: 'fas fa-tv',
+          questions: [
+            { text: 'Apakah layar laptop blank / hitam total?', diagnosis: 'Masalah LCD atau RAM.', fix: 'Cek RAM, ganti panel LCD' },
+            { text: 'Apakah layar bergetar atau flicker?', diagnosis: 'Masalah frekuensi atau koneksi panel LCD.', fix: 'Ganti kabel layar atau panel' },
+            { text: 'Apakah engsel layar terasa patah atau longgar?', diagnosis: 'Kerusakan mekanik dudukan engsel.', fix: 'Perbaikan/penggantian engsel laptop' },
+            { text: 'Apakah ada garis horizontal atau vertikal di layar?', diagnosis: 'Kerusakan COF pada panel LCD.', fix: 'Ganti panel LCD' },
+            { text: 'Apakah layar terlihat terlalu redup meski brightness max?', diagnosis: 'Inverter / Backlight lemah.', fix: 'Ganti backlight atau inverter' },
+          ]
+        },
+        {
+          id: 'baterai',
+          name: 'Baterai',
+          icon: 'fas fa-battery-half',
+          questions: [
+            { text: 'Apakah baterai cepat drop / cepat habis?', diagnosis: 'Penuaan sel baterai.', fix: 'Kalibrasi atau ganti baterai' },
+            { text: 'Apakah baterai tidak mau mengisi sampai 100%?', diagnosis: 'Masalah kalibrasi daya baterai.', fix: 'Kalibrasi baterai atau ganti driver' },
+            { text: 'Apakah status baterai "Plugged in, not charging"?', diagnosis: 'Driver atau IC Power bermasalah.', fix: 'Update driver atau ganti IC power' },
+            { text: 'Apakah ikon baterai menampilkan tanda silang (X)?', diagnosis: 'Chip BMS baterai mati.', fix: 'Ganti baterai' },
+            { text: 'Apakah laptop langsung mati saat kabel charger dicabut?', diagnosis: 'Baterai mati total / sel rusak.', fix: 'Ganti baterai segera' },
+          ]
+        },
+        {
+          id: 'lainnya',
+          name: 'Lainnya',
+          icon: 'fas fa-comment-dots',
+          type: 'text'
+        }
+      ],
+      tips: [
+        { icon: 'fas fa-wind', color: '#2563eb', bg: '#eff6ff', title: 'Bersihkan Ventilasi Rutin', text: 'Debu menumpuk dapat menyebabkan overheating. Bersihkan ventilasi dengan blower udara setiap 3 bulan untuk menjaga suhu optimal.' },
+        { icon: 'fas fa-battery-three-quarters', color: '#10b981', bg: '#f0fdf4', title: 'Kebiasaan Cas yang Benar', text: 'Isi daya saat baterai di bawah 20% dan cabut saat 80–85%. Hindari mengisi daya semalaman karena merusak sel baterai.' },
+        { icon: 'fas fa-thermometer-half', color: '#f59e0b', bg: '#fffbeb', title: 'Pantau Suhu CPU', text: 'Gunakan aplikasi HWMonitor atau Core Temp. Suhu idle normal 40–55°C. Melebihi 90°C saat load berarti sistem pendingin bermasalah.' },
+      ]
+    };
+  </script>
+    <link rel="stylesheet" href="../../darkmode.css">
+    <script src="../../darkmode.js"></script>
+</head>
+<body>
+
+  <nav class="co-nav">
+    <a href="../index.html" class="co-nav-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <div class="co-nav-logo"><img src="../img/logo FH black.png" style="margin-bottom: 20px; height: 58px; width: 150px; object-fit: cover; flex-shrink: 0;" alt="FixHub Logo"></div>
+    <div class="co-nav-step"><span class="step-active"><i class="fas fa-laptop-medical"></i> Diagnosa Laptop</span></div>
+  </nav>
+
+  <div class="diag-hero">
+    <div class="diag-hero-badge"><i class="fas fa-microchip"></i> AI-Powered Diagnostic</div>
+    <h1>Diagnosa <span class="highlight" id="heroDeviceName">Laptop</span></h1>
+    <p id="heroDeviceSub">Jawab beberapa pertanyaan singkat dan biarkan AI FixHub menganalisis kondisi laptop Anda.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><i class="fas fa-keyboard"></i><span>Keyboard</span></div>
+      <div class="hero-stat"><i class="fas fa-tv"></i><span>Layar</span></div>
+      <div class="hero-stat"><i class="fas fa-battery-half"></i><span>Baterai</span></div>
+      <div class="hero-stat"><i class="fas fa-comment-dots"></i><span>Lainnya</span></div>
+    </div>
+  </div>
+
+  <div class="step-indicator-wrap">
+    <div class="step-indicator">
+      <div class="step-item active" id="stepItem1">
+        <div class="step-num">1</div>
+        <div class="step-label">Data Diri</div>
+      </div>
+      <div class="step-item" id="stepItem2">
+        <div class="step-num">2</div>
+        <div class="step-label">Diagnosa</div>
+      </div>
+      <div class="step-item" id="stepItem3">
+        <div class="step-num">3</div>
+        <div class="step-label">Hasil AI</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diag-main">
+
+    <div id="stepForm">
+      <div class="diag-card">
+        
+        <div class="autofill-banner" id="autofillBanner">
+          <i class="fas fa-user-circle"></i>
+          <div class="autofill-banner-text">
+            <strong>Data profil Anda tersedia</strong>
+            <span>Isi form secara otomatis dari data profil yang tersimpan</span>
+          </div>
+          <button class="btn-autofill" onclick="Diag.autofill()">Isi Otomatis</button>
+        </div>
+
+        <div class="form-title">
+          <div class="icon-wrap"><i class="fas fa-user-edit"></i></div>
+          <div>
+            <h2>Data Diri</h2>
+            <p>Diperlukan untuk mengirim hasil diagnosa ke Anda</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label for="fieldNama"><i class="fas fa-user"></i> Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" id="fieldNama" placeholder="Masukkan nama lengkap Anda">
+          </div>
+          <div class="form-group">
+            <label for="fieldPhone"><i class="fas fa-phone"></i> No. HP / WhatsApp <span style="color:red">*</span></label>
+            <input type="tel" id="fieldPhone" placeholder="Contoh: 08123456789">
+          </div>
+          <div class="form-group">
+            <label for="fieldLahir"><i class="fas fa-calendar"></i> Tanggal Lahir</label>
+            <input type="date" id="fieldLahir">
+          </div>
+          <div class="form-group form-full">
+            <label for="fieldAlamat"><i class="fas fa-map-marker-alt"></i> Alamat</label>
+            <input type="text" id="fieldAlamat" placeholder="Masukkan alamat Anda (opsional)">
+          </div>
+        </div>
+
+        <button class="btn-lanjut" onclick="Diag.submitForm()">
+          <i class="fas fa-arrow-right"></i> Lanjut ke Diagnosa
+        </button>
+      </div>
+
+      <div class="tips-section">
+        <div class="tips-title"><i class="fas fa-lightbulb"></i> Tips Perawatan Laptop</div>
+        <div class="tips-grid" id="tipsGrid"></div>
+      </div>
+    </div>
+
+    <div id="stepQuestions">
+      <div class="diag-card">
+        <div id="questionsContainer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="diag-engine.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => Diag.init(DEVICE_DATA));
+  </script>
+</body>
+</html>

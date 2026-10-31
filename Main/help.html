@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan - FixHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #f4f6fb; color: #1a1a2e; min-height: 100vh; }
+
+        /* NAV */
+        nav {
+            background: #fff;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(44,96,206,0.08);
+        }
+        .nav-logo img { height: 58px; width: 150px; object-fit: cover; }
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2C60CE;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            background: #eef2fb;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.25s;
+        }
+        .nav-back:hover { background: #2C60CE; color: #fff; gap: 12px; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #2C60CE 0%, #4a7de8 60%, #6fa3ff 100%);
+            padding: 80px 5% 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 280px; height: 280px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; left: -40px;
+            width: 220px; height: 220px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(26px, 5vw, 46px); font-weight: 700; color: #fff; margin-bottom: 14px; }
+        .hero h1 span { color: #d4e4ff; }
+        .hero p { color: rgba(255,255,255,0.85); font-size: 15px; max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+
+        .search-box { max-width: 480px; margin: 0 auto; position: relative; }
+        .search-box input {
+            width: 100%;
+            padding: 14px 50px 14px 22px;
+            border-radius: 12px;
+            border: none;
+            background: #fff;
+            color: #1a1a2e;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .search-box input::placeholder { color: #aab0c0; }
+        .search-box i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: #2C60CE; font-size: 16px; }
+
+        /* TOPICS */
+        .section { padding: 60px 5%; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+        .section-title p { color: #6b7a99; font-size: 14px; }
+
+        .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+        .topic-card {
+            background: #fff;
+            border: 1.5px solid #e8edf5;
+            border-radius: 16px;
+            padding: 26px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(44,96,206,0.05);
+        }
+        .topic-card:hover { border-color: #2C60CE; transform: translateY(-5px); box-shadow: 0 12px 36px rgba(44,96,206,0.15); }
+        .topic-icon {
+            width: 54px; height: 54px;
+            background: linear-gradient(135deg, #eef2fb, #dce6f9);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 22px; color: #2C60CE;
+            transition: all 0.3s;
+        }
+        .topic-card:hover .topic-icon { background: linear-gradient(135deg, #2C60CE, #4a7de8); color: #fff; }
+        .topic-card h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 6px; }
+        .topic-card p { font-size: 12px; color: #6b7a99; line-height: 1.5; }
+
+        /* ARTICLES */
+        .articles-section { background: #fff; padding: 60px 5%; border-top: 1px solid #e8edf5; border-bottom: 1px solid #e8edf5; }
+        .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+        .article-group {
+            background: #f8faff;
+            border: 1.5px solid #e8edf5;
+            border-radius: 16px;
+            padding: 26px;
+            transition: border-color 0.3s;
+        }
+        .article-group:hover { border-color: #2C60CE; }
+        .article-group h3 {
+            font-size: 15px; font-weight: 600;
+            margin-bottom: 18px;
+            display: flex; align-items: center; gap: 10px;
+            color: #2C60CE;
+        }
+        .article-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+        .article-list li { border-bottom: 1px solid #eef2fb; }
+        .article-list li:last-child { border-bottom: none; }
+
+        /* Accordion item */
+        .art-q {
+            display: flex; align-items: center; gap: 10px;
+            color: #374151; text-decoration: none;
+            font-size: 13px; padding: 10px 0;
+            cursor: pointer; transition: color 0.2s;
+            justify-content: space-between;
+            background: none; border: none; width: 100%;
+            font-family: 'Poppins', sans-serif; text-align: left;
+        }
+        .art-q:hover { color: #2C60CE; }
+        .art-q .art-q-left { display: flex; align-items: center; gap: 10px; }
+        .art-q i.chevron { font-size: 11px; color: #2C60CE; transition: transform 0.3s; flex-shrink: 0; }
+        .article-list li.open .art-q i.chevron { transform: rotate(90deg); }
+        .art-a {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.35s ease;
+            font-size: 13px; color: #6b7a99; line-height: 1.7;
+        }
+        .art-a p { padding: 0 0 12px 22px; }
+        .article-list li.open .art-a { max-height: 200px; }
+
+        /* CONTACT */
+        .contact-section { padding: 60px 5%; text-align: center; background: #f4f6fb; }
+        .contact-cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 36px; }
+        .contact-card {
+            background: #fff;
+            border: 1.5px solid #e8edf5;
+            border-radius: 16px;
+            padding: 30px 26px;
+            width: 230px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 2px 12px rgba(44,96,206,0.05);
+        }
+        .contact-card:hover { border-color: #2C60CE; transform: translateY(-5px); box-shadow: 0 12px 36px rgba(44,96,206,0.15); }
+        .contact-card i { font-size: 28px; color: #2C60CE; margin-bottom: 12px; display: block; }
+        .contact-card h3 { font-size: 14px; font-weight: 600; color: #1a1a2e; margin-bottom: 6px; }
+        .contact-card p { font-size: 12px; color: #6b7a99; line-height: 1.6; }
+
+        /* FOOTER */
+        footer { background: #11161a; padding: 30px 5%; text-align: center; }
+        footer p { color: #8b949e; font-size: 13px; }
+        footer a { color: #4a7de8; text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .articles-grid { grid-template-columns: 1fr; }
+            .contact-card { width: 100%; max-width: 280px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+</head>
+<body>
+
+<nav>
+    <div style="padding-bottom: 10px;">
+        <a href="index.html" class="nav-logo">
+            <img src="img/logo FH black.png" alt="FixHub">
+        </a>
+    </div>
+    
+    <a href="index.html" class="nav-back">
+        <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+    </a>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge"><i class="fas fa-headset"></i> Pusat Bantuan FixHub</div>
+    <h1>Bagaimana kami bisa <span>membantu Anda?</span></h1>
+    <p>Temukan jawaban, panduan, dan solusi untuk semua pertanyaan Anda tentang layanan FixHub.</p>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari artikel panduan..." oninput="filterArticles(this.value)">
+        <i class="fas fa-search"></i>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <h2>Topik Populer</h2>
+        <p>Pilih topik yang sesuai dengan kebutuhan Anda</p>
+    </div>
+    <div class="topics-grid">
+        <div class="topic-card" onclick="scrollToSection('diagnosa')">
+            <div class="topic-icon"><i class="fas fa-stethoscope"></i></div>
+            <h3>Diagnosa Perangkat</h3>
+            <p>Cara menggunakan fitur diagnosa otomatis FixHub</p>
+        </div>
+        <div class="topic-card" onclick="scrollToSection('akun')">
+            <div class="topic-icon"><i class="fas fa-user-cog"></i></div>
+            <h3>Akun & Profil</h3>
+            <p>Kelola akun, password, dan informasi profil Anda</p>
+        </div>
+        <div class="topic-card" onclick="scrollToSection('order')">
+            <div class="topic-icon"><i class="fas fa-shopping-bag"></i></div>
+            <h3>Pesanan & Checkout</h3>
+            <p>Panduan pemesanan, pembayaran, dan pengiriman</p>
+        </div>
+        <div class="topic-card" onclick="scrollToSection('teknisi')">
+            <div class="topic-icon"><i class="fas fa-tools"></i></div>
+            <h3>Teknisi & Servis</h3>
+            <p>Informasi tentang layanan teknisi profesional kami</p>
+        </div>
+        <div class="topic-card" onclick="scrollToSection('keamanan')">
+            <div class="topic-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Keamanan & Privasi</h3>
+            <p>Proteksi data dan keamanan akun Anda</p>
+        </div>
+        <div class="topic-card" onclick="scrollToSection('pembayaran')">
+            <div class="topic-icon"><i class="fas fa-credit-card"></i></div>
+            <h3>Pembayaran</h3>
+            <p>Metode pembayaran yang diterima dan cara kerja billing</p>
+        </div>
+    </div>
+</section>
+
+<section class="articles-section">
+    <div class="section-title">
+        <h2>Artikel Panduan</h2>
+        <p>Panduan lengkap untuk memaksimalkan penggunaan FixHub</p>
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+
+        <div class="article-group" data-section="diagnosa">
+            <h3><i class="fas fa-stethoscope"></i> Diagnosa Perangkat</h3>
+            <ul class="article-list">
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Cara memulai diagnosa perangkat elektronik</span></button>
+                    <div class="art-a"><p>Buka halaman Diagnosis di menu utama, pilih jenis perangkat Anda (HP, Laptop, TV, AC, dll), lalu jawab setiap pertanyaan gejala yang muncul secara berurutan. Sistem AI akan menganalisis jawaban Anda dan memberikan hasil diagnosa beserta rekomendasi solusi.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Memahami hasil diagnosa dari sistem AI</span></button>
+                    <div class="art-a"><p>Hasil diagnosa menampilkan kemungkinan kerusakan beserta tingkat keyakinan (persentase), penjelasan penyebab, dan langkah solusi yang disarankan. Persentase tinggi (>75%) berarti sistem sangat yakin dengan diagnosanya. Anda juga akan melihat opsi untuk menghubungi teknisi jika diperlukan.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Diagnosa tidak akurat? Cara melaporkan masalah</span></button>
+                    <div class="art-a"><p>Jika hasil diagnosa tidak sesuai, gulir ke bawah dan klik tombol "Laporkan Diagnosa Tidak Tepat". Ceritakan kondisi sebenarnya di kolom yang tersedia. Laporan Anda membantu kami meningkatkan akurasi sistem AI FixHub secara berkelanjutan.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Perangkat apa saja yang didukung?</span></button>
+                    <div class="art-a"><p>FixHub mendukung: Smartphone Android & iOS, Laptop & PC (Windows/Mac), Tablet, TV LED/OLED/QLED, AC (Split & Window), Kulkas (1 & 2 pintu), Mesin Cuci (Top & Front Load), dan perangkat elektronik rumah tangga lainnya.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Tips untuk mendapatkan diagnosa yang tepat</span></button>
+                    <div class="art-a"><p>1) Jawab setiap pertanyaan dengan jujur dan detail. 2) Sebutkan kapan masalah pertama muncul. 3) Ceritakan gejala tambahan meski tampak tidak berhubungan. 4) Jika ada bunyi atau bau aneh, sebutkan jenisnya. Semakin detail informasi Anda, semakin akurat hasil diagnosa.</p></div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="article-group" data-section="akun">
+            <h3><i class="fas fa-user-cog"></i> Akun & Profil</h3>
+            <ul class="article-list">
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Cara membuat akun FixHub baru</span></button>
+                    <div class="art-a"><p>Klik tombol "Daftar" di pojok kanan atas halaman utama. Isi nama lengkap, alamat email, dan buat password minimal 8 karakter. Klik "Buat Akun" dan verifikasi email Anda melalui link yang dikirim ke inbox. Setelah verifikasi, akun Anda langsung aktif.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Lupa password? Cara reset akun</span></button>
+                    <div class="art-a"><p>Di halaman login, klik "Lupa Password?" di bawah form. Masukkan email yang terdaftar, lalu cek inbox Anda untuk link reset password. Klik link tersebut dan buat password baru. Link berlaku selama 30 menit. Jika tidak ada email, cek folder Spam.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Mengubah foto profil dan informasi pribadi</span></button>
+                    <div class="art-a"><p>Klik ikon profil di navbar, lalu pilih "My Profile". Di halaman profil, klik foto/avatar untuk mengganti gambar. Untuk mengubah nama, nomor HP, atau alamat, klik ikon edit di sebelah masing-masing field. Simpan perubahan dengan klik tombol "Simpan".</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Menghapus akun secara permanen</span></button>
+                    <div class="art-a"><p>Masuk ke Pengaturan Akun → Privasi → Hapus Akun. Anda perlu memasukkan password untuk konfirmasi. Penghapusan akun bersifat permanen — semua data riwayat, pesanan, dan profil akan dihapus dan tidak dapat dipulihkan. Proses memakan waktu hingga 7 hari kerja.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Masalah login dan verifikasi email</span></button>
+                    <div class="art-a"><p>Jika tidak bisa login: pastikan email & password benar, coba reset password, atau bersihkan cache browser. Jika email verifikasi tidak masuk, cek folder Spam atau klik "Kirim Ulang Verifikasi" di halaman login. Jika masih bermasalah, hubungi support kami via WhatsApp.</p></div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="article-group" data-section="order">
+            <h3><i class="fas fa-shopping-bag"></i> Pesanan & Checkout</h3>
+            <ul class="article-list">
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Cara melakukan pemesanan produk</span></button>
+                    <div class="art-a"><p>Pilih produk dari halaman toko, klik "Beli Sekarang" atau tambahkan ke keranjang. Di halaman checkout, isi nama, alamat pengiriman, pilih provinsi (ongkir otomatis terhitung), pilih metode pembayaran (COD/QRIS), lalu klik "Konfirmasi Pesanan".</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Mengisi informasi pengiriman dengan benar</span></button>
+                    <div class="art-a"><p>Pastikan nama penerima sesuai KTP, alamat lengkap mencakup nama jalan, nomor rumah, RT/RW, kelurahan, dan kecamatan. Pilih provinsi tujuan — ongkos kirim akan otomatis dihitung. Anda juga bisa menggunakan fitur "Autofill dari Profil" jika data sudah tersimpan.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Cara membatalkan atau mengubah pesanan</span></button>
+                    <div class="art-a"><p>Pembatalan hanya bisa dilakukan dalam 1 jam pertama selama status masih "Menunggu Konfirmasi". Buka Riwayat Pesanan di profil Anda, pilih pesanan yang ingin dibatalkan, lalu klik "Batalkan Pesanan". Untuk perubahan data, hubungi kami segera via WhatsApp.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Melacak status pengiriman pesanan Anda</span></button>
+                    <div class="art-a"><p>Setelah pesanan dikonfirmasi, Anda menerima nomor resi via email. Gunakan fitur Tracking di halaman utama FixHub — masukkan nomor resi untuk melihat posisi paket secara real-time. Status akan diperbarui otomatis setiap ada perubahan dari kurir.</p></div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="article-group" data-section="teknisi">
+            <h3><i class="fas fa-tools"></i> Teknisi & Servis</h3>
+            <ul class="article-list">
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Cara menghubungi teknisi FixHub</span></button>
+                    <div class="art-a"><p>Setelah mendapat hasil diagnosa, klik tombol "Hubungi Teknisi Terdekat". Sistem akan menampilkan daftar teknisi bersertifikat di area Anda. Pilih teknisi, pilih jadwal kunjungan, dan konfirmasi. Teknisi akan menghubungi Anda untuk verifikasi dalam 30 menit.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Proses perbaikan dan estimasi waktu</span></button>
+                    <div class="art-a"><p>Setelah teknisi tiba, ia akan melakukan pengecekan fisik perangkat dan memberikan estimasi biaya serta waktu perbaikan. Perbaikan ringan (ganti baterai, layar retak) biasanya selesai 1–2 jam. Kerusakan berat mungkin memerlukan 1–3 hari karena menunggu suku cadang.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Garansi perbaikan dari teknisi FixHub</span></button>
+                    <div class="art-a"><p>Semua perbaikan oleh teknisi bersertifikat FixHub mendapat garansi kerja 30 hari. Jika masalah yang sama muncul dalam periode garansi, teknisi akan memperbaikinya tanpa biaya tambahan. Garansi berlaku untuk masalah yang sama, bukan kerusakan baru akibat pemakaian.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Memberikan rating dan ulasan teknisi</span></button>
+                    <div class="art-a"><p>Setelah perbaikan selesai, Anda akan mendapat notifikasi untuk memberikan penilaian. Klik notifikasi tersebut atau buka Riwayat Servis di profil Anda. Pilih bintang 1–5 dan tulis ulasan. Rating Anda membantu pengguna lain memilih teknisi terbaik.</p></div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="article-group" data-section="pembayaran">
+            <h3><i class="fas fa-credit-card"></i> Pembayaran</h3>
+            <ul class="article-list">
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Metode pembayaran yang tersedia (COD & QRIS)</span></button>
+                    <div class="art-a"><p>FixHub mendukung dua metode: COD (bayar tunai saat barang tiba) dan QRIS (scan QR code via GoPay, OVO, Dana, ShopeePay, atau mobile banking apapun yang mendukung QRIS). Pilih metode saat checkout sesuai preferensi Anda.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Cara pembayaran dengan QRIS</span></button>
+                    <div class="art-a"><p>Setelah konfirmasi pesanan, QR code akan ditampilkan di layar dan dikirim ke email Anda. Buka aplikasi dompet digital atau m-banking, pilih menu "Scan QR" atau "QRIS", arahkan kamera ke QR code, dan konfirmasi pembayaran. Pesanan otomatis diproses setelah pembayaran berhasil.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Pembayaran COD: syarat dan ketentuan</span></button>
+                    <div class="art-a"><p>COD tersedia untuk area tertentu. Siapkan uang pas sesuai total tagihan (kurir tidak selalu membawa kembalian). Jika tidak ada di tempat saat kurir tiba, pesanan akan dikembalikan dan dikenai biaya pengiriman ulang. COD tidak tersedia untuk pesanan di atas Rp 1.000.000.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Refund dan pengembalian dana</span></button>
+                    <div class="art-a"><p>Ajukan komplain dalam 3×24 jam setelah penerimaan dengan foto bukti kerusakan. Tim kami verifikasi dalam 1–2 hari kerja. Jika disetujui, refund diproses dalam 3–5 hari kerja ke metode pembayaran asal. Untuk COD, refund via transfer bank ke rekening yang Anda daftarkan.</p></div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="article-group" data-section="keamanan">
+            <h3><i class="fas fa-shield-alt"></i> Keamanan & Privasi</h3>
+            <ul class="article-list">
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Bagaimana FixHub melindungi data Anda</span></button>
+                    <div class="art-a"><p>Data Anda dienkripsi menggunakan SSL/TLS 256-bit. Password disimpan dalam bentuk hash yang tidak bisa dibaca siapapun, termasuk tim FixHub. Kami tidak menjual data pribadi ke pihak ketiga. Server kami berada di infrastruktur berstandar keamanan tinggi.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Mengaktifkan keamanan tambahan pada akun</span></button>
+                    <div class="art-a"><p>Masuk ke Pengaturan → Keamanan → Aktifkan Verifikasi Dua Langkah (2FA). Setiap login akan meminta kode OTP yang dikirim ke nomor HP atau email Anda. Ini mencegah akses tidak sah meski password Anda bocor.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Kebijakan privasi FixHub</span></button>
+                    <div class="art-a"><p>Kami mengumpulkan data minimal yang diperlukan untuk layanan: nama, email, alamat pengiriman, dan riwayat diagnosa. Data ini digunakan untuk meningkatkan layanan dan tidak dibagikan ke pihak ketiga tanpa izin Anda. Anda bisa meminta penghapusan data kapan saja.</p></div>
+                </li>
+                <li>
+                    <button class="art-q" onclick="toggleArt(this)"><span class="art-q-left"><i class="fas fa-chevron-right chevron"></i> Melaporkan aktivitas mencurigakan</span></button>
+                    <div class="art-a"><p>Jika Anda mendapat email/SMS mencurigakan mengatasnamakan FixHub, atau melihat aktivitas tidak dikenal di akun Anda, segera ganti password dan hubungi kami di welderfrey899@gmail.com atau WhatsApp +62 857-9257-1057. Kami akan menyelidiki dan mengamankan akun Anda.</p></div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="section-title">
+        <h2>Masih butuh bantuan?</h2>
+        <p>Tim kami siap membantu Anda kapan saja</p>
+    </div>
+    <div class="contact-cards">
+        <a class="contact-card" href="mailto:welderfrey899@gmail.com">
+            <i class="fas fa-envelope"></i>
+            <h3>Email Support</h3>
+            <p>welderfrey899@gmail.com<br>Respon dalam 24 jam</p>
+        </a>
+        <a class="contact-card" href="https://wa.me/6285792571057" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WhatsApp</h3>
+            <p>+62 857-9257-1057<br>Senin – Minggu, 08.00–21.00</p>
+        </a>
+        <a class="contact-card" href="chatbot-page.html">
+            <i class="fas fa-robot"></i>
+            <h3>AI Chatbot</h3>
+            <p>Chat langsung dengan asisten AI FixHub kapan saja</p>
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 | <a href="index.html">FixHub</a> — Platform Sistem Pakar Perangkat Elektronik</p>
+</footer>
+
+<script>
+    function scrollToSection(id) {
+        const el = document.querySelector('[data-section="' + id + '"]');
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.borderColor = '#2C60CE';
+            el.style.boxShadow = '0 0 0 3px rgba(44,96,206,0.15)';
+            setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+        }
+    }
+
+    function toggleArt(btn) {
+        const li = btn.parentElement;
+        const isOpen = li.classList.contains('open');
+        li.classList.toggle('open', !isOpen);
+    }
+
+    function filterArticles(query) {
+        const groups = document.querySelectorAll('.article-group');
+        const q = query.toLowerCase().trim();
+        groups.forEach(g => {
+            const items = g.querySelectorAll('.article-list li');
+            let anyVisible = false;
+            items.forEach(li => {
+                const show = !q || li.textContent.toLowerCase().includes(q);
+                li.style.display = show ? '' : 'none';
+                if (show) anyVisible = true;
+            });
+            g.style.display = (anyVisible || !q) ? '' : 'none';
+        });
+    }
+</script>
+</body>
+</html>

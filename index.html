@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Halaman Daftar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="darkmode.css">
+    <script src="darkmode.js"></script>
+</head>
+<body>
+    
+    <div class="login-container">
+        <div class="login-card">
+            <form class="login-left">
+                <h2 class="login-title" data-i18n="login">Masuk</h2>
+                <div class="login-left-content">
+                    <div class="input-container">
+                        <input class="email" type="text" required><i class="fas fa-envelope"></i><p class="plc-holder-login" data-i18n="email_address">Alamat Email</p>
+                    </div>
+                    <span class="error-text"></span>
+                    <div class="input-container">
+                        <input type="password" class="pw" required><i class="fas fa-lock"></i><p class="plc-holder-login2" data-i18n="password">Kata Sandi</p>
+                    </div>
+                    <span class="error-text1"></span>
+                    <div class="login-cta2">
+                        <div class="showPW-box"><input onchange="mataPw()" class="showPw-check" type="checkbox"><span data-i18n="show_password">Lihat Kata Sandi</span></div>
+                        <a href="#" onclick="fgClick()" class="forgot-pw" data-i18n="forgot_password">Lupa Kata Sandi?</a>
+                    </div>
+                    <div class="login-cta">
+                        <a href="#" onclick="loginClick()" class="login-btn" data-i18n="login">Masuk</a>
+                        <div class="garis"><hr><p data-i18n="or_login_with">Atau Masuk dengan</p><hr></div>
+                        <div class="login-platform">
+                            <a href="#" onclick="loginGoogle(event)" class="login-google" style="background-color: white; color: black; border: 1px solid black; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" width="20" height="20" alt="Google Logo">
+                            </a>
+                            <a href="#" onclick="loginGithub(event)" class="login-github" style="background-color: white; color: black; border: 1px solid black; display: flex; align-items: center; justify-content: center; gap: 10px; width: 5%; margin-top: 10px; transition: all 0.5s ease; border-radius: 50%; padding: 10px 20px; text-decoration: none;">
+                                <i class="fa-brands fa-github" style="font-size: 20px;"></i>
+                            </a>
+                            <a href="Main/index.html" class="login-guest" style="background-color: white; color: black; border: 1px solid black; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                <i class="fas fa-user"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </form>
+            <form class="login-right">
+                <h2 class="sign-title" data-i18n="register">Daftar</h2>
+                <div class="login-right-content">
+                    <div class="input-container">
+                        <input type="text" class="username" required><i class="fas fa-user"></i><p class="plc-holder-sign" data-i18n="username">Nama Pengguna</p>
+                    </div>
+                    <span class="error-text3"></span>
+                    <div class="input-container">
+                        <input type="text" class="email2" required><i class="fas fa-envelope"></i><p class="plc-holder-sign1" data-i18n="email_address">Alamat Email</p>
+                    </div>
+                    <span class="error-text2"></span>
+                    <div class="input-container">
+                        <input type="password" class="pw2" required><i class="fas fa-lock"></i><p class="plc-holder-sign2" data-i18n="password">Kata Sandi</p>
+                    </div>
+                    <span class="error-text4"></span>
+                    <div class="showPW-box"><input onchange="mataPw2()" class="showPw-check2" type="checkbox"><span data-i18n="show_password">Lihat Kata Sandi</span></div>
+                    <div class="sign-cta">
+                        <a href="#" onclick="signClick()" class="sign-btn3" data-i18n="register">Daftar</a>
+                        <a href="#" onclick="loginGoogle(event)" class="sign-google" style="background-color: white; color: black; border: 1px solid black; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" width="20" height="20" alt="Google Logo">
+                            
+                            <span data-i18n="register_google">Daftar dengan Google</span>
+                        </a>
+                    </div>
+                </div>
+                
+            </form>
+            
+            <div class="login-tumpukan">
+                <div class="tumpukan-content1">
+                    <h2 data-i18n="welcome_back">
+                        Selamat Datang Kembali
+                    </h2>
+                    <h5 data-i18n="no_account">
+                        Tidak Punya Akun?
+                    </h5>
+                    <a class="sign-btn" onclick="pindah()" href="#" data-i18n="register">Daftar</a>
+                </div>
+                <div class="tumpukan-content2">
+                    <h2 data-i18n="create_account">
+                        Buat Akun Anda
+                    </h2>
+                    <h5 data-i18n="already_have_account">
+                        Sudah Punya Akun?
+                    </h5>
+                    <a class="sign-btn2" onclick="pindah2()" href="#" data-i18n="login">Masuk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="forgot-box">
+        <div class="forgot-ctn">
+            <h2 data-i18n="forgot_password">Lupa Kata Sandi</h2>
+            <p data-i18n="fill_email_otp">Silakan isi email Anda untuk mengirimkan kode OTP.</p>
+            <input type="text" class="fg-email" data-i18n="email_address" placeholder="Alamat Email">
+            <span class="error-text6"></span>
+            <a href="#" onclick="fgCta()" class="fg-cta" data-i18n="send_code">Kirim Kode</a>
+            <a href="#" onclick="fgClose()" class="fg-close">x</a>
+        </div>
+    </div>
+    <div class="code-box">
+        <div class="code-ctn">
+            <h2 data-i18n="otp_verification">Kode Verifikasi OTP</h2>
+            <p data-i18n="enter_otp">Masukkan Kode OTP pada kolom ini.</p>
+            <input type="text" class="inputCode" data-i18n="otp_placeholder" placeholder="Kode OTP">
+            <span class="error-text5"></span>
+            <div class="code-cta">
+                <p data-i18n="not_received_code">Belum Dapat Kodenya? </p><a href="#" onclick="reSendCode()" class="reSend-cta" data-i18n="resend_code">Kirim Ulang Kode</a>
+            </div>
+            <a href="#" onclick="verifCode()" class="send-cta" data-i18n="verify">Verifikasi</a>
+            <a href="#" onclick="codeClose()" class="code-close">x</a>
+        </div>
+    </div>
+    <div class="bg-gelap">
+        
+    </div>
+    <div class="notif-sukses" style="display: flex; align-items: center;">
+        <i class="far fa-check-circle" style="color: rgb(0, 255, 76); font-size: xx-large; margin-right: 5px;"></i>
+        <p></i><span data-i18n="password_sent">Kata Sandi Anda Sudah di Kirim di Email</span></p>
+    </div>
+
+
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+    <script src="script1.js"></script>
+    <script src="script.js"></script>
+    <script src="i18n.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.from('.login-container', { 
+                y: 50, 
+                opacity: 0, 
+                scale: 0.9, 
+                duration: 1, 
+                ease: 'power3.out' 
+            });
+            gsap.from('.login-left-content > *', { 
+                y: 20, 
+                opacity: 0, 
+                duration: 0.6, 
+                stagger: 0.1, 
+                ease: 'power2.out', 
+                delay: 0.4 
+            });
+            gsap.from('.login-title', { opacity: 0, y: -20, duration: 0.8, delay: 0.2 });
+        });
+    </script>
+</body>
+</html>

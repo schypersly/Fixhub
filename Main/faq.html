@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - FixHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #f4f6fb; color: #1a1a2e; min-height: 100vh; }
+
+        nav {
+            background: #fff;
+            padding: 15px 5%;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 16px rgba(44,96,206,0.08);
+        }
+        .nav-logo img { height: 58px; width: 150px; object-fit: cover; }
+        .nav-back {
+            display: flex; align-items: center; gap: 8px;
+            color: #2C60CE; text-decoration: none;
+            font-size: 14px; font-weight: 500;
+            background: #eef2fb; padding: 8px 16px; border-radius: 20px;
+            transition: all 0.25s;
+        }
+        .nav-back:hover { background: #2C60CE; color: #fff; gap: 12px; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #2C60CE 0%, #4a7de8 60%, #6fa3ff 100%);
+            padding: 80px 5% 70px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; background:rgba(255,255,255,0.08); border-radius:50%; }
+        .hero::after  { content:''; position:absolute; bottom:-80px; left:-40px; width:220px; height:220px; background:rgba(255,255,255,0.06); border-radius:50%; }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.35); color:#fff; padding:6px 18px; border-radius:20px; font-size:13px; font-weight:500; margin-bottom:20px; }
+        .hero h1 { font-size: clamp(26px,5vw,46px); font-weight:700; color:#fff; margin-bottom:14px; }
+        .hero h1 span { color:#d4e4ff; }
+        .hero p { color:rgba(255,255,255,0.85); font-size:15px; max-width:500px; margin:0 auto; line-height:1.7; }
+
+        /* TABS */
+        .tabs-section { padding: 36px 5% 0; background: #fff; border-bottom: 1px solid #e8edf5; }
+        .tabs { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding-bottom: 0; }
+        .tab-btn {
+            padding: 9px 22px; border-radius: 20px;
+            border: 1.5px solid #e0e6f0;
+            background: transparent; color: #6b7a99;
+            font-family:'Poppins',sans-serif; font-size:13px; font-weight:500;
+            cursor:pointer; transition:all 0.25s;
+            margin-bottom: 16px;
+        }
+        .tab-btn.active, .tab-btn:hover { background:#2C60CE; border-color:#2C60CE; color:#fff; }
+
+        /* FAQ */
+        .faq-section { padding: 40px 5% 70px; max-width: 820px; margin: 0 auto; }
+        .faq-category { margin-bottom: 48px; }
+        .faq-category h2 { font-size:17px; font-weight:600; color:#2C60CE; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+        .faq-item {
+            background: #fff;
+            border: 1.5px solid #e8edf5;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .faq-item.open { border-color: #2C60CE; box-shadow: 0 4px 20px rgba(44,96,206,0.12); }
+        .faq-q { padding:17px 22px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+        .faq-q span { font-size:14px; font-weight:500; color:#1a1a2e; line-height:1.5; }
+        .faq-q i { color:#2C60CE; font-size:13px; transition:transform 0.3s; flex-shrink:0; }
+        .faq-item.open .faq-q i { transform:rotate(180deg); }
+        .faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+        .faq-a p { padding:0 22px 18px; font-size:13px; color:#6b7a99; line-height:1.8; border-top:1px solid #eef2fb; padding-top:14px; }
+        .faq-item.open .faq-a { max-height:400px; }
+
+        /* CTA */
+        .help-cta { text-align:center; padding:40px 5% 60px; background:#fff; border-top:1px solid #e8edf5; }
+        .help-cta h2 { font-size:22px; font-weight:700; color:#1a1a2e; margin-bottom:10px; }
+        .help-cta p { color:#6b7a99; font-size:14px; margin-bottom:24px; }
+        .btn-help { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(90deg,#2C60CE,#4a7de8); color:#fff; padding:13px 28px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:600; transition:all 0.3s; box-shadow:0 4px 16px rgba(44,96,206,0.3); }
+        .btn-help:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(44,96,206,0.4); }
+
+        footer { background:#11161a; padding:30px 5%; text-align:center; }
+        footer p { color:#8b949e; font-size:13px; }
+        footer a { color:#4a7de8; text-decoration:none; }
+    </style>
+    <link rel="stylesheet" href="../darkmode.css">
+    <script src="../darkmode.js"></script>
+</head>
+<body>
+
+<nav>
+    <div style="padding-bottom: 10px;">
+        <a href="index.html" class="nav-logo"><img src="img/logo FH black.png" alt="FixHub"></a>
+    </div>
+    <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge"><i class="fas fa-question-circle"></i> FAQ – Pertanyaan Umum</div>
+    <h1>Pertanyaan yang <span>Sering Ditanyakan</span></h1>
+    <p>Temukan jawaban cepat untuk pertanyaan paling umum seputar layanan FixHub.</p>
+</section>
+
+<div class="tabs-section">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCategory('all',this)">Semua</button>
+        <button class="tab-btn" onclick="filterCategory('umum',this)">Umum</button>
+        <button class="tab-btn" onclick="filterCategory('diagnosa',this)">Diagnosa</button>
+        <button class="tab-btn" onclick="filterCategory('order',this)">Pesanan</button>
+        <button class="tab-btn" onclick="filterCategory('pembayaran',this)">Pembayaran</button>
+        <button class="tab-btn" onclick="filterCategory('teknisi',this)">Teknisi</button>
+    </div>
+</div>
+
+<section class="faq-section">
+
+    <div class="faq-category" data-cat="umum">
+        <h2><i class="fas fa-info-circle"></i> Pertanyaan Umum</h2>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Apa itu FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>FixHub adalah platform sistem pakar terintegrasi yang dirancang untuk memberikan solusi diagnosis instan bagi berbagai permasalahan perangkat elektronik Anda. Kami menggunakan kecerdasan buatan untuk membantu mengidentifikasi kerusakan dan menghubungkan Anda dengan teknisi profesional.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Apakah FixHub gratis digunakan?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Ya, fitur diagnosa dasar dan konsultasi AI di FixHub tersedia secara gratis. Biaya hanya akan dikenakan jika Anda memilih untuk menggunakan jasa teknisi profesional atau membeli produk dari toko kami.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Apakah saya perlu membuat akun untuk menggunakan FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Anda dapat mencoba fitur diagnosa dasar tanpa akun. Namun untuk menyimpan riwayat diagnosa, melakukan pemesanan, dan menghubungi teknisi, Anda perlu mendaftar dan login ke akun FixHub.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Di mana lokasi cabang FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Saat ini FixHub memiliki satu cabang yang berlokasi di Desa Sibangkaja, Kecamatan Abiansemal, Kabupaten Badung, Bali. Anda juga dapat menggunakan layanan online FixHub dari mana saja di seluruh Indonesia.</p></div>
+        </div>
+    </div>
+
+    <div class="faq-category" data-cat="diagnosa">
+        <h2><i class="fas fa-stethoscope"></i> Diagnosa Perangkat</h2>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Perangkat apa saja yang bisa didiagnosa oleh FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>FixHub mendukung diagnosa untuk berbagai perangkat elektronik, termasuk: Smartphone (Android & iOS), Laptop dan PC, Tablet, TV LED/OLED, AC, Kulkas, Mesin Cuci, dan berbagai perangkat rumah tangga elektronik lainnya.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Seberapa akurat hasil diagnosa AI FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Sistem AI kami memiliki akurasi rata-rata 87% berdasarkan database kerusakan yang terus diperbarui. Akurasi meningkat jika Anda memberikan deskripsi gejala yang detail. Hasil diagnosa tetap bersifat rekomendasi dan kami menyarankan konfirmasi dari teknisi untuk kerusakan kompleks.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Berapa lama proses diagnosa berlangsung?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Proses diagnosa AI biasanya memakan waktu 30 detik hingga 2 menit tergantung kompleksitas gejala. Setelah Anda menjawab semua pertanyaan diagnosa, sistem akan langsung memberikan hasil analisis.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Apakah riwayat diagnosa tersimpan?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Ya, jika Anda login ke akun FixHub, semua riwayat diagnosa akan tersimpan dan dapat diakses kapan saja melalui halaman profil. Data ini juga membantu teknisi memahami masalah perangkat Anda lebih baik.</p></div>
+        </div>
+    </div>
+
+    <div class="faq-category" data-cat="order">
+        <h2><i class="fas fa-shopping-bag"></i> Pesanan & Pengiriman</h2>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Bagaimana cara melacak pesanan saya?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Setelah pesanan dikonfirmasi, Anda akan menerima nomor resi pengiriman. Gunakan fitur "Tracking" di halaman utama FixHub untuk memantau status pengiriman secara real-time.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Berapa lama waktu pengiriman?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Waktu pengiriman bervariasi: Bali: 1–2 hari kerja, Pulau Jawa: 2–3 hari kerja, Luar Jawa: 4–7 hari kerja. Pilihan pengiriman hemat tersedia dengan estimasi 7–14 hari kerja.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Bisakah saya membatalkan atau mengubah pesanan?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Pesanan dapat dibatalkan dalam waktu 1 jam setelah pemesanan selama status masih "Menunggu Konfirmasi". Hubungi tim support kami segera melalui WhatsApp atau email jika perlu melakukan perubahan.</p></div>
+        </div>
+    </div>
+
+    <div class="faq-category" data-cat="pembayaran">
+        <h2><i class="fas fa-credit-card"></i> Pembayaran</h2>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Metode pembayaran apa yang tersedia?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>FixHub mendukung dua metode pembayaran: (1) COD (Cash on Delivery) – bayar tunai saat barang tiba, dan (2) QRIS – scan QR code menggunakan aplikasi dompet digital atau mobile banking yang mendukung QRIS.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Apakah ada biaya tambahan saat memilih COD?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Tidak ada biaya tambahan untuk COD. Anda hanya membayar harga produk dan ongkos kirim yang tertera pada halaman checkout.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Bagaimana proses refund jika produk bermasalah?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Jika produk yang diterima rusak atau tidak sesuai deskripsi, ajukan komplain dalam 3×24 jam setelah penerimaan dengan foto bukti. Tim kami akan memproses pengembalian dana dalam 3–5 hari kerja setelah verifikasi.</p></div>
+        </div>
+    </div>
+
+    <div class="faq-category" data-cat="teknisi">
+        <h2><i class="fas fa-tools"></i> Layanan Teknisi</h2>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Bagaimana cara menghubungi teknisi FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Setelah mendapatkan hasil diagnosa, Anda dapat langsung menekan tombol "Hubungi Teknisi" untuk terhubung dengan teknisi. Teknisi akan menghubungi Anda dalam 30 menit untuk konfirmasi jadwal.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Apakah ada garansi setelah perbaikan?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Ya, semua perbaikan oleh teknisi bersertifikat FixHub dilengkapi garansi kerja 30 hari. Jika masalah yang sama muncul kembali dalam periode garansi, teknisi akan memperbaikinya tanpa biaya tambahan.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)"><span>Bagaimana cara mendaftar sebagai teknisi FixHub?</span><i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a"><p>Kunjungi halaman "Daftar Teknisi" dan lengkapi formulir pendaftaran beserta dokumen sertifikasi keahlian. Tim kami akan melakukan verifikasi dalam 3–5 hari kerja.</p></div>
+        </div>
+    </div>
+
+</section>
+
+<div class="help-cta">
+    <h2>Tidak menemukan jawaban yang Anda cari?</h2>
+    <p>Tim dukungan kami siap membantu Anda kapan saja.</p>
+    <a href="help.html" class="btn-help"><i class="fas fa-headset"></i> Kunjungi Pusat Bantuan</a>
+</div>
+
+<footer>
+    <p>© 2026 | <a href="index.html">FixHub</a> — Platform Sistem Pakar Perangkat Elektronik</p>
+</footer>
+
+<script>
+    function toggleFAQ(el) {
+        const item = el.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    }
+    function filterCategory(cat, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.faq-category').forEach(c => {
+            c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+        });
+    }
+</script>
+</body>
+</html>

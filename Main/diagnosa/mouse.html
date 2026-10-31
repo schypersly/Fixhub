@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosa Mouse — FixHub AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    const DEVICE_DATA = {
+      device: 'mouse',
+      deviceName: 'Mouse',
+      deviceIcon: 'fas fa-computer-mouse',
+      heroSub: 'Jawab beberapa pertanyaan singkat dan biarkan AI FixHub menganalisis kondisi mouse Anda.',
+      sections: [
+        {
+          id: 'klik',
+          name: 'Tombol Klik',
+          icon: 'fas fa-hand-pointer',
+          questions: [
+            { text: 'Apakah mouse double click sendiri tanpa diklik dua kali?', diagnosis: 'Switch klik (micro switch) mengalami bounce / aus.', fix: 'Ganti micro switch klik kiri/kanan' },
+            { text: 'Apakah klik tidak merespons padahal tombol ditekan?', diagnosis: 'Switch klik mati total.', fix: 'Ganti switch klik' },
+            { text: 'Apakah klik terasa lembek / tidak ada sensasi klik?', diagnosis: 'Ganjalan plastik klik aus.', fix: 'Ganti pengganjal atau switch' },
+            { text: 'Apakah tombol samping (forward/back) tidak merespons?', diagnosis: 'Jalur side button atau switch samping mati.', fix: 'Ganti switch side button' },
+            { text: 'Apakah klik kanan terasa macet atau nyangkut?', diagnosis: 'Kotoran menumpuk di bawah tombol atau switch bermasalah.', fix: 'Bersihkan area klik atau ganti switch' },
+          ]
+        },
+        {
+          id: 'sensor',
+          name: 'Sensor',
+          icon: 'fas fa-crosshairs',
+          questions: [
+            { text: 'Apakah kursor melompat-lompat tidak beraturan?', diagnosis: 'Optik sensor kotor atau permukaan tidak terbaca.', fix: 'Bersihkan sensor, gunakan mousepad' },
+            { text: 'Apakah lampu di bawah mouse mati?', diagnosis: 'LED sensor mati.', fix: 'Ganti LED sensor atau modul sensor' },
+            { text: 'Apakah mouse sering disconnect/reconnect sendiri?', diagnosis: 'Kabel putus dalam atau driver bermasalah.', fix: 'Ganti kabel atau coba port USB lain' },
+            { text: 'Apakah kursor diam saja padahal mouse digerakkan?', diagnosis: 'Chipset sensor mati total.', fix: 'Ganti unit sensor atau ganti mouse' },
+            { text: 'Apakah kursor bergerak sendiri tanpa disentuh?', diagnosis: 'Interferensi sinyal atau sensor error.', fix: 'Cek sinyal (wireless), bersihkan sensor' },
+          ]
+        },
+        {
+          id: 'scroll',
+          name: 'Scroll',
+          icon: 'fas fa-arrows-up-down',
+          questions: [
+            { text: 'Apakah scroll wheel macet atau tidak berputar?', diagnosis: 'Encoder scroll wheel rusak.', fix: 'Ganti encoder scroll' },
+            { text: 'Apakah arah scroll kebalik tidak sesuai ekspektasi?', diagnosis: 'Encoder scroll terbalik atau driver error.', fix: 'Ganti encoder atau adjust di setting OS' },
+            { text: 'Apakah klik tengah (middle click) tidak berfungsi?', diagnosis: 'Tactile switch klik tengah mati.', fix: 'Ganti switch tengah scroll wheel' },
+            { text: 'Apakah scroll terasa sangat berat / keras?', diagnosis: 'Mekanik encoder scroll kotor atau aus.', fix: 'Bersihkan atau ganti encoder' },
+            { text: 'Apakah scroll terasa loss / plong tidak ada hambatan?', diagnosis: 'As / poros scroll wheel patah atau lepas.', fix: 'Ganti scroll wheel dan poros' },
+          ]
+        },
+        {
+          id: 'lainnya',
+          name: 'Lainnya',
+          icon: 'fas fa-comment-dots',
+          type: 'text'
+        }
+      ],
+      tips: [
+        { icon: 'fas fa-computer-mouse', color: '#2563eb', bg: '#eff6ff', title: 'Gunakan Mousepad Berkualitas', text: 'Mousepad yang baik menjaga akurasi sensor optik dan melindungi kaki mouse dari aus terlalu cepat. Ganti jika sudah sobek atau kotor.' },
+        { icon: 'fas fa-spray-can-sparkles', color: '#10b981', bg: '#f0fdf4', title: 'Bersihkan Sensor Rutin', text: 'Bersihkan lensa sensor di bawah mouse dengan cotton bud kering setiap 1–2 bulan. Debu pada sensor menyebabkan kursor tidak akurat.' },
+        { icon: 'fas fa-cable-car', color: '#f59e0b', bg: '#fffbeb', title: 'Jaga Kabel dari Tekukan Keras', text: 'Jangan biarkan kabel terlipat keras atau tertekuk 90°. Kabel putus dalam adalah kerusakan paling umum dan menyebabkan disconnect tiba-tiba.' },
+      ]
+    };
+  </script>
+    <link rel="stylesheet" href="../../darkmode.css">
+    <script src="../../darkmode.js"></script>
+</head>
+<body>
+
+  <nav class="co-nav">
+    <a href="../index.html" class="co-nav-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <div class="co-nav-logo"><img src="../img/logo FH black.png" style="margin-bottom: 20px; height: 58px; width: 150px; object-fit: cover; flex-shrink: 0;"  alt="FixHub Logo"></div>
+    <div class="co-nav-step"><span class="step-active"><i class="fas fa-laptop-medical"></i> Diagnosa Mouse</span></div>
+  </nav>
+
+  <div class="diag-hero">
+    <div class="diag-hero-badge"><i class="fas fa-microchip"></i> AI-Powered Diagnostic</div>
+    <h1>Diagnosa <span class="highlight" id="heroDeviceName">Mouse</span></h1>
+    <p id="heroDeviceSub">Jawab beberapa pertanyaan singkat dan biarkan AI FixHub menganalisis kondisi mouse Anda.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><i class="fas fa-hand-pointer"></i><span>Klik</span></div>
+      <div class="hero-stat"><i class="fas fa-crosshairs"></i><span>Sensor</span></div>
+      <div class="hero-stat"><i class="fas fa-arrows-up-down"></i><span>Scroll</span></div>
+      <div class="hero-stat"><i class="fas fa-comment-dots"></i><span>Lainnya</span></div>
+    </div>
+  </div>
+
+  <div class="step-indicator-wrap">
+    <div class="step-indicator">
+      <div class="step-item active" id="stepItem1"><div class="step-num">1</div><div class="step-label">Data Diri</div></div>
+      <div class="step-item" id="stepItem2"><div class="step-num">2</div><div class="step-label">Diagnosa</div></div>
+      <div class="step-item" id="stepItem3"><div class="step-num">3</div><div class="step-label">Hasil AI</div></div>
+    </div>
+  </div>
+
+  <div class="diag-main">
+    <div id="stepForm">
+      <div class="diag-card">
+        <div class="autofill-banner" id="autofillBanner">
+          <i class="fas fa-user-circle"></i>
+          <div class="autofill-banner-text">
+            <strong>Data profil Anda tersedia</strong>
+            <span>Isi form secara otomatis dari data profil yang tersimpan</span>
+          </div>
+          <button class="btn-autofill" onclick="Diag.autofill()">Isi Otomatis</button>
+        </div>
+        <div class="form-title">
+          <div class="icon-wrap"><i class="fas fa-user-edit"></i></div>
+          <div><h2>Data Diri</h2><p>Diperlukan untuk mengirim hasil diagnosa ke Anda</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label for="fieldNama"><i class="fas fa-user"></i> Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" id="fieldNama" placeholder="Masukkan nama lengkap Anda">
+          </div>
+          <div class="form-group">
+            <label for="fieldPhone"><i class="fas fa-phone"></i> No. HP / WhatsApp <span style="color:red">*</span></label>
+            <input type="tel" id="fieldPhone" placeholder="Contoh: 08123456789">
+          </div>
+          <div class="form-group">
+            <label for="fieldLahir"><i class="fas fa-calendar"></i> Tanggal Lahir</label>
+            <input type="date" id="fieldLahir">
+          </div>
+          <div class="form-group form-full">
+            <label for="fieldAlamat"><i class="fas fa-map-marker-alt"></i> Alamat</label>
+            <input type="text" id="fieldAlamat" placeholder="Masukkan alamat Anda (opsional)">
+          </div>
+        </div>
+        <button class="btn-lanjut" onclick="Diag.submitForm()"><i class="fas fa-arrow-right"></i> Lanjut ke Diagnosa</button>
+      </div>
+      <div class="tips-section">
+        <div class="tips-title"><i class="fas fa-lightbulb"></i> Tips Perawatan Mouse</div>
+        <div class="tips-grid" id="tipsGrid"></div>
+      </div>
+    </div>
+    <div id="stepQuestions">
+      <div class="diag-card"><div id="questionsContainer"></div></div>
+    </div>
+  </div>
+
+  <script src="diag-engine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => Diag.init(DEVICE_DATA));</script>
+</body>
+</html>

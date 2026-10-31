@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosa Kamera — FixHub AI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    const DEVICE_DATA = {
+      device: 'kamera',
+      deviceName: 'Kamera',
+      deviceIcon: 'fas fa-camera',
+      heroSub: 'Jawab beberapa pertanyaan singkat dan biarkan AI FixHub menganalisis kondisi kamera Anda.',
+      sections: [
+        {
+          id: 'lensa',
+          name: 'Lensa',
+          icon: 'fas fa-circle-dot',
+          questions: [
+            { text: 'Apakah lensa terlihat jamuran / bercak di dalam?', diagnosis: 'Jamur pada elemen optik lensa.', fix: 'Cleaning lensa atau ganti elemen optik' },
+            { text: 'Apakah auto fokus (AF) tidak berjalan?', diagnosis: 'Motor fokus pada lensa rusak.', fix: 'Perbaikan atau ganti motor AF' },
+            { text: 'Apakah ring fokus manual terasa macet/kaku?', diagnosis: 'Mekanik internal lensa kotor atau korosi.', fix: 'Servis internal lensa' },
+            { text: 'Apakah lensa terasa longgar atau goyang?', diagnosis: 'Baut internal lensa longgar atau lepas.', fix: 'Setel ulang mekanik lensa' },
+            { text: 'Apakah hasil foto soft atau blur padahal fokus sudah tepat?', diagnosis: 'Elemen optik bergeser dari posisi semula.', fix: 'Kalibrasi atau ganti lensa' },
+          ]
+        },
+        {
+          id: 'sensor',
+          name: 'Sensor',
+          icon: 'fas fa-microchip',
+          questions: [
+            { text: 'Apakah ada bintik-bintik gelap di hasil foto?', diagnosis: 'Sensor kotor / ada debu pada sensor.', fix: 'Pembersihan sensor (sensor cleaning)' },
+            { text: 'Apakah ada garis pada hasil foto?', diagnosis: 'Sensor mengalami kerusakan pixel.', fix: 'Ganti sensor atau klaim garansi' },
+            { text: 'Apakah warna hasil foto tidak akurat?', diagnosis: 'Kalibrasi white balance sensor error.', fix: 'Kalibrasi profil atau ganti sensor' },
+            { text: 'Apakah ada noise berlebihan di kondisi normal?', diagnosis: 'Sensor aging atau overheating.', fix: 'Cek pengaturan ISO, pertimbangkan ganti sensor' },
+            { text: 'Apakah layar viewfinder menampilkan gambar tapi tidak bisa foto?', diagnosis: 'Shutter mechanism bermasalah.', fix: 'Ganti shutter unit' },
+          ]
+        },
+        {
+          id: 'flash',
+          name: 'Flash',
+          icon: 'fas fa-bolt',
+          questions: [
+            { text: 'Apakah flash tidak menyala sama sekali?', diagnosis: 'Xenon bulb atau LED flash putus.', fix: 'Ganti flash unit' },
+            { text: 'Apakah flash menyala tapi sangat redup?', diagnosis: 'Kapasitor flash melemah.', fix: 'Ganti kapasitor flash' },
+            { text: 'Apakah flash menyala di waktu yang salah?', diagnosis: 'Sinkronisasi flash bermasalah.', fix: 'Kalibrasi sync flash atau cek hot shoe' },
+            { text: 'Apakah hot shoe (tempat pasang flash eksternal) longgar?', diagnosis: 'Kontak hot shoe aus atau rusak.', fix: 'Ganti hot shoe' },
+            { text: 'Apakah muncul pesan error saat menggunakan flash?', diagnosis: 'Driver flash atau firmware bermasalah.', fix: 'Update firmware atau servis flash' },
+          ]
+        },
+        {
+          id: 'lainnya',
+          name: 'Lainnya',
+          icon: 'fas fa-comment-dots',
+          type: 'text'
+        }
+      ],
+      tips: [
+        { icon: 'fas fa-filter', color: '#2563eb', bg: '#eff6ff', title: 'Pasang Filter UV pada Lensa', text: 'Filter UV melindungi elemen depan lensa dari goresan dan benturan. Jauh lebih murah mengganti filter daripada ganti lensa.' },
+        { icon: 'fas fa-wind', color: '#10b981', bg: '#f0fdf4', title: 'Simpan dengan Silica Gel', text: 'Simpan kamera dalam tas tertutup bersama silica gel. Jamur pada lensa dan sensor adalah kerusakan paling umum dan mahal untuk diperbaiki.' },
+        { icon: 'fas fa-battery-half', color: '#f59e0b', bg: '#fffbeb', title: 'Keluarkan Baterai saat Disimpan', text: 'Jika kamera tidak digunakan dalam waktu lama (2+ minggu), keluarkan baterai untuk mencegah kebocoran baterai yang merusak kompartemen.' },
+      ]
+    };
+  </script>
+    <link rel="stylesheet" href="../../darkmode.css">
+    <script src="../../darkmode.js"></script>
+</head>
+<body>
+
+  <nav class="co-nav">
+    <a href="../index.html" class="co-nav-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <div class="co-nav-logo"><img src="../img/logo FH black.png" style="margin-bottom: 20px; height: 58px; width: 150px; object-fit: cover; flex-shrink: 0;"  alt="FixHub Logo"></div>
+    <div class="co-nav-step"><span class="step-active"><i class="fas fa-laptop-medical"></i> Diagnosa Kamera</span></div>
+  </nav>
+
+  <div class="diag-hero">
+    <div class="diag-hero-badge"><i class="fas fa-microchip"></i> AI-Powered Diagnostic</div>
+    <h1>Diagnosa <span class="highlight" id="heroDeviceName">Kamera</span></h1>
+    <p id="heroDeviceSub">Jawab beberapa pertanyaan singkat dan biarkan AI FixHub menganalisis kondisi kamera Anda.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><i class="fas fa-circle-dot"></i><span>Lensa</span></div>
+      <div class="hero-stat"><i class="fas fa-microchip"></i><span>Sensor</span></div>
+      <div class="hero-stat"><i class="fas fa-bolt"></i><span>Flash</span></div>
+      <div class="hero-stat"><i class="fas fa-comment-dots"></i><span>Lainnya</span></div>
+    </div>
+  </div>
+
+  <div class="step-indicator-wrap">
+    <div class="step-indicator">
+      <div class="step-item active" id="stepItem1"><div class="step-num">1</div><div class="step-label">Data Diri</div></div>
+      <div class="step-item" id="stepItem2"><div class="step-num">2</div><div class="step-label">Diagnosa</div></div>
+      <div class="step-item" id="stepItem3"><div class="step-num">3</div><div class="step-label">Hasil AI</div></div>
+    </div>
+  </div>
+
+  <div class="diag-main">
+    <div id="stepForm">
+      <div class="diag-card">
+        <div class="autofill-banner" id="autofillBanner">
+          <i class="fas fa-user-circle"></i>
+          <div class="autofill-banner-text">
+            <strong>Data profil Anda tersedia</strong>
+            <span>Isi form secara otomatis dari data profil yang tersimpan</span>
+          </div>
+          <button class="btn-autofill" onclick="Diag.autofill()">Isi Otomatis</button>
+        </div>
+        <div class="form-title">
+          <div class="icon-wrap"><i class="fas fa-user-edit"></i></div>
+          <div><h2>Data Diri</h2><p>Diperlukan untuk mengirim hasil diagnosa ke Anda</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label for="fieldNama"><i class="fas fa-user"></i> Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" id="fieldNama" placeholder="Masukkan nama lengkap Anda">
+          </div>
+          <div class="form-group">
+            <label for="fieldPhone"><i class="fas fa-phone"></i> No. HP / WhatsApp <span style="color:red">*</span></label>
+            <input type="tel" id="fieldPhone" placeholder="Contoh: 08123456789">
+          </div>
+          <div class="form-group">
+            <label for="fieldLahir"><i class="fas fa-calendar"></i> Tanggal Lahir</label>
+            <input type="date" id="fieldLahir">
+          </div>
+          <div class="form-group form-full">
+            <label for="fieldAlamat"><i class="fas fa-map-marker-alt"></i> Alamat</label>
+            <input type="text" id="fieldAlamat" placeholder="Masukkan alamat Anda (opsional)">
+          </div>
+        </div>
+        <button class="btn-lanjut" onclick="Diag.submitForm()"><i class="fas fa-arrow-right"></i> Lanjut ke Diagnosa</button>
+      </div>
+      <div class="tips-section">
+        <div class="tips-title"><i class="fas fa-lightbulb"></i> Tips Perawatan Kamera</div>
+        <div class="tips-grid" id="tipsGrid"></div>
+      </div>
+    </div>
+    <div id="stepQuestions">
+      <div class="diag-card"><div id="questionsContainer"></div></div>
+    </div>
+  </div>
+
+  <script src="diag-engine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => Diag.init(DEVICE_DATA));</script>
+</body>
+</html>
